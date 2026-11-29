@@ -128,10 +128,12 @@ lee. Ninguna cifra del informe se escribe a mano.
 
 ## 6. Requisitos
 
-- R con los paquetes: `tidyverse`, `jsonlite`, `janitor`, `car`, `lmtest`,
-  `nortest`, `tseries`, `mctest`, `margins`, `sandwich`, `modelsummary`,
-  `kableExtra`, `patchwork`, `here`.
-- Una distribución LaTeX con `latexmk` (p. ej. TeX Live).
+- R (probado con 4.6.2) con los paquetes: `dplyr`, `tidyr`, `tibble`, `stringr`,
+  `purrr`, `ggplot2`, `knitr`, `broom`, `car`, `margins`, `lmtest`, `sandwich`,
+  `nortest` y, opcionalmente, `mctest`.
+- Una distribución LaTeX con `latexmk` y `pdflatex` (TeX Live o MiKTeX); paquetes
+  usados por el informe: `tabularx`, `listings`, `booktabs`, `subcaption`, `babel`
+  (español).
 
 ## 7. Reproducción
 

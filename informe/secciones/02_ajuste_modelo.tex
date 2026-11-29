@@ -249,7 +249,11 @@ Para la edad, \(\hat\beta_e = -32.6433\) y \(\hat\beta_{e2} = 0.7120\)
 implican una parábola convexa (apertura hacia arriba). El AME negativo
 (\(-7.9631\)) confirma que, en el soporte observado, un año adicional de edad
 se asocia, en promedio, con una caída cercana a 8 puntos de
-\texttt{punt\_global}, coherente con H6 (extraedad). La
+\texttt{punt\_global}, coherente con H6 (extraedad). El mínimo de la parábola
+se alcanza en \(x_e^{\star} \approx 22.92\) años
+(\texttt{outputs/resumenes/cap02\_resultados.txt}), en la cola de extraedad
+donde hay pocas observaciones; por ello el repunte posterior de la curva no
+debe interpretarse como un efecto sustantivo. La
 Figura~\ref{fig:cap02-edad} muestra la curva predicha.
 
 \begin{figure}[H]
@@ -262,13 +266,12 @@ Figura~\ref{fig:cap02-edad} muestra la curva predicha.
 
 Para el hacinamiento, \(\hat\beta_h = 9.4564\) y
 \(\hat\beta_{h2} = -1.6240\) definen una parábola \emph{invertida}
-(apertura hacia abajo). El vértice ocurre en
+(apertura hacia abajo). Su vértice,
 \[
-x^{\star}
-  = -\frac{\hat\beta_h}{2\,\hat\beta_{h2}}
-  = -\frac{9.4564}{2(-1.6240)}
-  \approx 2.91
+x^{\star} = -\frac{\hat\beta_h}{2\,\hat\beta_{h2}},
 \]
+calculado en \texttt{R/02} y reportado en
+\texttt{outputs/resumenes/cap02\_resultados.txt}, es \(x^{\star} \approx 2.91\)
 personas por cuarto. Así:
 \begin{itemize}[leftmargin=*]
   \item si \(x_h < 2.91\), la pendiente parcial

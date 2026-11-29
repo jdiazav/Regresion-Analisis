@@ -7,6 +7,42 @@ fundamentan las hipótesis del MRLM. Las covariables son estrictamente exógenas
 al examen: no se emplean subpuntajes ni niveles de desempeño de Saber~11 como
 predictoras.
 
+\subsection{Fuente, unidad de observación y definición de variables}
+\label{subsec:cap01-fuente}
+
+\paragraph{Fuente de obtención.} Los datos provienen del conjunto abierto
+\emph{Resultados únicos Saber~11} publicado por el ICFES en Datos Abiertos
+Colombia (identificador \texttt{kgxf-xxbe}), descargado vía la API Socrata por
+el script \texttt{R/00\_descarga\_y\_limpieza.R}. Para el periodo~20224 con
+estado \texttt{PUBLICAR} la API reporta 1,065,436 registros, de los cuales
+1,060,982 corresponden a calendario~A. Tras depurar categorías no válidas
+(p.~ej.\ ``Sin Estrato'', ``No sabe'', edades fuera de \([14,\,30]\)) y
+conservar casos completos, el universo limpio es de 676,210 estudiantes. Sobre
+él se extrae una muestra aleatoria estratificada por
+\texttt{cole\_area\_ubicacion}~\(\times\)~\texttt{cole\_naturaleza} con
+asignación proporcional, de \(n = 4000\) estudiantes
+(\texttt{outputs/resumenes/00\_auditoria\_limpieza.txt}).
+
+\paragraph{Unidad de observación.} Cada fila es un \emph{estudiante} evaluado;
+las variables del colegio (naturaleza, zona, jornada, carácter, bilingüismo)
+describen el establecimiento al que asiste ese estudiante.
+
+\paragraph{Definición y unidad de medición.} La
+Tabla~\ref{tab:cap01-diccionario} resume, para cada variable, su definición,
+tipo y unidad de medición, y la columna original de la base del ICFES de la
+que se obtiene. Ninguna proviene de los subpuntajes ni de los niveles de
+desempeño del examen.
+
+\begin{table}[H]
+  \centering
+  \caption{Diccionario de variables del análisis (fuente: ICFES, Saber~11,
+  Datos Abiertos Colombia \texttt{kgxf-xxbe}).}
+  \label{tab:cap01-diccionario}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \input{../outputs/tablas/cap01/diccionario_variables.tex}
+\end{table}
+
 \subsection{Variable respuesta y covariables candidatas}
 \label{subsec:cap01-variables}
 
@@ -282,24 +318,46 @@ y~\ref{fig:cap01-loess-hac} sugieren, además, posibles no linealidades
 
 A partir de estos patrones se formulan las hipótesis empíricas preliminares:
 
-\begin{enumerate}[leftmargin=*]
-  \item[\textbf{H1}[+]] A mayor estrato socioeconómico
+\begin{enumerate}[leftmargin=4.2em, labelwidth=3.6em, labelsep=0.6em, align=left]
+  \item[{\textbf{H1} (\(+\))}] A mayor estrato socioeconómico
         (\texttt{fami\_estratovivienda}), mayor \(\mathbb{E}[\texttt{punt\_global}]\).
-  \item[\textbf{H2}[+]] Colegios NO~OFICIALES presentan, en promedio, mayor
+  \item[{\textbf{H2} (\(+\))}] Colegios NO~OFICIALES presentan, en promedio, mayor
         \texttt{punt\_global} que OFICIALES.
-  \item[\textbf{H3}[+]] Zona URBANA se asocia con mayor
+  \item[{\textbf{H3} (\(+\))}] Zona URBANA se asocia con mayor
         \texttt{punt\_global} que RURAL.
-  \item[\textbf{H4}[+]] A mayor educación de la madre, mayor
+  \item[{\textbf{H4} (\(+\))}] A mayor educación de la madre, mayor
         \texttt{punt\_global} esperado.
-  \item[\textbf{H5}[+]] Posesión de internet y/o computador se asocia con mayor
+  \item[{\textbf{H5} (\(+\))}] Posesión de internet y/o computador se asocia con mayor
         \texttt{punt\_global}.
-  \item[\textbf{H6}[--]] A mayor \texttt{edad\_anios} (extraedad relativa), menor
+  \item[{\textbf{H6} (\(-\))}] A mayor \texttt{edad\_anios} (extraedad relativa), menor
         \texttt{punt\_global} esperado (posible no linealidad).
-  \item[\textbf{H7}[--]] A mayor \texttt{indice\_hacinamiento}, menor
+  \item[{\textbf{H7} (\(-\))}] A mayor \texttt{indice\_hacinamiento}, menor
         \texttt{punt\_global} esperado (condiciones materiales adversas).
-  \item[\textbf{H8}[int.]] La ventaja de colegios NO~OFICIALES es mayor en zona
+  \item[{\textbf{H8} (int.)}] La ventaja de colegios NO~OFICIALES es mayor en zona
         urbana que en rural (interacción naturaleza \(\times\) zona).
 \end{enumerate}
+
+\paragraph{Hipótesis estadísticas a contrastar en el MRLM.} Sobre el modelo
+\(Y_i = \mathbf{x}_i'\boldsymbol{\beta} + \varepsilon_i\), con
+\(\varepsilon_i \sim N(0,\sigma^2)\) independientes, las hipótesis empíricas se
+traducen en tres familias de contrastes:
+\begin{enumerate}[leftmargin=*]
+  \item \emph{Significancia global} (prueba \(F\)):
+        \(H_0\colon \beta_1 = \dots = \beta_{p-1} = 0\) frente a
+        \(H_1\colon \exists\, j\ge 1 \text{ con } \beta_j \neq 0\).
+  \item \emph{Significancia individual} (prueba \(t\)), para cada coeficiente:
+        \(H_0\colon \beta_j = 0\) frente a \(H_1\colon \beta_j \neq 0\);
+        el signo de \(\hat\beta_j\) se contrasta con el signo esperado en
+        H1--H7.
+  \item \emph{Significancia de bloques} (prueba \(F\) parcial), para un factor
+        con varios niveles, un término cuadrático o una interacción:
+        \(H_0\colon \boldsymbol{\beta}_{B} = \mathbf{0}\) frente a
+        \(H_1\colon \boldsymbol{\beta}_{B} \neq \mathbf{0}\), con
+        \(F = \dfrac{(\mathrm{SCE}_R - \mathrm{SCE}_C)/q}{\mathrm{SCE}_C/(n-p)}\).
+        H8 corresponde a \(H_0\colon \beta_{\text{NO OFICIAL}\times\text{RURAL}} = 0\).
+\end{enumerate}
+Todas las pruebas se evalúan al nivel \(\alpha = 0.05\). El veredicto sobre
+H1--H8 se resume en las Conclusiones.
 
 La correlación bivariada negativa de \texttt{indice\_hacinamiento}
 (\(r = -0.0923\)) respalda de forma preliminar H7; el Capítulo~2 contrastará

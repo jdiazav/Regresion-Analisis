@@ -6,14 +6,19 @@
 % --- Márgenes y tipografía ---
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}  % fuentes escalables (requeridas por microtype)
 \usepackage[utf8]{inputenc}
-\usepackage[spanish,es-tabla]{babel}
+% es-noshorthands: evita que " active atajos de babel (p. ej. "c -> ç).
+% es-nodecimaldot: punto decimal uniforme en texto, ecuaciones y tablas de R.
+\usepackage[spanish,es-tabla,es-noshorthands,es-nodecimaldot]{babel}
 % Caracteres Unicode emitidos por tablas R (p. ej. Δβ en sensibilidad Cook)
 \DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
 \DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
 \DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{caption}
@@ -27,43 +32,48 @@
 % Rutas relativas desde informe/ hacia outputs/
 \graphicspath{{../outputs/figuras/}}
 
-% Listings (anexo de código R; literates para UTF-8 bajo pdflatex)
-\lstset{
+% Listings (anexo de código R). pdflatex no maneja UTF-8 multibyte dentro de
+% listings: extendedchars + literate mapean tildes, ñ y símbolos a comandos
+% LaTeX. columns=flexible evita el espaciado artificial de columnas fijas.
+\definecolor{codigofondo}{gray}{0.97}
+\lstdefinestyle{codigoR}{
+  language=R,
+  inputencoding=utf8,
+  extendedchars=true,
   basicstyle=\ttfamily\footnotesize,
-  breaklines=true,
-  breakatwhitespace=true,
+  backgroundcolor=\color{codigofondo},
   frame=single,
-  columns=fullflexible,
-  showstringspaces=false,
-  commentstyle=\color{gray},
-  keywordstyle=\bfseries,
+  rulecolor=\color{gray!60},
+  breaklines=true,
+  breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{gray}{\(\hookrightarrow\)}\space},
+  columns=flexible,
+  basewidth={0.5em,0.42em},
   keepspaces=true,
+  showstringspaces=false,
+  upquote=true,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=6pt,
+  xleftmargin=2em,
+  commentstyle=\itshape\color{gray!70!black},
+  keywordstyle=\bfseries\color{blue!45!black},
+  stringstyle=\color{green!35!black},
   literate=
     {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
     {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
-    {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"{u}}}1 {Ü}{{\"{U}}}1
-    {—}{{\textemdash}}1 {–}{{\textendash}}1 {→}{{->}}1
-    {…}{{...}}1 {×}{{\(\times\)}}1 {²}{{\textsuperscript{2}}}1
-    {≥}{{\(\geq\)}}1 {≤}{{\(\leq\)}}1 {≠}{{\(\neq\)}}1
-    {−}{{\(-)}}1 {≈}{{\(\approx\)}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+    {—}{{--}}2 {–}{{-}}1 {→}{{->}}2 {…}{{...}}3
+    {×}{{\(\times\)}}1 {²}{{\textasciicircum{}2}}2
+    {≥}{{>=}}2 {≤}{{<=}}2 {≠}{{!=}}2 {−}{{-}}1 {≈}{{\(\approx\)}}1
     {Δ}{{\(\Delta\)}}1 {β}{{\(\beta\)}}1
 }
+\lstset{style=codigoR}
 
 \captionsetup{font=small, labelfont=bf}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{1.2em}
 \emergencystretch=2em
-
-\title{%
-  Factores socioeconómicos e institucionales asociados al puntaje global\\
-  en la prueba Saber~11: un modelo de regresión lineal múltiple%
-}
-\author{%
-  \textbf{[Autores]}\\[0.4em]
-  \small Curso: \textbf{[Nombre del curso]}\\
-  \small Universidad: \textbf{[Universidad]}%
-}
-\date{\textbf{Fecha}}
 
 \begin{document}
 
@@ -71,9 +81,9 @@
 \begin{titlepage}
   \centering
   \vspace*{1.5cm}
-  {\Large Universidad: \textbf{[Universidad Nacional de Colombia]}\par}
+  {\Large Universidad: \textbf{Universidad Nacional de Colombia}\par}
   \vspace{0.6cm}
-  {\large Curso: \textbf{[Analisis de Regresion]}\par}
+  {\large Curso: \textbf{Análisis de Regresión}\par}
   \vspace{2.0cm}
   {\LARGE\bfseries Factores socioeconómicos e institucionales\\
   asociados al puntaje global en la prueba Saber~11\par}
@@ -82,13 +92,13 @@
   \vspace{2.2cm}
   {\large Autores:\par}
   \vspace{0.3cm}
-  {\large \textbf{[Juan Diego Diaz Avila]}\\[0.2em] \textbf{[Inti Abraham Olaya Quinchia]}\\[0.2em] \textbf{[Francisco Molina Guarnizo]}\par}
+  {\large \textbf{Juan Diego Diaz Avila}\\[0.2em] \textbf{Inti Abraham Olaya Quinchia}\\[0.2em] \textbf{Francisco Molina Guarnizo}\par}
   \vfill
-  {\large Fecha: \textbf{[Diciembre 2026]}\par}
+  {\large Fecha: \textbf{Diciembre 2026}\par}
   \vspace{1cm}
 \end{titlepage}
 
-\tableofcontents
+{\small\setlength{\parskip}{0pt}\tableofcontents}
 \newpage
 
 % ===================== SECCIONES =====================

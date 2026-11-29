@@ -21,6 +21,30 @@ puntos); internet (\(+8.9237\)) y computador (\(+7.9671\)); y un AME de edad
 negativo (\(-7.9631\)), coherente con extraedad. El hacinamiento exhibe forma
 cóncava (vértice cercano a 2.91 personas por cuarto).
 
+\paragraph{Veredicto sobre las hipótesis H1--H8.}
+\begin{itemize}[leftmargin=*, itemsep=0.15em]
+  \item \textbf{H1 (estrato):} no se sostiene de forma condicional;
+        \texttt{fami\_estratovivienda} fue eliminada por BIC, de modo que su
+        gradiente bivariado queda absorbido por la educación parental y los
+        activos del hogar.
+  \item \textbf{H2 (no oficial):} respaldada, \(+8.7515\) puntos frente a
+        OFICIAL (\(p = 0.0001\)).
+  \item \textbf{H3 (urbano):} respaldada, RURAL \(-13.0582\) puntos
+        (\(p < 0.001\)).
+  \item \textbf{H4 (educación materna):} respaldada en los niveles técnico
+        (\(+12.7695\)) y profesional (\(+14.7190\)); los escalones intermedios
+        no son significativos.
+  \item \textbf{H5 (internet/computador):} respaldada, \(+8.9237\) y
+        \(+7.9671\) puntos.
+  \item \textbf{H6 (edad):} respaldada, AME \(= -7.9631\) puntos por año.
+  \item \textbf{H7 (hacinamiento):} respaldada solo en el tramo de
+        hacinamiento crítico (\(x_h > 2.91\)); en el tramo bajo--moderado la
+        pendiente parcial es positiva (AME \(= 3.9603\)).
+  \item \textbf{H8 (naturaleza \(\times\) zona):} evidencia débil; la
+        interacción es significativa en M4 (\(p = 0.0228\)) pero no sobrevive
+        la penalización BIC.
+\end{itemize}
+
 \paragraph{Validez inferencial.}
 El Capítulo~3 respalda la inferencia sobre coeficientes con matices explícitos:
 media cero cumplida; heterocedasticidad detectada (Breusch-Pagan
@@ -34,8 +58,8 @@ acotada (\(\max\text{Cook} = 0.0061\)).
 
 \paragraph{Uso predictivo.}
 Los cinco perfiles del Capítulo~4 ilustran una brecha de \(103.0144\) puntos
-entre el escenario rural oficial vulnerable (P1: \(\hat{y} = 204.2702\)) y el
-urbano privado de alto capital (P5: \(\hat{y} = 307.2846\)). Los IC de la media
+entre el escenario rural oficial vulnerable (P1: \(\hat{Y} = 204.2702\)) y el
+urbano privado de alto capital (P5: \(\hat{Y} = 307.2846\)). Los IC de la media
 condicional son relativamente estrechos (amplitudes \(\approx 8\)--\(14\)
 puntos); los IP individuales son anchos (\(\approx 172\) puntos) y recuerdan
 que el residual idiosincrático domina la incertidumbre de un caso puntual.

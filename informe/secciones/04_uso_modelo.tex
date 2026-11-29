@@ -53,17 +53,17 @@ Las covariables usadas son únicamente las retenidas en M5\_step:
 Los rangos muestrales de las continuas son edad en \([14,\,30]\) (mediana~17)
 y hacinamiento en \([0.3,\,9]\) (mediana~1.75).
 La Tabla~\ref{tab:cap04-perfiles} define el gradiente P1\(\rightarrow\)P5
-(de menor a mayor \(\hat{y}\) esperado).
+(de menor a mayor \(\hat{Y}\) esperado); las variables se presentan en filas
+y los perfiles en columnas.
 
 \begin{table}[H]
   \centering
   \caption{Cinco perfiles contrastantes (género fijo en F).}
   \label{tab:cap04-perfiles}
   \scriptsize
-  \setlength{\tabcolsep}{2pt}
-  \resizebox{\textwidth}{!}{%
-    \input{../outputs/tablas/cap04/perfiles_estudiantes.tex}%
-  }
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \input{../outputs/tablas/cap04/perfiles_estudiantes_compacta.tex}
 \end{table}
 
 \begin{itemize}[leftmargin=*]
@@ -88,7 +88,7 @@ La Tabla~\ref{tab:cap04-perfiles} define el gradiente P1\(\rightarrow\)P5
 \label{subsec:cap04-pred}
 
 La Tabla~\ref{tab:cap04-int} y la Figura~\ref{fig:cap04-pred} resumen las
-estimaciones. El \(\hat{y}\) crece de \(204.2702\) (P1) a \(307.2846\) (P5).
+estimaciones. El valor esperado \(\hat{Y}\) crece de \(204.2702\) (P1) a \(307.2846\) (P5).
 La brecha P5\(-\)P1 es \(103.0144\) puntos: el perfil urbano privado de alto
 capital educativo tiene un \texttt{punt\_global} esperado 103.01 puntos por
 encima del perfil rural oficial vulnerable, con género fijo en F.
@@ -104,13 +104,13 @@ incertidumbre dominante para un estudiante individual es el residual
 
 \begin{table}[H]
   \centering
-  \caption{Predicciones con IC~95\% clásico, IC~95\% HC3 e IP~95\%.}
+  \caption{Predicciones con IC~95\% clásico, IC~95\% HC3 e IP~95\%
+  (intervalos \([\text{inferior},\,\text{superior}]\); IP/IC: razón de
+  amplitudes; cifras a cuatro decimales en \texttt{intervalos\_perfiles.csv}).}
   \label{tab:cap04-int}
   \scriptsize
-  \setlength{\tabcolsep}{2pt}
-  \resizebox{\textwidth}{!}{%
-    \input{../outputs/tablas/cap04/intervalos_perfiles.tex}%
-  }
+  \setlength{\tabcolsep}{4pt}
+  \input{../outputs/tablas/cap04/intervalos_perfiles_compacta.tex}
 \end{table}
 
 \begin{figure}[H]
@@ -138,7 +138,7 @@ El gradiente P1\(\rightarrow\)P5 combina, de forma concurrente, zona,
 naturaleza del colegio, jornada, capital educativo parental, edad,
 hacinamiento y activos digitales. No aísla un único coeficiente: ilustra el
 traslado acumulado de las asociaciones estimadas en el Capítulo~2 hacia
-escenarios realistas. P3 (\(\hat{y} = 250.9367\)) queda próximo a la media
+escenarios realistas. P3 (\(\hat{Y} = 250.9367\)) queda próximo a la media
 muestral (\(253.385\)), lo que respalda su rol de perfil ``típico''. La brecha
 de 103 puntos entre extremos es sustancial frente a un RSE de unos 44 puntos:
 equivale a más de dos errores residuales tipificados entre medias

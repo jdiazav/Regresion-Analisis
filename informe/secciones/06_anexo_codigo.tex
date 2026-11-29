@@ -2,118 +2,312 @@
 \section{Anexo: código reproducible en R}
 \label{sec:anexo}
 
-Este anexo incrusta fragmentos de los scripts ejecutados
-(\texttt{R/01}--\texttt{R/04}). El código mostrado es el archivo fuente real
-mediante \texttt{\textbackslash lstinputlisting}; no se reescribe a mano. Cada
-bloque va acompañado de una nota técnica y de su lectura estadística.
+Este anexo incluye \emph{completos} los cuatro scripts de análisis
+(\texttt{R/01}--\texttt{R/04}), divididos en bloques lógicos, más las funciones
+auxiliares de \texttt{R/utils\_exportacion.R} que implementan los cálculos
+estadísticos no estándar. El código se incrusta desde el archivo fuente real con
+\texttt{\textbackslash lstinputlisting}, de modo que no se reescribe a mano; la
+numeración de líneas coincide con la del archivo. Cada bloque va acompañado de
+una \emph{nota técnica} (qué hace el código) y de una \emph{interpretación}
+(qué significa su salida). La base \texttt{data/processed/saber11\_limpio.rds}
+se reconstruye con \texttt{Rscript R/00\_descarga\_y\_limpieza.R}; luego basta
+ejecutar, desde la raíz del repositorio, \texttt{Rscript R/01\_analisis\_descriptivo.R}
+y así sucesivamente hasta \texttt{R/04\_uso\_modelo.R}.
 
-\subsection{Análisis descriptivo (Capítulo~1)}
+% =====================================================================
+\subsection{Análisis descriptivo (\texttt{R/01\_analisis\_descriptivo.R})}
+\label{subsec:anexo-01}
 
-\lstinputlisting[
-  language=R,
-  firstline=1,
-  lastline=40,
-  caption={Carga, semilla y preparación descriptiva (\texttt{R/01}).},
-  label={lst:cap01-inicio}
-]{../R/01_analisis_descriptivo.R}
+\lstinputlisting[firstline=1, lastline=42, firstnumber=1,
+  caption={Configuración, lectura de la muestra y verificación del índice de activos.},
+  label={lst:01-carga}]{../R/01_analisis_descriptivo.R}
 
-\paragraph{Nota técnica.}
-El script fija \texttt{set.seed(2026)}, carga la muestra limpia y construye
-resúmenes univariados/bivariados sin emplear subpuntajes del examen como
-predictoras.
+\paragraph{Nota técnica.} Fija \texttt{set.seed(2026)}, carga las librerías y
+las funciones de exportación, lee \texttt{saber11\_limpio.rds} y comprueba que
+contiene exactamente las 17 variables esperadas, entre 3000 y 4500 filas y
+ningún \texttt{NA}. Después recalcula \texttt{indice\_activos} como suma de las
+cuatro binarias de tenencia y detiene la ejecución si alguna fila discrepa.
 
-\paragraph{Interpretación.}
-Las salidas de este bloque alimentan las tablas y figuras del Capítulo~1
-(medias por grupo, \(\eta^2\), correlaciones e hipótesis empíricas) que
-orientan la especificación del MRLM.
+\paragraph{Interpretación.} La verificación confirma que
+\texttt{indice\_activos} es combinación lineal exacta de las binarias
+(\texttt{es\_suma\_exacta = TRUE}); incluir ambos en un mismo modelo haría
+singular a \(X'X\). Por eso el Capítulo~2 compara M1 (binarias) contra M2
+(índice) en lugar de usarlos juntos.
 
-\subsection{Ajuste y selección del modelo (Capítulo~2)}
+\lstinputlisting[firstline=44, lastline=98, firstnumber=44,
+  caption={Tabla descriptiva, tablas de contingencia y correlaciones.},
+  label={lst:01-descriptivos}]{../R/01_analisis_descriptivo.R}
 
-\lstinputlisting[
-  language=R,
-  firstline=1,
-  lastline=45,
-  caption={Inicio del ajuste secuencial M1--M6 (\texttt{R/02}).},
-  label={lst:cap02-inicio}
-]{../R/02_ajuste_modelo.R}
+\paragraph{Nota técnica.} Calcula media, DE, mediana, IQR y rango de las
+numéricas y frecuencias por nivel de las categóricas
+(Tabla~\ref{tab:cap01-descriptivo}); construye cuatro tablas de contingencia y
+marca las celdas con \(n < 15\); y estima correlaciones de Pearson y Spearman
+con su prueba \texttt{cor.test} para cada par de numéricas.
 
-\paragraph{Nota técnica.}
-Se definen candidatos aditivos, no lineales e interacciones con soporte, y se
-aplica selección \texttt{step()} con penalización BIC (\(k=\log n\)).
+\paragraph{Interpretación.} Las celdas escasas (NO~OFICIAL \(\times\)
+Estrato~6, S \(\times\) RURAL, NOCHE \(\times\) RURAL) son la razón para no
+especificar esas interacciones en M4. Las correlaciones muestran la asociación
+negativa de la edad y positiva del índice de activos con \texttt{punt\_global}
+(Tabla~\ref{tab:cap01-corr}).
 
-\paragraph{Interpretación.}
-El resultado operativo es M5\_step (\(k = 23\)), con \(R^2 = 0.2594\) y
-\(R^2_{\text{adj}} = 0.2553\), exportado a
-\texttt{outputs/modelos/modelo\_final.rds} para los capítulos siguientes.
+\lstinputlisting[firstline=100, lastline=144, firstnumber=100,
+  caption={Medias por grupo, pruebas de comparación y \(V\) de Cramér.},
+  label={lst:01-grupos}]{../R/01_analisis_descriptivo.R}
 
-\subsection{Validación: CV, supuestos y HC3 (Capítulo~3)}
+\paragraph{Nota técnica.} Para cada factor obtiene \(n\), media, DE, mediana e
+IQR de \texttt{punt\_global}; aplica \(t\) de Welch y Wilcoxon a los factores
+binarios, ANOVA y Kruskal--Wallis a los de más de dos niveles, y calcula
+\(\eta^2 = \mathrm{SC}_{\text{entre}}/\mathrm{SC}_{\text{total}}\). La \(V\) de
+Cramér se obtiene de la \(\chi^2\) de independencia como
+\(\sqrt{\chi^2/(n\,(\min(r,c)-1))}\).
 
-\lstinputlisting[
-  language=R,
-  firstline=27,
-  lastline=43,
-  caption={Bondad de ajuste y CV 10-fold (\texttt{R/03}).},
-  label={lst:cap03-cv}
-]{../R/03_validacion_modelo.R}
+\paragraph{Interpretación.} Jornada y educación parental son los factores con
+mayor \(\eta^2\) y \texttt{cole\_bilingue} es el único que no discrimina
+(Tabla~\ref{tab:cap01-pruebas}). La mayor \(V\) de Cramér, entre estrato y
+naturaleza del colegio (Tabla~\ref{tab:cap01-cramer}), advierte que ambos
+compiten por la misma variación en el modelo multivariado.
 
-\paragraph{Nota técnica.}
-Se comparan M5, M1 y M4 in-sample y con validación cruzada 10-fold bajo la
-misma semilla~2026.
+\lstinputlisting[firstline=146, lastline=213, firstnumber=146,
+  caption={Gráficas descriptivas y exportación de salidas del Capítulo~1.},
+  label={lst:01-graficas}]{../R/01_analisis_descriptivo.R}
 
-\paragraph{Interpretación.}
-M5 obtiene \(\text{RMSE}_{\text{CV}} = 43.8174\) y
-\(R^2_{\text{cv}} = 0.2510\), casi idéntico a M4 y superior a M1: la parsimonia
-no implica sobreajuste detectable fuera de muestra.
+\paragraph{Nota técnica.} Genera con \texttt{ggplot2} el histograma con
+densidad, los diagramas de violín y caja por estrato, educación materna,
+naturaleza \(\times\) zona y jornada, los diagramas de dispersión con suavizado
+LOESS y el gráfico de medias por estrato \(\times\) naturaleza con bandas
+\(\pm 1.96\,\text{EE}\). La sección final solo llama a las funciones de
+exportación (\texttt{.tex}, \texttt{.csv}, \texttt{.pdf}, \texttt{.png},
+\texttt{.txt}).
 
-\lstinputlisting[
-  language=R,
-  firstline=64,
-  lastline=79,
-  caption={RESET, media cero e inicio de homocedasticidad (\texttt{R/03}).},
-  label={lst:cap03-supuestos}
-]{../R/03_validacion_modelo.R}
+\paragraph{Interpretación.} Las curvas LOESS de edad y hacinamiento
+(Figuras~\ref{fig:cap01-loess-edad} y~\ref{fig:cap01-loess-hac}) no son rectas,
+lo que motiva los términos cuadráticos de M3; el gráfico de medias
+(Figura~\ref{fig:cap01-interaccion}) sugiere visualmente una interacción
+estrato \(\times\) naturaleza que, por falta de soporte muestral, no se modela.
 
-\paragraph{Nota técnica.}
-\texttt{resettest} evalúa omisión/linealidad; \texttt{t.test} verifica media
-cero; \texttt{bptest}, Bartlett y Levene contrastan varianza constante.
+% =====================================================================
+\subsection{Ajuste y selección del modelo (\texttt{R/02\_ajuste\_modelo.R})}
+\label{subsec:anexo-02}
 
-\paragraph{Interpretación.}
-Media cero se cumple (\(p = 1\)); Breusch-Pagan rechaza homocedasticidad
-(\(p = 5.781\times 10^{-6}\)), concentrada en cuartiles de \(\hat{Y}\).
+\lstinputlisting[firstline=1, lastline=29, firstnumber=1,
+  caption={Configuración, control de exogeneidad y codificación de factores.},
+  label={lst:02-factores}]{../R/02_ajuste_modelo.R}
 
-\lstinputlisting[
-  language=R,
-  firstline=145,
-  lastline=159,
-  caption={Errores estándar robustos HC3 ante heterocedasticidad (\texttt{R/03}).},
-  label={lst:cap03-hc3}
-]{../R/03_validacion_modelo.R}
+\paragraph{Nota técnica.} Fija contrastes de tratamiento
+(\texttt{contr.treatment}), verifica que ninguna de las seis variables
+prohibidas exista en la base (exogeneidad estricta) y recodifica los factores
+con su categoría base explícita mediante \texttt{preparar\_df\_modelo}
+(Listing~\ref{lst:utils-prep}).
 
-\paragraph{Nota técnica.}
-Si \(p_{\text{BP}} < 0.05\), se contrastan \texttt{coeftest} clásico y con
-\texttt{vcovHC(..., type = "HC3")}, marcando cambios de significancia al 5\%.
+\paragraph{Interpretación.} Con contrastes de tratamiento cada coeficiente de
+un factor es la diferencia de medias condicionales frente a la categoría base
+(Estrato~1, OFICIAL, URBANO, MAÑANA, etc.), lo que da a los coeficientes del
+Capítulo~2 su lectura directa en puntos.
 
-\paragraph{Interpretación.}
-Ningún coeficiente cambia de decisión al 5\%: la inferencia sobre
-\(\hat{\boldsymbol{\beta}}\) es estable bajo heterocedasticidad de White.
+\lstinputlisting[firstline=30, lastline=64, firstnumber=30,
+  caption={Modelos aditivos M1/M2 y modelo no lineal M3.},
+  label={lst:02-m1m3}]{../R/02_ajuste_modelo.R}
 
-\subsection{Uso del modelo: perfiles e intervalos (Capítulo~4)}
+\paragraph{Nota técnica.} Ajusta M1 (binarias de activos) y M2 (índice) con
+\texttt{lm()} y elige el ganador por \(R^2_{\text{adj}}\), con AIC, BIC y RSE
+como desempates. Sobre el ganador añade \(I(\texttt{edad\_anios}^2)\) e
+\(I(\texttt{indice\_hacinamiento}^2)\) y retiene cada cuadrático solo si la
+prueba \(F\) parcial (\texttt{anova\_parcial}) tiene \(p < 0.05\).
 
-\lstinputlisting[
-  language=R,
-  firstline=28,
-  lastline=74,
-  caption={Definición de perfiles y predicción IC/IP/HC3 (\texttt{R/04}).},
-  label={lst:cap04-pred}
-]{../R/04_uso_modelo.R}
+\paragraph{Interpretación.} Gana M1, de modo que se conservan las binarias de
+activos. Ambos cuadráticos son significativos (Tabla~\ref{tab:cap02-fparcial}):
+la relación de edad y hacinamiento con el puntaje es curva, como anticipaban
+los LOESS.
 
-\paragraph{Nota técnica.}
-Se construyen cinco perfiles dentro de \texttt{xlevels} y rangos muestrales;
-\texttt{predict(..., interval = "confidence"/"prediction")} y un IC HC3
-auxiliar estiman medias e individuos nuevos.
+\lstinputlisting[firstline=66, lastline=97, firstnumber=66,
+  caption={Interacciones con soporte (M4) y selección por pasos (M5).},
+  label={lst:02-m4m5}]{../R/02_ajuste_modelo.R}
 
-\paragraph{Interpretación.}
-La brecha P5\(-\)P1 es \(103.0144\) puntos en media condicional, con IC
-relativamente estrechos e IP amplios (\(\approx 172\) puntos), coherente con un
-RSE cercano a 44 puntos y con la cautela sobre normalidad residual del
-Capítulo~3.
+\paragraph{Nota técnica.} Agrega una a una las interacciones candidatas con
+soporte muestral y conserva las que superan la \(F\) parcial al 5\%. Luego
+aplica \texttt{step()} bidireccional con penalización AIC (\(k=2\)) y BIC
+(\(k=\log n\)) y una eliminación hacia atrás con AIC;
+\texttt{seleccionar\_step} prefiere el modelo BIC salvo que pierda más de
+\(0.005\) de \(R^2_{\text{adj}}\) frente al AIC.
+
+\paragraph{Interpretación.} Solo naturaleza \(\times\) zona entra a M4
+(\(p = 0.0228\)), pero el criterio BIC, más exigente con la complejidad, la
+elimina junto con estrato, carácter, bilingüismo, automóvil y lavadora. El
+resultado es M5\_step con \(k = 23\) coeficientes.
+
+\lstinputlisting[firstline=99, lastline=128, firstnumber=99,
+  caption={Alternativa log-lineal M6 y tabla comparativa de candidatos.},
+  label={lst:02-m6}]{../R/02_ajuste_modelo.R}
+
+\paragraph{Nota técnica.} Ajusta M6 con la misma estructura de M5 sobre
+\(\log(\texttt{punt\_global})\), retransforma las predicciones con
+\(\exp(\cdot)\) para medir \(R^2\) y RMSE en la escala original, y solo elige
+el logaritmo si mejora a la vez la asimetría residual, el \(R^2\) y el RMSE.
+Finalmente reúne métricas y pruebas \(F\) parciales de todos los candidatos.
+
+\paragraph{Interpretación.} M6 no mejora el ajuste en escala original
+(Tabla~\ref{tab:cap02-modelos}); se mantiene la escala lineal, cuyos
+coeficientes se leen directamente en puntos del examen.
+
+\lstinputlisting[firstline=130, lastline=202, firstnumber=130,
+  caption={Inferencia del modelo final, efectos marginales y exportación.},
+  label={lst:02-final}]{../R/02_ajuste_modelo.R}
+
+\paragraph{Nota técnica.} Obtiene \texttt{summary()}, IC al 95\%
+(\texttt{confint}), ANOVA secuencial y tipo~II (\texttt{car::Anova}), la prueba
+\(F\) global frente al modelo nulo y los efectos marginales promedio con
+\texttt{margins}, que promedian \(\hat\beta_x + 2\hat\beta_{x^2}x_i\) sobre la
+muestra. Guarda el modelo final en \texttt{outputs/modelos/modelo\_final.rds}.
+
+\paragraph{Interpretación.} La \(F\) global rechaza
+\(H_0\colon \beta_1=\dots=\beta_{22}=0\) y todos los bloques del modelo final
+son significativos en la ANOVA tipo~II (Tabla~\ref{tab:cap02-anova2}). El AME
+de la edad es negativo y el de hacinamiento positivo
+(Tabla~\ref{tab:cap02-ame}).
+
+% =====================================================================
+\subsection{Validación del modelo (\texttt{R/03\_validacion\_modelo.R})}
+\label{subsec:anexo-03}
+
+\lstinputlisting[firstline=1, lastline=61, firstnumber=1,
+  caption={Carga del modelo, bondad de ajuste, validación cruzada y residuales.},
+  label={lst:03-bondad}]{../R/03_validacion_modelo.R}
+
+\paragraph{Nota técnica.} Carga M5\_step y los candidatos, compara
+\(R^2\), \(R^2_{\text{adj}}\), RSE, AIC y BIC, y estima RMSE, MAE y
+\(R^2_{\text{cv}}\) por validación cruzada de 10 particiones con la misma
+semilla (\texttt{cv\_metricas\_lm}, Listing~\ref{lst:utils-cv}). Construye la
+tabla de diagnóstico con residuales, residuales estandarizados, ajustados,
+\emph{leverage} y distancia de Cook, y los cuartiles de \(\hat{Y}\).
+
+\paragraph{Interpretación.} El error fuera de muestra de M5 es casi igual al
+de M4 y menor que el de M1 (Tabla~\ref{tab:cap03-cv}): la simplificación por
+BIC no cuesta capacidad predictiva ni hay indicios de sobreajuste.
+
+\lstinputlisting[firstline=63, lastline=103, firstnumber=63,
+  caption={RESET, media cero, homocedasticidad y normalidad.},
+  label={lst:03-supuestos}]{../R/03_validacion_modelo.R}
+
+\paragraph{Nota técnica.} \texttt{resettest} contrasta forma funcional
+añadiendo \(\hat{Y}^2\) y \(\hat{Y}^3\); \texttt{t.test} contrasta
+\(E(e_i)=0\); \texttt{bptest} (Breusch--Pagan), Bartlett y Levene contrastan
+varianza constante global y por grupos; Shapiro--Wilk, Jarque--Bera,
+Anderson--Darling y Kolmogorov--Smirnov contrastan normalidad, complementados
+con la asimetría y la curtosis muestrales.
+
+\paragraph{Interpretación.} La media cero se cumple; Breusch--Pagan rechaza
+homocedasticidad, con la heterogeneidad ligada a los cuartiles de \(\hat{Y}\)
+(Tabla~\ref{tab:cap03-homo}); las pruebas de normalidad rechazan por la alta
+potencia que da \(n = 4000\), aunque la asimetría y la curtosis indican una
+forma cercana a la normal (Tabla~\ref{tab:cap03-norm}).
+
+\lstinputlisting[firstline=105, lastline=142, firstnumber=105,
+  caption={Incorrelación, multicolinealidad e influencia.},
+  label={lst:03-vif}]{../R/03_validacion_modelo.R}
+
+\paragraph{Nota técnica.} Calcula Durbin--Watson y Ljung--Box; el GVIF
+ajustado \(\text{GVIF}^{1/(2\,\text{gl})}\) en el modelo completo y en su
+versión aditiva sin cuadráticos; los umbrales \(2p/n\) para \emph{leverage} y
+\(4/n\) para Cook; y reajusta el modelo sin las observaciones sobre el umbral
+de Cook para medir el cambio en \(R^2\) y en cada \(\hat\beta\).
+
+\paragraph{Interpretación.} No hay autocorrelación detectable. El GVIF alto de
+edad y su cuadrado es estructural (\(X\) y \(X^2\)); sin cuadráticos ningún
+GVIF ajustado supera el umbral (Tabla~\ref{tab:cap03-vif-adit}). Excluir las
+observaciones influyentes no cambia signos ni órdenes de magnitud
+(Tabla~\ref{tab:cap03-sens}).
+
+\lstinputlisting[firstline=144, lastline=207, firstnumber=144,
+  caption={Errores estándar robustos HC3, resumen de supuestos y exportación.},
+  label={lst:03-hc3}]{../R/03_validacion_modelo.R}
+
+\paragraph{Nota técnica.} Si \(p_{\text{BP}} < 0.05\), la función
+\texttt{vcovHC} del paquete \texttt{sandwich} estima la matriz robusta
+\(\widehat{V}_{\text{HC3}}\); con ella se recalcula la inferencia y se marca
+qué coeficientes cambian de decisión al 5\%. Luego se consolida el veredicto de
+cada supuesto en una sola tabla.
+
+\paragraph{Interpretación.} Ningún coeficiente cambia de decisión con HC3
+(Tabla~\ref{tab:cap03-hc3}): la heterocedasticidad detectada no altera las
+conclusiones inferenciales del Capítulo~2.
+
+% =====================================================================
+\subsection{Uso del modelo (\texttt{R/04\_uso\_modelo.R})}
+\label{subsec:anexo-04}
+
+\lstinputlisting[firstline=1, lastline=61, firstnumber=1,
+  caption={Carga del modelo y definición de los cinco perfiles.},
+  label={lst:04-perfiles}]{../R/04_uso_modelo.R}
+
+\paragraph{Nota técnica.} Carga el modelo final y la muestra, confirma que la
+fórmula no contiene variables prohibidas y construye cinco perfiles usando solo
+niveles presentes en \texttt{modelo\_final\$xlevels} y valores de edad y
+hacinamiento dentro del rango muestral; \texttt{verificar\_perfiles} certifica
+que no hay extrapolación.
+
+\paragraph{Interpretación.} Los perfiles recorren un gradiente de contexto
+desfavorable (P1) a favorable (P5) con género fijo, de modo que sus diferencias
+reflejan solo las covariables socioeconómicas e institucionales
+(Tabla~\ref{tab:cap04-perfiles}).
+
+\lstinputlisting[firstline=62, lastline=101, firstnumber=62,
+  caption={Predicción con IC clásico, IP e IC robusto HC3; gráfico y exportación.},
+  label={lst:04-pred}]{../R/04_uso_modelo.R}
+
+\paragraph{Nota técnica.} \texttt{predict(..., interval = "confidence")} da el
+IC de la media condicional
+\(\hat\mu(\mathbf{x}_0) \pm t_{n-p}\,\widehat{\mathrm{se}}\);
+\texttt{interval = "prediction"} da el IP, que suma \(\hat\sigma^2\) a la
+varianza; \texttt{ic\_media\_hc3} (Listing~\ref{lst:utils-hc3}) repite el IC
+con \(\mathbf{x}_0'\widehat{V}_{\text{HC3}}\mathbf{x}_0\). Se comprueba que
+todo IP es más ancho que su IC y que las cotas caen en \([0,\,500]\).
+
+\paragraph{Interpretación.} Los IC son estrechos y casi idénticos con HC3,
+mientras los IP son mucho más anchos (Tabla~\ref{tab:cap04-int}): el modelo
+estima con precisión el puntaje \emph{promedio} de cada perfil, pero el puntaje
+de un estudiante individual conserva una incertidumbre dominada por
+\(\hat\sigma\).
+
+% =====================================================================
+\subsection{Funciones auxiliares clave (\texttt{R/utils\_exportacion.R})}
+\label{subsec:anexo-utils}
+
+\lstinputlisting[firstline=132, lastline=138, firstnumber=132,
+  caption={Prueba \(F\) parcial entre modelos anidados.},
+  label={lst:utils-anova}]{../R/utils_exportacion.R}
+
+\paragraph{Nota técnica e interpretación.} Compara un modelo reducido con uno
+completo mediante \texttt{anova()} y devuelve las SCE de ambos, los grados de
+libertad de la diferencia, el estadístico \(F\) y su valor-\(p\) en columnas
+nombradas. Un \(p < 0.05\) indica que el bloque añadido reduce la SCE más de lo
+esperable por azar.
+
+\lstinputlisting[firstline=161, lastline=178, firstnumber=161,
+  caption={Validación cruzada de \(k\) particiones.},
+  label={lst:utils-cv}]{../R/utils_exportacion.R}
+
+\paragraph{Nota técnica e interpretación.} Asigna aleatoriamente cada
+observación a una de \(k\) particiones con la semilla fija, reajusta el modelo
+\(k\) veces dejando fuera una partición y predice sobre ella. RMSE, MAE y
+\(R^2_{\text{cv}}\) miden así el error de predicción sobre datos no usados en el
+ajuste.
+
+\lstinputlisting[firstline=544, lastline=569, firstnumber=544,
+  caption={Codificación de factores con categoría base explícita.},
+  label={lst:utils-prep}]{../R/utils_exportacion.R}
+
+\paragraph{Nota técnica e interpretación.} Convierte cada categórica en factor
+con el orden de niveles deseado (la primera es la base) y le asigna contrastes
+de tratamiento; también crea \(\log(\texttt{punt\_global})\) para M6. Esto fija
+la interpretación de cada coeficiente como diferencia frente a la base.
+
+\lstinputlisting[firstline=822, lastline=833, firstnumber=822,
+  caption={IC de la media condicional con errores estándar HC3.},
+  label={lst:utils-hc3}]{../R/utils_exportacion.R}
+
+\paragraph{Nota técnica e interpretación.} Construye la matriz de diseño
+\(X_0\) de los perfiles, calcula \(\hat\mu = X_0\hat{\boldsymbol\beta}\) y su
+error estándar robusto
+\(\sqrt{\operatorname{diag}(X_0\widehat{V}_{\text{HC3}}X_0')}\). Si este IC
+coincide con el clásico, como ocurre en el Capítulo~4, la heterocedasticidad no
+afecta la precisión de las medias condicionales.

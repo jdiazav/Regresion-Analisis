@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
   library(dplyr); library(tibble); library(ggplot2); library(knitr); library(sandwich)
 })
 source("R/utils_exportacion.R")
-stopifnot(file.exists("AGENTS.MD"), file.exists("outputs/modelos/modelo_final.rds"))
+stopifnot(file.exists("outputs/modelos/modelo_final.rds"))
 theme_set(tema_informe())
 asegurar_dirs_cap(4L)
 

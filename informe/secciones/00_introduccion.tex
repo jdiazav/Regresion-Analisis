@@ -1,4 +1,5 @@
-\section{Resumen e introducción}
+\section*{Resumen e introducción}
+\addcontentsline{toc}{section}{Resumen e introducción}
 \label{sec:introduccion}
 
 El desempeño académico en la prueba Saber~11 concentra, en un único indicador
@@ -10,6 +11,15 @@ examen ---estrato, naturaleza y jornada del colegio, zona urbano-rural,
 educación parental, activos del hogar, edad e índice de hacinamiento--- sin
 emplear como predictoras los subpuntajes ni los niveles de desempeño de la
 propia prueba.
+
+Se modela \texttt{punt\_global}, y no un subpuntaje aislado como el de
+matemáticas, para capturar el desempeño académico integral del estudiante a
+partir de determinantes exógenos al examen. Explicar un subpuntaje con los
+demás subpuntajes sería poco informativo, pues ambos miden la misma habilidad
+latente en la misma sesión; en cambio, un modelo con covariables del hogar, del
+colegio y demográficas permite anticipar el puntaje esperado de un estudiante
+conociendo únicamente su contexto. La unidad de observación es el
+\emph{estudiante}: cada fila de la base corresponde a un evaluado.
 
 Los datos provienen del conjunto abierto de resultados Saber~11
 (Datos Abiertos Colombia, identificador \texttt{kgxf-xxbe}). Tras limpieza y
