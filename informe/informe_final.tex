@@ -1,0 +1,1157 @@
+% !TEX program = pdflatex
+% Informe (doble columna) — MRLM Saber 11 (Colombia)
+% Toda cifra del texto proviene de outputs/resumenes/ y outputs/tablas/.
+\documentclass[10pt,letterpaper,twocolumn]{article}
+
+% ---------------------------------------------------------------------------
+% Página, tipografía y paquetes
+% ---------------------------------------------------------------------------
+\usepackage[letterpaper, top=2cm, bottom=2cm, left=1.8cm, right=1.8cm,
+            columnsep=0.65cm, headheight=13pt, headsep=12pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage[sb]{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage[scaled=0.9,varqu]{zi4}
+\usepackage{microtype}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{caption,subcaption}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{dblfloatfix}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../outputs/figuras/}}
+
+% Paleta: verde oscuro como color principal
+\definecolor{tinta}{HTML}{1C2B24}
+\definecolor{acento}{HTML}{1E5C3A}
+\definecolor{acentosuave}{HTML}{E6F0E9}
+\definecolor{ocre}{HTML}{A8782B}
+\definecolor{ocresuave}{HTML}{FAF4E8}
+\definecolor{gris}{HTML}{66726B}
+\definecolor{fondocodigo}{HTML}{F5F7F5}
+\hypersetup{colorlinks=true, linkcolor=acento, urlcolor=acento, citecolor=acento}
+
+% Títulos compactos
+\titleformat{\section}[block]{\sffamily\bfseries\large\color{tinta}}
+  {\color{acento}\thesection}{0.5em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{tinta}}
+  {\color{acento}\thesubsection}{0.5em}{}
+\titleformat{\paragraph}[runin]{\sffamily\bfseries\color{acento}}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{1.6ex plus .6ex minus .3ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.3ex plus .5ex minus .2ex}{0.5ex}
+\titlespacing*{\paragraph}{0pt}{0.8ex plus .3ex}{0.5em}
+
+% Encabezado y pie
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{gris}Puntaje global Saber~11 · MRLM}
+\fancyhead[R]{\sffamily\footnotesize\color{gris}Diaz, Olaya y Molina}
+\fancyfoot[C]{\sffamily\footnotesize\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{gris!40}\hrule width\headwidth height\headrulewidth}}
+\fancypagestyle{primera}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\sffamily\footnotesize\color{gris}\thepage}}
+
+% Espacios reducidos entre flotantes y texto
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
+\captionsetup{font={footnotesize,sf}, labelfont={bf,color=acento},
+              labelsep=period, justification=raggedright,
+              singlelinecheck=true, skip=3pt}
+\captionsetup[sub]{font={scriptsize,sf}, labelfont={bf}, skip=1pt}
+\renewcommand{\arraystretch}{1.08}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.85}
+
+% Cajas de explicación del código
+\tcbset{nota/.style={enhanced, breakable, boxrule=0pt, arc=1.5pt,
+        left=7pt, right=7pt, top=3pt, bottom=3pt, fontupper=\small,
+        before skip=2pt, after skip=3pt}}
+\newtcolorbox{explicacion}{nota, colback=acentosuave,
+  borderline west={2.2pt}{0pt}{acento},
+  title={Qué hace}, attach title to upper={\quad},
+  coltitle=acento, fonttitle=\sffamily\bfseries\small}
+\newtcolorbox{interpretacion}{nota, colback=ocresuave, after skip=8pt,
+  borderline west={2.2pt}{0pt}{ocre},
+  title={Qué dice la salida}, attach title to upper={\quad},
+  coltitle=ocre, fonttitle=\sffamily\bfseries\small}
+
+\lstdefinestyle{codigoR}{
+  language=R, inputencoding=utf8, extendedchars=true,
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{fondocodigo},
+  frame=l, framerule=2pt, rulecolor=\color{acento!70},
+  framesep=8pt, xleftmargin=2.4em,
+  breaklines=true, postbreak=\mbox{\textcolor{gris}{\(\hookrightarrow\)}\space},
+  columns=flexible, basewidth={0.5em,0.42em},
+  keepspaces=true, showstringspaces=false, upquote=true,
+  numbers=left, numberstyle=\tiny\sffamily\color{gris}, numbersep=12pt,
+  commentstyle=\color{gris}, keywordstyle=\bfseries\color{acento},
+  stringstyle=\color{ocre!85!black},
+  aboveskip=0.4em, belowskip=0.2em,
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {—}{{--}}2 {→}{{->}}2 {…}{{...}}3
+    {×}{{\(\times\)}}1 {−}{{-}}1 {Δ}{{\(\Delta\)}}1 {β}{{\(\beta\)}}1
+}
+\lstset{style=codigoR}
+\captionsetup[lstlisting]{font={small,sf}, labelfont={bf,color=acento}}
+\renewcommand{\lstlistingname}{Código}
+
+\setlist{itemsep=0.1em, topsep=0.2em, parsep=0pt}
+\setlength{\parskip}{0.15em}
+\setlength{\parindent}{1em}
+\emergencystretch=2em
+
+\begin{document}
+
+% ===================== ENCABEZADO (a todo el ancho) =====================
+\twocolumn[{%
+\begin{center}
+  {\sffamily\small\color{gris}Universidad Nacional de Colombia · Análisis de
+  Regresión · Diciembre 2026\par}
+  \vspace{0.4em}
+  {\sffamily\bfseries\LARGE\color{tinta}Puntaje global en Saber~11 según el
+  contexto del hogar, del colegio y del estudiante\par}
+  \vspace{0.3em}
+  {\large Un modelo de regresión lineal múltiple\par}
+  \vspace{0.5em}
+  {Juan Diego Diaz Avila \quad·\quad Inti Abraham Olaya Quinchia \quad·\quad
+   Francisco Molina Guarnizo\par}
+  \vspace{0.3em}
+  {\color{acento}\rule{\linewidth}{0.6pt}}
+\end{center}
+\vspace{0.4em}
+}]
+\thispagestyle{primera}
+
+% ===================== 1. INTRODUCCIÓN =====================
+\section{Introducción}
+
+El puntaje global de Saber~11 (\texttt{punt\_global}) resume el desempeño de
+cada estudiante que termina la educación media en Colombia. Ese número varía
+mucho entre estudiantes, y una parte de la variación se asocia con condiciones
+que el estudiante no elige: la educación de sus padres, los bienes de su hogar,
+el tipo de colegio y la jornada en que estudia. Este trabajo estima un modelo
+de regresión lineal múltiple (MRLM) que relaciona el puntaje global con esas
+condiciones \cite{montgomery2012,kutner2005}, y sigue los cuatro puntos de la
+guía del curso: análisis descriptivo (Sección~\ref{sec:descriptivo}), ajuste del
+modelo (Sección~\ref{sec:ajuste}), validación (Sección~\ref{sec:validacion}) y
+uso del modelo con intervalos de confianza y de predicción
+(Sección~\ref{sec:uso}). El código R completo, con su explicación e
+interpretación, está en el Anexo~\ref{sec:anexo}.
+
+\paragraph{Por qué el puntaje global y no un subpuntaje}
+Elegimos el puntaje global porque nos interesa el desempeño académico en
+conjunto. Por la misma razón no usamos como predictores los subpuntajes ni los
+niveles de desempeño del examen. Explicar el puntaje de matemáticas con el de
+lectura crítica o el de inglés daría un ajuste alto, pero poco útil: todos miden
+habilidades relacionadas en la misma sesión, y el modelo solo diría que quien
+le va bien en una prueba le va bien en otra. Con variables externas al examen
+(socioeconómicas, del hogar, del establecimiento y demográficas) el modelo
+permite, en cambio, estimar el puntaje esperado de un estudiante conociendo
+solo su contexto, antes de que presente la prueba.
+
+\paragraph{Datos}
+Usamos los resultados abiertos del ICFES publicados en Datos Abiertos Colombia
+(conjunto \texttt{kgxf-xxbe}) \cite{icfes2022}, periodo~20224, calendario~A,
+con estado \texttt{PUBLICAR}. La unidad de observación es el \emph{estudiante}:
+cada fila de la base es un evaluado. De 1,065,436 registros del periodo,
+1,060,982 son de calendario~A. Eliminamos las respuestas que no se pueden usar
+en un modelo (``Sin Estrato'', ``No sabe'', edades fuera de \([14,\,30]\),
+entre otras) y nos quedamos con los casos completos: 676,210 estudiantes. Sobre
+ese universo tomamos una muestra aleatoria de \(n = 4000\), estratificada por
+zona y naturaleza del colegio con asignación proporcional y con
+\texttt{set.seed(2026)}, de modo que el análisis se reproduce exactamente.
+Todo el procesamiento se hizo con R \cite{rcore2024}.
+
+% ===================== 2. DESCRIPTIVO =====================
+\section{Análisis descriptivo}
+\label{sec:descriptivo}
+
+\subsection{Descripción de las variables}
+
+La Tabla~\ref{tab:diccionario} define cada variable, su tipo y unidad de
+medida, y la columna de la base del ICFES de la que proviene. Hay dos variables
+construidas. El \emph{índice de hacinamiento} es el número de personas del hogar
+dividido por el número de cuartos; donde la base reporta rangos (por ejemplo,
+``3 a 4 personas'') usamos el punto medio. El \emph{índice de activos} cuenta
+cuántos de cuatro bienes tiene el hogar (internet, computador, automóvil y
+lavadora). Comprobamos que coincide fila por fila con la suma de las cuatro
+variables binarias (0 discrepancias), de modo que no pueden entrar juntas al
+modelo: la matriz \(X'X\) sería singular.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Variables del análisis. Fuente: ICFES, Saber~11, Datos Abiertos
+  Colombia (\texttt{kgxf-xxbe}).}
+  \label{tab:diccionario}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \input{../outputs/tablas/cap01/diccionario_variables.tex}
+\end{table*}
+
+\subsection{Distribución de la respuesta y de las covariables}
+
+El puntaje global promedio de la muestra es 253.38, con desviación estándar de
+50.64. La mediana es 250.00, el rango intercuartílico 75.00 y los valores van de
+143.00 a 433.00. La distribución (Figura~\ref{fig:descriptivo}a) tiene un solo
+pico y una cola derecha algo más larga que la izquierda, sin valores atípicos
+extremos. La edad promedio es 17.33 años (DE~1.45, rango 14 a~30), el
+hacinamiento promedio 1.69 personas por cuarto (DE~0.80, rango 0.3 a~9) y el
+índice de activos 2.33 (DE~1.25, rango 0 a~4). El
+80.15\% de los estudiantes asiste a colegios oficiales y el 86.25\% a colegios
+urbanos. Llama la atención que el Estrato~6 tenga solo 29 estudiantes (0.72\%)
+y que los colegios bilingües sean apenas 47 (1.18\%); ambos hechos limitan lo
+que el modelo puede estimar con esas categorías.
+
+\subsection{Relación del puntaje con cada factor}
+
+La Tabla~\ref{tab:grupos} y las Figuras~\ref{fig:descriptivo}
+y~\ref{fig:descriptivo2} comparan el puntaje entre niveles de cada factor. El
+promedio sube con el estrato, de 242.08 en el Estrato~1 (\(n = 1273\)) a 270.83
+en el Estrato~4 (\(n = 251\)), y luego baja: el Estrato~6 promedia 253.83 con
+solo 29 casos, y su dispersión es la mayor (DE~74.89). Los colegios no oficiales
+promedian 279.47 y los oficiales 246.92, una diferencia bruta de 32.55 puntos;
+los urbanos 256.40 y los rurales 234.49. Según la educación de la madre, el
+promedio va de 230.09 (sin estudios o primaria incompleta) a 281.15
+(profesional o posgrado), con un gradiente casi monótono. Con internet en el
+hogar el promedio es 261.03 y sin él 232.11; con computador 266.51 y sin él
+237.87. En la jornada se ve el contraste mayor: la completa (286.80) supera por
+más de 70 puntos a la nocturna (209.98), y la sabatina (216.01) queda cerca de
+esta.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Media, desviación estándar y mediana de \texttt{punt\_global} por
+  nivel de cada factor.}
+  \label{tab:grupos}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{0.78\textwidth}{!}{\input{../outputs/tablas/cap01/punt_global_por_grupos.tex}}
+\end{table*}
+
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}[t]{0.24\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap01/hist_punt_global.pdf}
+    \caption{Distribución del puntaje.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.24\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap01/box_violin_estrato.pdf}
+    \caption{Por estrato.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.24\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap01/box_violin_educacion_madre.pdf}
+    \caption{Por educación de la madre.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.24\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap01/box_violin_naturaleza_x_zona.pdf}
+    \caption{Por naturaleza y zona.}
+  \end{subfigure}
+  \caption{Distribución de \texttt{punt\_global}, general y por factores.}
+  \label{fig:descriptivo}
+\end{figure*}
+
+\subsection{Medidas de asociación}
+
+Para saber si las diferencias de la sección anterior podrían deberse al azar
+aplicamos pruebas de comparación de grupos (Tabla~\ref{tab:pruebas}): la prueba
+\(t\) de Welch \cite{welch1947}, que no supone varianzas iguales, y la de
+Wilcoxon a los factores de dos niveles, y ANOVA y Kruskal--Wallis a los demás.
+Como medida del tamaño del efecto usamos
+\[
+\eta^2 = \frac{\mathrm{SC}_{\text{entre}}}{\mathrm{SC}_{\text{total}}},
+\]
+la proporción de la varianza del puntaje que explica cada factor por sí solo.
+Los factores con más peso son la jornada (\(\eta^2 = 0.1166\), \(F = 105.500\)),
+la educación de la madre (0.1158, \(F = 130.900\)) y la del padre (0.1028,
+\(F = 114.500\)). Las diferencias por naturaleza del colegio
+(\(t = -15.590\)), zona (\(t = 10.260\)), internet (\(t = -17.760\)) y
+computador (\(t = -18.820\)) tienen \(p < 0.001\). El bilingüismo es el único
+factor sin diferencia detectable (\(t = 1.552\), \(p = 0.1273\),
+\(\eta^2 = 0.0005\)).
+
+\begin{table*}[!t]
+  \centering
+  \caption{Pruebas de comparación de grupos sobre \texttt{punt\_global}.}
+  \label{tab:pruebas}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{0.9\textwidth}{!}{\input{../outputs/tablas/cap01/pruebas_comparacion_grupos.tex}}
+\end{table*}
+
+Entre variables numéricas medimos la correlación de Pearson y la de Spearman
+(Tabla~\ref{tab:corr}); la segunda detecta relaciones monótonas aunque no sean
+lineales. El puntaje se correlaciona con la edad (Pearson \(r = -0.2632\),
+Spearman \(-0.2805\)), con el índice de activos (\(r = 0.3338\), Spearman
+0.3351) y, débilmente, con el hacinamiento (\(r = -0.0923\), Spearman
+\(-0.0747\)). Entre las propias covariables el hacinamiento y los activos
+tienen correlación negativa (\(r = -0.2739\)), señal de que los hogares más
+hacinados tienen menos bienes: esto explica por qué el efecto del hacinamiento
+cambia cuando se controlan los demás factores (Sección~\ref{sec:ajuste}).
+
+\begin{table}[!htb]
+  \centering
+  \caption{Correlaciones entre variables numéricas.}
+  \label{tab:corr}
+  \scriptsize
+  \resizebox{\linewidth}{!}{\input{../outputs/tablas/cap01/correlaciones_numericas.tex}}
+\end{table}
+
+Entre factores categóricos usamos la \(V\) de Cramér,
+\(V = \sqrt{\chi^2/(n\,(\min(r,c)-1))}\), que va de 0 (independencia) a 1
+(asociación perfecta). La mayor es la de estrato y naturaleza del colegio
+(\(V = 0.3477\)), seguida por internet y estrato (0.3113); las demás son
+menores (Tabla~\ref{tab:cramer}). Que estrato y naturaleza estén tan asociados
+anticipa que en el modelo compitan por la misma variación.
+
+\begin{table}[!htb]
+  \centering
+  \caption{\(V\) de Cramér entre pares de factores.}
+  \label{tab:cramer}
+  \scriptsize
+  \resizebox{\linewidth}{!}{\input{../outputs/tablas/cap01/cramer_v_categoricas.tex}}
+\end{table}
+
+\subsection{Soporte muestral de las interacciones}
+
+Una interacción estimada con muy pocos casos da un coeficiente inestable, así
+que antes de ajustar revisamos cuántos estudiantes hay en cada combinación de
+categorías y marcamos las celdas con menos de 15. El cruce naturaleza
+\(\times\) zona no tiene ninguna, aunque la celda de colegios no oficiales
+rurales es pequeña (32 estudiantes frente a 518 oficiales rurales). Sí aparecen
+tres celdas por debajo del umbral: no oficial con Estrato~6 (\(n = 13\)),
+colegio bilingüe rural (\(n = 12\)) y jornada nocturna rural (\(n = 8\)). Por
+eso no estimamos las interacciones naturaleza \(\times\) estrato, bilingüe
+\(\times\) zona y jornada \(\times\) zona. La Figura~\ref{fig:descriptivo2}d
+muestra que la ventaja de los colegios no oficiales crece con el estrato hasta
+el Estrato~5, pero con intervalos muy amplios en los estratos altos.
+
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}[t]{0.24\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap01/box_violin_jornada.pdf}
+    \caption{Por jornada.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.24\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap01/scatter_loess_edad.pdf}
+    \caption{Frente a la edad.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.24\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap01/scatter_loess_hacinamiento.pdf}
+    \caption{Frente al hacinamiento.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.24\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap01/interaccion_estrato_x_naturaleza.pdf}
+    \caption{Estrato \(\times\) naturaleza.}
+  \end{subfigure}
+  \caption{Puntaje según jornada; edad y hacinamiento con suavizado LOESS
+  \cite{cleveland1979}; y medias por estrato y naturaleza con intervalos de
+  \(\pm 1.96\) errores estándar.}
+  \label{fig:descriptivo2}
+\end{figure*}
+
+\subsection{Hipótesis}
+
+Los patrones anteriores y la revisión de las curvas LOESS (que muestran que
+ni la edad ni el hacinamiento se relacionan con el puntaje en línea recta,
+Figuras~\ref{fig:descriptivo2}b y~c) llevan a ocho hipótesis. El signo entre
+paréntesis es el efecto esperado sobre el puntaje.
+
+\begin{enumerate}[leftmargin=2.9em, labelwidth=2.4em, labelsep=0.5em, align=left]
+  \item[{\textbf{H1} (\(+\))}] A mayor estrato, mayor puntaje esperado.
+  \item[{\textbf{H2} (\(+\))}] Los colegios no oficiales tienen mayor puntaje
+        promedio que los oficiales.
+  \item[{\textbf{H3} (\(+\))}] Los colegios urbanos superan a los rurales.
+  \item[{\textbf{H4} (\(+\))}] A mayor educación de la madre, mayor puntaje.
+  \item[{\textbf{H5} (\(+\))}] Tener internet o computador se asocia con mayor
+        puntaje.
+  \item[{\textbf{H6} (\(-\))}] A mayor edad, menor puntaje; la relación puede
+        no ser lineal.
+  \item[{\textbf{H7} (\(-\))}] A mayor hacinamiento, menor puntaje.
+  \item[{\textbf{H8} (int.)}] La ventaja de los colegios no oficiales es mayor
+        en la zona urbana que en la rural.
+\end{enumerate}
+
+Dentro del modelo \(Y_i = \mathbf{x}_i'\boldsymbol{\beta} + \varepsilon_i\), con
+\(\varepsilon_i \sim N(0,\sigma^2)\) independientes, se contrastan al nivel
+\(\alpha = 0.05\) con tres tipos de prueba:
+\begin{itemize}[leftmargin=1em]
+  \item \textbf{\(F\) global:} \(H_0\colon \beta_1 = \dots = \beta_{p-1} = 0\)
+        frente a que al menos un coeficiente sea distinto de cero.
+  \item \textbf{\(t\) individual:} \(H_0\colon \beta_j = 0\) frente a
+        \(H_1\colon \beta_j \ne 0\); si se rechaza, se compara el signo de
+        \(\hat\beta_j\) con el esperado en H1 a H7.
+  \item \textbf{\(F\) parcial,} para bloques de \(q\) coeficientes (un factor
+        con varios niveles, un cuadrado o una interacción):
+        \(F = \dfrac{(\mathrm{SCE}_R - \mathrm{SCE}_C)/q}{\mathrm{SCE}_C/(n-p)}\),
+        con \(R\) el modelo reducido y \(C\) el completo. H8 equivale a
+        \(H_0\colon \beta_{\text{no oficial}\times\text{rural}} = 0\).
+\end{itemize}
+
+% ===================== 3. AJUSTE =====================
+\section{Ajuste del modelo}
+\label{sec:ajuste}
+
+\subsection{Cómo construimos el modelo}
+
+Todos los modelos se estiman por mínimos cuadrados con \texttt{lm()} sobre la
+misma muestra y usan solo covariables externas al examen. Los factores entran
+con contrastes de tratamiento: cada coeficiente es la diferencia en puntos
+frente a una categoría base (colegio oficial, zona urbana, jornada de la
+mañana, padres sin estudios o con primaria incompleta, colegio no bilingüe,
+mujer, y hogar sin el bien correspondiente). Construimos el modelo en pasos,
+cada uno justificado por una prueba:
+\begin{enumerate}[leftmargin=1.3em]
+  \item \textbf{M1 y M2.} Como el índice de activos y sus cuatro binarias no
+        pueden entrar juntos, ajustamos un modelo aditivo completo con las
+        binarias (M1, 31 coeficientes) y otro con el índice (M2, 28). Gana M1:
+        \(R^2_{\text{adj}} = 0.2442\) frente a 0.2429, y AIC de 41661.7 frente
+        a 41665.9. Se conservan las binarias.
+  \item \textbf{M3.} Los LOESS sugirieron curvatura, así que agregamos el
+        cuadrado de la edad y el del hacinamiento, cada uno solo si su prueba
+        \(F\) parcial daba \(p < 0.05\). Ambos pasan (\(p < 0.001\)).
+  \item \textbf{M4.} Probamos, una a una, las interacciones con soporte
+        muestral suficiente (Tabla~\ref{tab:fparcial}). Solo naturaleza
+        \(\times\) zona pasa (\(F = 5.191\), \(p = 0.0228\)); naturaleza
+        \(\times\) edad (\(p = 0.6172\)), zona \(\times\) hacinamiento
+        (\(p = 0.3829\)) y zona \(\times\) edad (\(p = 0.3439\)) no aportan.
+  \item \textbf{M5.} Aplicamos \texttt{step()} en ambas direcciones con el
+        criterio BIC \cite{schwarz1978}. El BIC minimiza
+        \(-2\ln L + k\ln n\) y penaliza cada coeficiente con \(\ln n\), más que
+        el AIC \cite{akaike1974}, que lo penaliza con 2; con \(n = 4000\)
+        favorece modelos más pequeños.
+  \item \textbf{M6.} Reajustamos M5 con \(\log(\texttt{punt\_global})\) como
+        respuesta. Al volver a la escala original, M6 no mejora el ajuste
+        (\(R^2 = 0.2566\) frente a 0.2594), así que nos quedamos con la escala
+        lineal, que además permite leer cada coeficiente en puntos del examen.
+\end{enumerate}
+La Tabla~\ref{tab:modelos} compara los seis candidatos. El AIC y el BIC de M6
+(\(-2571.982\) y \(-2420.925\)) no son comparables con los demás porque salen de
+la verosimilitud de otra variable respuesta; por eso M6 se compara en la escala
+original.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Modelos candidatos M1 a M6.}
+  \label{tab:modelos}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{0.9\textwidth}{!}{\input{../outputs/tablas/cap02/tabla_modelos.tex}}
+\end{table*}
+
+\begin{table*}[!t]
+  \centering
+  \caption{Pruebas \(F\) parciales en la construcción del modelo.}
+  \label{tab:fparcial}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{0.78\textwidth}{!}{\input{../outputs/tablas/cap02/pruebas_f_parciales.tex}}
+\end{table*}
+
+\subsection{Selección del modelo final}
+
+El BIC eliminó el estrato, el carácter y el bilingüismo del colegio, el
+automóvil, la lavadora y la interacción naturaleza \(\times\) zona. Cada
+decisión tiene explicación. El estrato está muy asociado con la naturaleza del
+colegio y con los activos (Sección~\ref{sec:descriptivo}), y su gradiente se
+rompe en el Estrato~6, con 29 estudiantes; una vez que el modelo incluye la
+educación de los padres, el internet y el computador, al estrato le queda poco
+por explicar. El bilingüismo no mostraba diferencias desde el análisis
+descriptivo. El automóvil y la lavadora miden riqueza del hogar, pero se
+relacionan menos con el estudio que el internet o el computador. La
+interacción naturaleza \(\times\) zona es significativa en M4, pero con solo 32
+colegios no oficiales rurales su estimación es imprecisa y su aporte no alcanza
+a pagar la penalización del BIC. El modelo final (M5) es
+\begin{align*}
+\texttt{punt\_global} \sim{}
+  & \text{naturaleza} + \text{zona} + \text{jornada}\\
+  & + \text{educ.\ madre} + \text{educ.\ padre} + \text{género}\\
+  & + \text{edad} + \text{edad}^2 + \text{hacin.} + \text{hacin.}^2\\
+  & + \text{internet} + \text{computador},
+\end{align*}
+con 23 coeficientes (\(R^2 = 0.2594\), \(R^2_{\text{adj}} = 0.2553\), RSE de
+43.6962). La prueba \(F\) global rechaza que todos sean cero (\(F_0 = 63.327\),
+gl \((22,\,3977)\), \(p < 0.001\)), y la ANOVA tipo~II muestra que cada término
+tiene \(p < 0.001\) \cite{fox2019}. La ecuación estimada es
+\begin{align*}
+\hat{Y} ={}& \hat\beta_0 + \hat\beta_{\text{no ofic}}D_{\text{no ofic}}
+  + \hat\beta_{\text{rural}}D_{\text{rural}} + \textstyle\sum_j\hat\beta_{J_j}D_{J_j}\\
+  &+ \textstyle\sum_m\hat\beta_{M_m}D_{M_m} + \textstyle\sum_p\hat\beta_{P_p}D_{P_p}
+  + \hat\beta_{\text{M}}D_{\text{M}}\\
+  &+ \hat\beta_e x_e + \hat\beta_{e2}x_e^2 + \hat\beta_h x_h + \hat\beta_{h2}x_h^2\\
+  &+ \hat\beta_{\text{int}}D_{\text{int}} + \hat\beta_{\text{pc}}D_{\text{pc}},
+\end{align*}
+con \(x_e\) la edad, \(x_h\) el hacinamiento y \(D\) las indicadoras de cada
+categoría; \(J\), \(M\) y \(P\) recorren las de jornada, educación de la madre
+y del padre. La Tabla~\ref{tab:coef} y la Figura~\ref{fig:coef} presentan las
+estimaciones. El intercepto (567.3216) corresponde a edad cero y hacinamiento
+cero, valores que no existen en los datos, y por eso no tiene lectura práctica.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Coeficientes del modelo final con intervalos de confianza al 95\%.}
+  \label{tab:coef}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{0.72\textwidth}{!}{\input{../outputs/tablas/cap02/coeficientes_modelo_final.tex}}
+\end{table*}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{cap02/coeficientes_ic95.pdf}
+  \caption{Coeficientes e intervalos de confianza al 95\%. En rojo, los no
+  significativos al 5\%.}
+  \label{fig:coef}
+\end{figure}
+
+\subsection{Interpretación de los coeficientes}
+
+Cada efecto se lee manteniendo fijas las demás variables del modelo, y todos
+son asociaciones, no efectos causales.
+
+\paragraph{Jornada}
+Es el factor con los efectos más grandes. Frente a la mañana, la jornada
+completa suma 19.2007 puntos y la única 3.9936; la nocturna resta 27.2038 y la
+sabatina 18.2076; la de la tarde no se distingue de la mañana (\(p = 0.9383\)).
+La jornada completa significa más horas de clase, y las jornadas nocturna y
+sabatina suelen atender a estudiantes que trabajan o que retoman sus estudios,
+lo que el modelo no observa directamente.
+
+\paragraph{Colegio y zona}
+Un colegio no oficial suma 8.7515 puntos (IC~95\%: 4.3900 a 13.1131), mucho
+menos que la diferencia bruta de 32.55 de la sección descriptiva: la mayor
+parte de esa brecha la recogen las demás variables, que describen a las
+familias y los colegios y se distribuyen de forma distinta entre los dos tipos
+de establecimiento. Un colegio rural resta 13.0582 puntos frente a uno urbano.
+
+\paragraph{Educación de los padres}
+Los niveles de primaria y secundaria no se distinguen estadísticamente de la
+base; la diferencia aparece con la formación posterior a la secundaria. Si la
+madre tiene formación técnica o tecnológica, el puntaje esperado sube 12.7695
+puntos, y si es profesional o tiene posgrado, 14.7190. Para el padre las cifras
+son 12.7460 y 12.5933. Como madre y padre entran por separado, los efectos se
+suman cuando ambos tienen estudios superiores.
+
+\paragraph{Género, internet y computador}
+Los hombres obtienen 8.4769 puntos más que las mujeres con las mismas
+características. Tener internet suma 8.9237 puntos y tener computador 7.9671, de
+modo que un hogar con ambos recursos acumula ambos efectos.
+
+\paragraph{Edad}
+Como la edad entra con su cuadrado, su efecto depende de la edad en que se
+evalúe, \(\partial\hat{Y}/\partial x_e = \hat\beta_e + 2\hat\beta_{e2}x_e\).
+Para resumirlo calculamos el efecto marginal promedio (AME) \cite{leeper2021},
+que promedia esa derivada sobre los 4000 estudiantes
+(Tabla~\ref{tab:ame}). El AME de la edad es \(-7.9631\) puntos por año (IC~95\%:
+\(-9.4410\) a \(-6.4851\)): cada año adicional se asocia, en promedio, con unos
+8 puntos menos, lo que confirma H6. Presentar la prueba con más edad de la
+habitual suele reflejar grados repetidos o estudios interrumpidos. La parábola
+(\(\hat\beta_e = -32.6433\), \(\hat\beta_{e2} = 0.7120\)) abre hacia arriba y
+tiene su mínimo en 22.92 años; por encima de esa edad hay muy pocos estudiantes,
+y el repunte de la Figura~\ref{fig:edad} no debe tomarse como un efecto real.
+
+\paragraph{Hacinamiento}
+Con \(\hat\beta_h = 9.4564\) y \(\hat\beta_{h2} = -1.6240\) la parábola abre
+hacia abajo y su máximo, \(x^\star = -\hat\beta_h/(2\hat\beta_{h2})\), es 2.91
+personas por cuarto. Por debajo de ese valor la pendiente es positiva y por
+encima negativa. La media muestral (1.69) está por debajo del máximo, y por eso
+el AME es positivo (3.9603; IC~95\%: 1.6029 a 6.3177) aunque la correlación
+simple es negativa (\(r = -0.0923\)). Hay dos razones. La correlación simple no
+controla otras variables: los hogares más hacinados tienen menos activos y
+padres con menos estudios, y esas variables ya están en el modelo. Además,
+mezcla a la mayoría de hogares, con entre una y dos personas por cuarto, con los
+pocos que tienen hacinamiento severo. Por eso H7 solo se cumple en hogares con
+más de 2.91 personas por cuarto.
+
+\paragraph{Interacciones}
+La única interacción con evidencia, naturaleza \(\times\) zona, significaría
+que la ventaja de los colegios no oficiales difiere entre zonas (H8). Es
+significativa en M4 (\(p = 0.0228\)) pero débil, y el BIC la descarta; con el
+modelo final no podemos afirmar que la ventaja dependa de la zona.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Efectos marginales promedio de la edad y el hacinamiento.}
+  \label{tab:ame}
+  \scriptsize
+  \resizebox{\linewidth}{!}{\input{../outputs/tablas/cap02/efectos_marginales.tex}}
+\end{table}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.92\linewidth]{cap02/curva_edad_predicha.pdf}
+  \caption{Puntaje predicho según la edad, con las demás covariables en sus
+  valores de referencia.}
+  \label{fig:edad}
+\end{figure}
+
+% ===================== 4. VALIDACIÓN =====================
+\section{Validación del modelo}
+\label{sec:validacion}
+
+\subsection{Bondad de ajuste}
+
+El modelo final explica cerca de la cuarta parte de la varianza del puntaje
+(\(R^2 = 0.2594\), \(R^2_{\text{adj}} = 0.2553\)), con RSE de 43.6962 puntos,
+AIC de 41594.52 y BIC de 41745.58. Es un valor esperable: el modelo no incluye
+habilidades, motivación ni calidad docente, que explican el resto. M1 ajusta
+peor (\(R^2_{\text{adj}} = 0.2442\)) y M4 un poco mejor
+(\(R^2_{\text{adj}} = 0.2580\)), pero con once coeficientes más y un BIC peor
+(41811.54 frente a 41745.58).
+
+Como un modelo con más términos siempre ajusta mejor los datos con los que se
+estimó, comparamos la capacidad de predicción en datos nuevos con validación
+cruzada de 10 particiones y la misma semilla (Tabla~\ref{tab:cv}). El modelo
+final obtiene RMSE de 43.8174, MAE de 35.7562 y \(R^2_{\text{cv}} = 0.2510\); M1
+queda peor (44.1771) y M4 prácticamente igual (43.7893). Como el \(R^2\) de
+validación cruzada casi coincide con el de estimación, no hay señales de
+sobreajuste.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Validación cruzada de 10 particiones.}
+  \label{tab:cv}
+  \small
+  \input{../outputs/tablas/cap03/cv_10fold.tex}
+\end{table}
+
+\subsection{Análisis residual}
+
+La Figura~\ref{fig:residuales} reúne los gráficos de diagnóstico y la
+Tabla~\ref{tab:supuestos} resume el resultado de cada supuesto. Los residuales
+\(e_i = y_i - \hat{y}_i\) deben comportarse como el error del modelo.
+
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}[t]{0.32\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap03/res_vs_yhat.pdf}
+    \caption{Residuales frente a \(\hat{Y}\).}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.32\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap03/res_vs_edad.pdf}
+    \caption{Residuales frente a la edad.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.32\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap03/res_vs_hacinamiento.pdf}
+    \caption{Residuales frente al hacinamiento.}
+  \end{subfigure}
+
+  \vspace{4pt}
+  \begin{subfigure}[t]{0.32\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap03/scale_location.pdf}
+    \caption{\(\sqrt{|r_i|}\) frente a \(\hat{Y}\).}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.32\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap03/hist_residuales.pdf}
+    \caption{Histograma de residuales.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.32\textwidth}\centering
+    \includegraphics[width=\linewidth]{cap03/qq_residuales.pdf}
+    \caption{Gráfico Q--Q normal.}
+  \end{subfigure}
+  \caption{Diagnóstico de residuales del modelo final.}
+  \label{fig:residuales}
+\end{figure*}
+
+\paragraph{Linealidad y especificación}
+Si la forma funcional fuera incorrecta, los residuales mostrarían tendencia
+frente a los valores ajustados o a las covariables. En los gráficos la nube
+está centrada en cero y el suavizado solo se aparta en los extremos, donde hay
+pocos datos; tampoco queda curvatura frente a la edad ni al hacinamiento. La
+prueba RESET de Ramsey \cite{ramsey1969}, que agrega \(\hat{Y}^2\) y
+\(\hat{Y}^3\) al modelo, rechaza la especificación exacta
+(estadístico 15.7491, \(p = 1.54\times 10^{-7}\)). Con 4000 datos esta prueba
+detecta desviaciones pequeñas y los gráficos no muestran ninguna forma que
+falte; lo tomamos como aviso de que el modelo es una aproximación.
+
+\paragraph{Media cero}
+La media de los residuales es \(-4.30\times 10^{-16}\), cero en la práctica, y
+la prueba \(t\) no rechaza \(H_0\colon E(e_i)=0\) (\(p = 1\)). La mediana es
+\(-1.7526\), señal de una ligera asimetría.
+
+\paragraph{Varianza constante}
+La dispersión es algo mayor en los valores ajustados intermedios y altos
+(Figuras~\ref{fig:residuales}d). La prueba de Breusch--Pagan \cite{breusch1979}
+rechaza la varianza constante (BP de 63.9152, gl 22,
+\(p = 5.781\times 10^{-6}\)). Bartlett y Levene agrupando por naturaleza o por
+zona no rechazan (\(p > 0.08\) en los cuatro casos), pero agrupando por
+cuartiles de \(\hat{Y}\) sí (\(p < 0.001\)): la varianza cambia con el nivel
+del puntaje predicho, no con el tipo de colegio ni con la zona. Con
+heterocedasticidad los coeficientes siguen siendo insesgados, pero los errores
+estándar clásicos pueden estar mal calculados. Por eso recalculamos la
+inferencia con errores estándar robustos HC3 \cite{white1980,mackinnon1985},
+\[
+\widehat{V}_{\text{HC3}} = (X'X)^{-1}X'\,
+  \mathrm{diag}\!\left(\frac{e_i^2}{(1-h_{ii})^2}\right)X\,(X'X)^{-1},
+\]
+con \(h_{ii}\) el \emph{leverage} de cada observación. Ninguno de los 23
+coeficientes cambia de decisión al 5\% (Tabla~\ref{tab:hc3}), así que las
+conclusiones de la Sección~\ref{sec:ajuste} se mantienen.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Errores estándar clásicos y robustos HC3 del modelo final.}
+  \label{tab:hc3}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{0.9\textwidth}{!}{\input{../outputs/tablas/cap03/se_clasico_vs_hc3.tex}}
+\end{table*}
+
+\paragraph{Normalidad}
+La asimetría de los residuales es 0.1324 y la curtosis 2.6702, un poco por
+debajo del 3 de la normal. Las cuatro pruebas formales rechazan la normalidad
+(Tabla~\ref{tab:supuestos}): Shapiro--Wilk \cite{shapiro1965} \(W = 0.9967\),
+Jarque--Bera \cite{jarque1980} 29.8136, Anderson--Darling 3.8512 y
+Kolmogorov--Smirnov \(D = 0.0265\). Con 4000 observaciones estas pruebas
+detectan diferencias muy pequeñas, y un \(W\) de 0.9967 está muy cerca de 1; el
+Q--Q se aparta de la recta solo en las colas. Para los coeficientes esto no es
+grave: por el teorema central del límite, \(\hat{\boldsymbol\beta}\) es
+aproximadamente normal aunque los errores no lo sean, y lo mismo vale para los
+intervalos de la media. Los intervalos de predicción individual sí dependen de
+la forma del error, y por eso los leemos con cautela.
+
+\paragraph{Independencia}
+Durbin--Watson \cite{durbin1950} es 1.9565 (\(p = 0.0797\)) y Ljung--Box con 10
+rezagos da \(\chi^2 = 10.0342\) (\(p = 0.4375\)); ninguna rechaza al 5\%. Estas
+pruebas están pensadas para datos ordenados en el tiempo, y los nuestros no lo
+están: la independencia se apoya sobre todo en el muestreo aleatorio. Lo que el
+modelo no contempla es que estudiantes del mismo colegio pueden parecerse entre
+sí; para eso haría falta un modelo multinivel.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Resumen de supuestos del modelo final.}
+  \label{tab:supuestos}
+  \resizebox{\linewidth}{!}{\input{../outputs/tablas/cap03/tabla_supuestos.tex}}
+\end{table}
+
+\paragraph{Multicolinealidad}
+Usamos el GVIF ajustado, \(\text{GVIF}^{1/(2\,\text{gl})}\) \cite{fox1992}, que
+permite comparar factores con distinto número de niveles. En el modelo final la
+edad y su cuadrado tienen valores altos (8.2181 y 8.1804), algo inevitable
+cuando una variable entra junto con su cuadrado. Para medir la colinealidad
+entre variables distintas quitamos los cuadráticos (\texttt{vif\_aditivo.csv}):
+el máximo es 1.2837, el de la naturaleza del colegio, lejos del umbral de 2.2.
+
+\paragraph{Observaciones influyentes}
+La distancia de Cook \cite{cook1977} mide cuánto cambian los coeficientes al
+quitar una observación. Con \(p = 23\) parámetros, el umbral de leverage
+\(2p/n = 0.0115\) marca 114 observaciones y el umbral de Cook \(4/n = 0.001\)
+marca 153; la distancia de Cook máxima es 0.0061, muy lejos de 0.5. Al
+reestimar sin esas 153 observaciones, el \(R^2\) sube de 0.2594 a 0.3119, algo
+esperable al quitar los casos peor ajustados, y los coeficientes cambian poco
+(\texttt{sensibilidad\_cook.csv}): el de colegio no oficial pasa de 8.7515 a 9.8441, el de
+zona rural de \(-13.0582\) a \(-13.1853\) y el de internet de 8.9237 a 9.3461. El
+mayor cambio, 4.9235, es el del intercepto, sin interpretación práctica.
+Ningún grupo pequeño de estudiantes determina las conclusiones.
+
+\paragraph{Balance}
+El modelo predice igual de bien en datos nuevos que M4 y mejor que M1, con
+menos coeficientes que ambos. Se cumplen la media cero y la independencia
+(respaldada por el diseño). La varianza no es constante, pero con errores HC3
+ninguna conclusión cambia; la normalidad se rechaza por el tamaño de la
+muestra, con una distribución casi simétrica; no hay multicolinealidad ni
+observaciones con influencia excesiva. El modelo sirve para describir
+asociaciones y estimar puntajes medios; los intervalos de predicción
+individuales deben leerse sabiendo que los errores no son del todo normales ni
+de varianza constante.
+
+% ===================== 5. USO =====================
+\section{Uso del modelo}
+\label{sec:uso}
+
+\subsection{Intervalos de confianza y de predicción}
+
+Para un vector de covariables \(\mathbf{x}_0\), el valor
+\(\hat{\mu}(\mathbf{x}_0) = \mathbf{x}_0'\hat{\boldsymbol\beta}\) estima el
+puntaje medio de \emph{todos} los estudiantes con esas características. El
+intervalo de confianza (IC) mide la incertidumbre de esa estimación; el de
+predicción (IP) responde otra pregunta, dónde caerá el puntaje de \emph{un}
+estudiante nuevo, y por eso suma la variación propia de cada estudiante
+\(\sigma^2\):
+\begin{align*}
+\text{IC: }& \hat{\mu}(\mathbf{x}_0) \pm t_{n-p,\,0.975}\,
+  \widehat{\mathrm{se}}\bigl(\hat{\mu}(\mathbf{x}_0)\bigr),\\
+\text{IP: }& \hat{\mu}(\mathbf{x}_0) \pm t_{n-p,\,0.975}\,
+  \sqrt{\hat{\sigma}^2 + \widehat{\mathrm{Var}}\bigl(\hat{\mu}(\mathbf{x}_0)\bigr)}.
+\end{align*}
+Por construcción el IP es siempre más ancho que el IC. Como encontramos
+heterocedasticidad, calculamos también el IC con errores HC3,
+\(\mathbf{x}_0'\widehat{V}_{\text{HC3}}\mathbf{x}_0\) en lugar de la varianza
+clásica.
+
+\subsection{Perfiles}
+
+Definimos cinco perfiles que recorren el contexto desde el menos favorable (P1)
+hasta el más favorable (P5), todos de género femenino para que las diferencias
+se deban solo al hogar y al colegio (Tabla~\ref{tab:perfiles}). Usan solo las
+variables del modelo y valores que existen en la muestra: niveles de cada factor
+con al menos 30 estudiantes, edades dentro de \([14,\,30]\) y hacinamiento dentro
+de \([0.3,\,9]\), de modo que no hay extrapolación. P1 es un estudiante de
+colegio oficial rural, jornada de la mañana, padres sin primaria completa, 19
+años, 3.5 personas por cuarto y sin internet ni computador. P3 se acerca al
+estudiante típico de la muestra. P5 estudia en un colegio no oficial urbano de
+jornada completa, con padres profesionales, 16 años, hacinamiento de 1.0 y
+ambos recursos.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Cinco perfiles de estudiante (género femenino en todos).}
+  \label{tab:perfiles}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \input{../outputs/tablas/cap04/perfiles_estudiantes_compacta.tex}
+
+  \vspace{6pt}
+  \captionof{table}{Puntaje estimado e intervalos al 95\% ([inferior,
+  superior]). IP/IC es la razón entre amplitudes.}
+  \label{tab:intervalos}
+  \input{../outputs/tablas/cap04/intervalos_perfiles_compacta.tex}
+\end{table*}
+
+\subsection{Resultados e interpretación}
+
+El puntaje medio estimado va de 204.2702 en P1 a 307.2846 en P5, una
+diferencia de 103.0144 puntos (Tabla~\ref{tab:intervalos}, Figura~\ref{fig:pred}).
+Los IC son angostos: miden entre 8.1444 puntos (P3, el perfil más frecuente) y
+14.0774 (P4). Con errores HC3 casi no cambian: la razón entre las amplitudes HC3
+y clásica está entre 0.9507 y 1.0483, de modo que la heterocedasticidad no
+afecta la precisión con que estimamos el puntaje medio de cada perfil.
+
+Los IP, en cambio, miden entre 171.5 y 171.9 puntos, de 12.2122 a 21.0612 veces
+el IC correspondiente. Casi toda esa amplitud viene de \(\hat\sigma \approx
+43.7\), la variación entre estudiantes con las mismas características, y muy
+poca de la incertidumbre en \(\hat{\boldsymbol\beta}\). El IP de P1 va de 118.38
+a 290.17 y el de P5 de 221.47 a 393.10; ambos se traslapan en buena parte, lo
+que significa que un estudiante del perfil menos favorable puede obtener más
+puntaje que uno del más favorable. Todos los límites quedan dentro de la escala
+del examen, de 0 a 500. En términos prácticos, el modelo distingue bien los
+promedios de grupos con contextos distintos (103 puntos de diferencia equivalen
+a más de dos veces el RSE), pero predice con poca precisión el puntaje de un
+estudiante concreto. El perfil P3 (250.9367) queda cerca de la media muestral
+(253.385), lo que confirma que representa bien al estudiante típico.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{cap04/predicciones_perfiles.pdf}
+  \caption{Puntaje estimado por perfil. La barra gruesa es el IC al 95\% y la
+  delgada el IP al 95\%; la línea punteada marca la media muestral.}
+  \label{fig:pred}
+\end{figure}
+
+% ===================== 6. CONCLUSIONES =====================
+\section{Conclusiones}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+& \textbf{Resultado} & \textbf{Evidencia} \\
+\midrule
+H1 & No se sostiene & El BIC eliminó el estrato. \\
+H2 & Se confirma & No oficial: \(+8.7515\) (\(p = 0.0001\)). \\
+H3 & Se confirma & Rural: \(-13.0582\) (\(p < 0.001\)). \\
+H4 & En parte & Solo técnico (\(+12.7695\)) y profesional (\(+14.7190\)). \\
+H5 & Se confirma & Internet \(+8.9237\); computador \(+7.9671\). \\
+H6 & Se confirma & AME de la edad: \(-7.9631\) por año. \\
+H7 & Con hacinamiento alto & Pendiente negativa por encima de 2.91 personas por cuarto. \\
+H8 & Evidencia débil & Significativa en M4 (\(p = 0.0228\)); el BIC la elimina. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+La jornada, la zona, la educación de los padres y el acceso a internet y
+computador son las condiciones más asociadas con el puntaje global. El modelo
+explica cerca de la cuarta parte de la varianza; el resto depende de factores
+que la base no mide, como las habilidades del estudiante o la calidad de los
+docentes. Los resultados son asociaciones y no efectos causales, y el modelo no
+considera que los estudiantes de un mismo colegio se parecen entre sí. Un modelo
+multinivel con efectos aleatorios por colegio sería el siguiente paso; con una
+muestra mayor también podrían estimarse las interacciones que aquí descartamos
+por falta de casos.
+
+% ===================== REFERENCIAS =====================
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+
+\bibitem{icfes2022} ICFES. \emph{Resultados únicos Saber 11}. Datos Abiertos
+  Colombia, conjunto \texttt{kgxf-xxbe}.
+  \url{https://www.datos.gov.co/Educaci-n/Resultados-nicos-Saber-11/kgxf-xxbe}
+
+\bibitem{montgomery2012} Montgomery, D. C., Peck, E. A. y Vining, G. G. (2012).
+  \emph{Introduction to Linear Regression Analysis} (5.\textsuperscript{a} ed.).
+  Wiley.
+
+\bibitem{kutner2005} Kutner, M. H., Nachtsheim, C. J., Neter, J. y Li, W.
+  (2005). \emph{Applied Linear Statistical Models} (5.\textsuperscript{a} ed.).
+  McGraw-Hill.
+
+\bibitem{rcore2024} R Core Team. \emph{R: A Language and Environment for
+  Statistical Computing}. R Foundation for Statistical Computing, Viena.
+  \url{https://www.R-project.org}
+
+\bibitem{welch1947} Welch, B. L. (1947). The generalization of ``Student's''
+  problem when several different population variances are involved.
+  \emph{Biometrika}, 34(1--2), 28--35.
+
+\bibitem{cleveland1979} Cleveland, W. S. (1979). Robust locally weighted
+  regression and smoothing scatterplots. \emph{Journal of the American
+  Statistical Association}, 74(368), 829--836.
+
+\bibitem{akaike1974} Akaike, H. (1974). A new look at the statistical model
+  identification. \emph{IEEE Transactions on Automatic Control}, 19(6),
+  716--723.
+
+\bibitem{schwarz1978} Schwarz, G. (1978). Estimating the dimension of a model.
+  \emph{The Annals of Statistics}, 6(2), 461--464.
+
+\bibitem{fox2019} Fox, J. y Weisberg, S. (2019). \emph{An R Companion to
+  Applied Regression} (3.\textsuperscript{a} ed.). Sage.
+
+\bibitem{leeper2021} Leeper, T. J. \emph{margins: Marginal Effects for Model
+  Objects}. Paquete de R.
+
+\bibitem{ramsey1969} Ramsey, J. B. (1969). Tests for specification errors in
+  classical linear least-squares regression analysis. \emph{Journal of the Royal
+  Statistical Society, Series B}, 31(2), 350--371.
+
+\bibitem{breusch1979} Breusch, T. S. y Pagan, A. R. (1979). A simple test for
+  heteroscedasticity and random coefficient variation. \emph{Econometrica},
+  47(5), 1287--1294.
+
+\bibitem{white1980} White, H. (1980). A heteroskedasticity-consistent
+  covariance matrix estimator and a direct test for heteroskedasticity.
+  \emph{Econometrica}, 48(4), 817--838.
+
+\bibitem{mackinnon1985} MacKinnon, J. G. y White, H. (1985). Some
+  heteroskedasticity-consistent covariance matrix estimators with improved
+  finite sample properties. \emph{Journal of Econometrics}, 29(3), 305--325.
+
+\bibitem{shapiro1965} Shapiro, S. S. y Wilk, M. B. (1965). An analysis of
+  variance test for normality (complete samples). \emph{Biometrika}, 52(3--4),
+  591--611.
+
+\bibitem{jarque1980} Jarque, C. M. y Bera, A. K. (1980). Efficient tests for
+  normality, homoscedasticity and serial independence of regression residuals.
+  \emph{Economics Letters}, 6(3), 255--259.
+
+\bibitem{durbin1950} Durbin, J. y Watson, G. S. (1950). Testing for serial
+  correlation in least squares regression. I. \emph{Biometrika}, 37(3--4),
+  409--428.
+
+\bibitem{fox1992} Fox, J. y Monette, G. (1992). Generalized collinearity
+  diagnostics. \emph{Journal of the American Statistical Association}, 87(417),
+  178--183.
+
+\bibitem{cook1977} Cook, R. D. (1977). Detection of influential observation in
+  linear regression. \emph{Technometrics}, 19(1), 15--18.
+
+\end{thebibliography}
+\endgroup
+
+% ===================== ANEXO (una columna) =====================
+\onecolumn
+\appendix
+\section{Código R}
+\label{sec:anexo}
+
+Mostramos los bloques centrales de cada etapa; los scripts completos
+(\texttt{R/00} a \texttt{R/04}) están en el repositorio y se ejecutan en orden
+con \texttt{Rscript}. Cada bloque va seguido de una explicación de lo que hace
+el código y de la lectura estadística de su salida.
+
+\subsection{Descriptivo (\texttt{R/01\_analisis\_descriptivo.R})}
+
+\lstinputlisting[firstline=29, lastline=42, firstnumber=29,
+  caption={Verificación del índice de activos.}]
+  {../R/01_analisis_descriptivo.R}
+\begin{explicacion}
+Suma las cuatro variables binarias de tenencia y compara el resultado con
+\texttt{indice\_activos} fila por fila; si alguna difiere, \texttt{stopifnot}
+detiene el análisis.
+\end{explicacion}
+\begin{interpretacion}
+Las 4000 filas coinciden (0 discrepancias). Por eso el índice y las binarias no
+pueden entrar juntos al modelo, y en la Sección~\ref{sec:ajuste} se comparan M1
+(binarias) y M2 (índice).
+\end{interpretacion}
+
+\lstinputlisting[firstline=100, lastline=144, firstnumber=100,
+  caption={Comparaciones de grupos, \(\eta^2\) y \(V\) de Cramér.}]
+  {../R/01_analisis_descriptivo.R}
+\begin{explicacion}
+Para cada factor resume el puntaje por nivel. A los factores de dos niveles les
+aplica la \(t\) de Welch y Wilcoxon; a los demás, ANOVA y Kruskal--Wallis. En
+todos calcula \(\eta^2\) como \(\mathrm{SC}_{\text{entre}}/\mathrm{SC}_{\text{total}}\).
+La \(V\) de Cramér sale del estadístico \(\chi^2\) de independencia.
+\end{explicacion}
+\begin{interpretacion}
+La jornada y la educación de los padres son los factores con mayor \(\eta^2\), y
+el bilingüismo el único sin diferencia (Tabla~\ref{tab:pruebas}). La asociación
+más fuerte entre factores es la del estrato con la naturaleza del colegio
+(Tabla~\ref{tab:cramer}).
+\end{interpretacion}
+
+\subsection{Ajuste (\texttt{R/02\_ajuste\_modelo.R})}
+
+\lstinputlisting[firstline=30, lastline=64, firstnumber=30,
+  caption={Modelos M1 y M2 y términos cuadráticos (M3).}]
+  {../R/02_ajuste_modelo.R}
+\begin{explicacion}
+Ajusta M1 (con las binarias) y M2 (con el índice) con \texttt{lm()} y elige el
+de mayor \(R^2_{\text{adj}}\), con AIC, BIC y RSE como desempates. Al ganador le
+agrega el cuadrado de la edad y el del hacinamiento, y conserva cada uno solo si
+su prueba \(F\) parcial (\texttt{anova\_parcial}) da \(p < 0.05\).
+\end{explicacion}
+\begin{interpretacion}
+Gana M1 y los dos cuadráticos se conservan (Tabla~\ref{tab:fparcial}): la
+relación de la edad y del hacinamiento con el puntaje es curva, como anticipaban
+las curvas LOESS.
+\end{interpretacion}
+
+\lstinputlisting[firstline=66, lastline=97, firstnumber=66,
+  caption={Interacciones (M4) y selección por pasos (M5).}]
+  {../R/02_ajuste_modelo.R}
+\begin{explicacion}
+Agrega una a una las interacciones con soporte muestral y conserva las que pasan
+la prueba \(F\) parcial al 5\%. Luego corre \texttt{step()} en ambas direcciones
+con penalización AIC (\(k = 2\)) y BIC (\(k = \log n\)), y una eliminación hacia
+atrás con AIC; \texttt{seleccionar\_step} se queda con el modelo BIC salvo que
+pierda más de 0.005 de \(R^2_{\text{adj}}\) frente al de AIC.
+\end{explicacion}
+\begin{interpretacion}
+Solo naturaleza \(\times\) zona entra a M4 (\(p = 0.0228\)). El BIC la elimina,
+junto con el estrato, el carácter, el bilingüismo, el automóvil y la lavadora, y
+deja un modelo de 23 coeficientes.
+\end{interpretacion}
+
+\lstinputlisting[firstline=130, lastline=156, firstnumber=130,
+  caption={Inferencia del modelo final y efectos marginales.}]
+  {../R/02_ajuste_modelo.R}
+\begin{explicacion}
+Calcula el resumen del modelo, los intervalos de confianza (\texttt{confint}),
+la ANOVA secuencial y la de tipo~II (\texttt{car::Anova}), y la prueba \(F\)
+global contra el modelo sin covariables. Con \texttt{margins} obtiene los
+efectos marginales promedio, que promedian \(\hat\beta_x + 2\hat\beta_{x^2}x_i\)
+sobre la muestra.
+\end{explicacion}
+\begin{interpretacion}
+La prueba \(F\) global rechaza \(H_0\colon \beta_1=\dots=\beta_{22}=0\), y en la
+ANOVA tipo~II todos los términos son significativos. El efecto marginal promedio
+es negativo para la edad y positivo para el hacinamiento (Tabla~\ref{tab:ame}).
+\end{interpretacion}
+
+\subsection{Validación (\texttt{R/03\_validacion\_modelo.R})}
+
+\lstinputlisting[firstline=26, lastline=42, firstnumber=26,
+  caption={Bondad de ajuste y validación cruzada.}]
+  {../R/03_validacion_modelo.R}
+\begin{explicacion}
+Compara \(R^2\), \(R^2_{\text{adj}}\), RSE, AIC y BIC de M5, M1 y M4 con
+\texttt{metricas\_lm}, y estima RMSE, MAE y \(R^2\) en validación cruzada de 10
+particiones con la semilla 2026.
+\end{explicacion}
+\begin{interpretacion}
+El error fuera de muestra del modelo final es casi igual al de M4 y menor que el
+de M1 (Tabla~\ref{tab:cv}): simplificar el modelo con el BIC no le quitó
+capacidad de predicción.
+\end{interpretacion}
+
+\lstinputlisting[firstline=63, lastline=103, firstnumber=63,
+  caption={RESET, media cero, varianza constante y normalidad.}]
+  {../R/03_validacion_modelo.R}
+\begin{explicacion}
+\texttt{resettest} agrega \(\hat{Y}^2\) y \(\hat{Y}^3\) para probar la forma
+funcional; \texttt{t.test} prueba que la media de los residuales sea cero;
+\texttt{bptest}, Bartlett y Levene prueban la varianza constante; Shapiro--Wilk,
+Jarque--Bera, Anderson--Darling y Kolmogorov--Smirnov prueban la normalidad,
+junto con la asimetría y la curtosis.
+\end{explicacion}
+\begin{interpretacion}
+La media cero se cumple. La varianza cambia según el nivel de \(\hat{Y}\). Las
+pruebas de normalidad rechazan porque la muestra es grande, aunque la asimetría
+y la curtosis son cercanas a las de una normal (Tabla~\ref{tab:supuestos}).
+\end{interpretacion}
+
+\lstinputlisting[firstline=105, lastline=142, firstnumber=105,
+  caption={Independencia, multicolinealidad e influencia.}]
+  {../R/03_validacion_modelo.R}
+\begin{explicacion}
+Calcula Durbin--Watson y Ljung--Box; el GVIF ajustado con y sin los términos
+cuadráticos; marca las observaciones con leverage mayor que \(2p/n\) y Cook
+mayor que \(4/n\), y reestima el modelo sin estas últimas para medir cuánto
+cambian el \(R^2\) y cada coeficiente.
+\end{explicacion}
+\begin{interpretacion}
+No hay autocorrelación. El GVIF alto de la edad viene de incluirla junto con su
+cuadrado; sin cuadráticos ningún valor pasa el umbral de 2.2.
+Quitar las 153 observaciones influyentes no cambia signos ni magnitudes de los
+coeficientes (Sección~\ref{sec:validacion}).
+\end{interpretacion}
+
+\lstinputlisting[firstline=144, lastline=158, firstnumber=144,
+  caption={Errores estándar robustos HC3.}]
+  {../R/03_validacion_modelo.R}
+\begin{explicacion}
+Si Breusch--Pagan rechaza, \texttt{vcovHC} del paquete \texttt{sandwich} estima
+la matriz robusta HC3; con ella repite las pruebas \(t\) y marca los
+coeficientes que cambian de decisión al 5\%.
+\end{explicacion}
+\begin{interpretacion}
+Ningún coeficiente cambia de decisión (Tabla~\ref{tab:hc3}): la
+heterocedasticidad detectada no altera las conclusiones.
+\end{interpretacion}
+
+\subsection{Uso del modelo (\texttt{R/04\_uso\_modelo.R})}
+
+\lstinputlisting[firstline=62, lastline=74, firstnumber=62,
+  caption={Cálculo de IC, IP e IC con HC3 para los cinco perfiles.}]
+  {../R/04_uso_modelo.R}
+\begin{explicacion}
+Sobre los cinco perfiles de la Tabla~\ref{tab:perfiles} (definidos antes en el
+script con niveles de \texttt{modelo\_final\$xlevels} y valores dentro del rango
+de la muestra), \texttt{predict} con
+\texttt{interval = "confidence"} da el IC del puntaje medio y con
+\texttt{interval = "prediction"} el IP individual. La función auxiliar
+\texttt{ic\_media\_hc3} (en \texttt{R/utils\_exportacion.R}) calcula el IC con
+errores HC3: arma la matriz de diseño \(X_0\) de los perfiles, estima
+\(\hat\mu = X_0\hat{\boldsymbol\beta}\) y usa el error estándar robusto
+\(\sqrt{\mathrm{diag}(X_0\widehat{V}_{\text{HC3}}X_0')}\) con el cuantil \(t\).
+\end{explicacion}
+\begin{interpretacion}
+Los IC son angostos y casi iguales con HC3; los IP son mucho más anchos porque
+suman la varianza residual \(\hat\sigma^2\) (Tabla~\ref{tab:intervalos}). El
+modelo estima bien el promedio de cada perfil, pero el puntaje de un estudiante
+concreto sigue siendo muy incierto.
+\end{interpretacion}
+
+\end{document}

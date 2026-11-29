@@ -1,4 +1,4 @@
-.PHONY: r_all pdf pdf_corto clean verify all
+.PHONY: r_all pdf pdf_final clean verify all
 
 r_all:
 	Rscript R/00_descarga_y_limpieza.R
@@ -10,8 +10,8 @@ r_all:
 pdf:
 	cd informe && latexmk -pdf -interaction=nonstopmode -file-line-error main.tex
 
-pdf_corto:
-	cd informe && latexmk -pdf -interaction=nonstopmode -file-line-error informe_corto.tex
+pdf_final:
+	cd informe && latexmk -pdf -interaction=nonstopmode -file-line-error informe_final.tex
 
 verify:
 	@echo "Verificando existencia de resumenes por capitulo..."
