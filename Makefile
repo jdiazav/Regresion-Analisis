@@ -17,7 +17,11 @@ verify:
 	@test -f outputs/resumenes/cap03_resultados.txt
 	@test -f outputs/resumenes/cap04_resultados.txt
 	@echo "Verificando warnings criticos en main.log..."
-	@! grep -E "LaTeX Warning: Reference .* undefined|Emergency stop" informe/main.log
+	@if [ -f informe/main.log ]; then \
+		! grep -E "LaTeX Warning: Reference .* undefined|Emergency stop" informe/main.log; \
+	else \
+		echo "  (informe/main.log no existe; ejecuta 'make pdf' primero)"; \
+	fi
 	@echo "Verificacion completada con exito."
 
 clean:

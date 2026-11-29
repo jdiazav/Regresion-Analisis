@@ -11,8 +11,7 @@
 #      e indice_activos.
 #   4. Tomar una muestra aleatoria estratificada reproducible (set.seed(2026))
 #      con n = 4000, estratificando por cole_area_ubicacion x cole_naturaleza.
-#   5. Guardar data/processed/saber11_limpio.rds (y un alias
-#      data/processed/saber11_clean.rds para compatibilidad con el diseño).
+#   5. Guardar data/processed/saber11_limpio.rds.
 #   6. Exportar:
 #        - outputs/resumenes/00_diccionario_real.txt
 #        - outputs/resumenes/00_auditoria_limpieza.txt
@@ -855,7 +854,6 @@ attr(muestra, "variables_prohibidas_excluidas") <- c(
 )
 
 saveRDS(muestra, "data/processed/saber11_limpio.rds")
-saveRDS(muestra, "data/processed/saber11_clean.rds")  # alias de compatibilidad
 
 # --- 7. Diccionario real de columnas ----------------------------------------
 
@@ -985,7 +983,6 @@ lineas_audit <- c(
   "- El periodo 20224 es el más reciente disponible en el dataset kgxf-xxbe.",
   "- La base data/processed/saber11_limpio.rds contiene la muestra final de 4,000 casos.",
   "- El universo limpio antes del muestreo fue de 676,210 casos.",
-  "- El archivo data/processed/saber11_clean.rds es un alias de compatibilidad.",
   ""
 )
 writeLines(lineas_audit, audit_path, useBytes = TRUE)
@@ -995,7 +992,6 @@ writeLines(lineas_audit, audit_path, useBytes = TRUE)
 mensaje("Proceso terminado.")
 mensaje("Archivos generados:")
 mensaje("  - data/processed/saber11_limpio.rds")
-mensaje("  - data/processed/saber11_clean.rds (alias)")
 mensaje("  - outputs/resumenes/00_diccionario_real.txt")
 mensaje("  - outputs/resumenes/00_auditoria_limpieza.txt")
 if (file.exists(raw_csv)) {

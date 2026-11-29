@@ -31,7 +31,7 @@ Convención:
   filtro por periodo Calendario A reciente y `estu_estadoinvestigacion='PUBLICAR'`,
   derivar `edad_anios`, `indice_hacinamiento`, `indice_activos`, factorizar
   ordinales, muestreo aleatorio estratificado `set.seed(2026)` a `n∈[3000,4500]`.
-  Guardar `data/processed/saber11_clean.rds`. → R0.1, R0.3, R0.4, R0.9, R1.1
+  Guardar `data/processed/saber11_limpio.rds`. → R0.1, R0.3, R0.4, R0.9, R1.1
 - [ ] 1R.2 `R/01_analisis_descriptivo.R`: auditoría de limpieza (conteos),
   descriptivos univariados, exportar `outputs/tablas/cap1/resumen_descriptivo.tex`.
   → R1.1, R1.2
@@ -63,7 +63,7 @@ Convención:
 ## Fase 2 — Capítulo 2: Ajuste del modelo
 
 ### Agente R
-- [ ] 2R.1 `R/02_ajuste_modelo.R`: cargar `saber11_clean.rds`; formular MRLM (MCO).
+- [ ] 2R.1 `R/02_ajuste_modelo.R`: cargar `saber11_limpio.rds`; formular MRLM (MCO).
   → R2.1
 - [ ] 2R.2 Construcción secuencial: M1 base aditivo; M2 funcional (`I(edad^2)`,
   comparación lineal vs log-lineal con misma-respuesta para AIC); M3 interacciones

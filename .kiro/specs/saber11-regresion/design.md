@@ -31,7 +31,7 @@ agente LaTeX. Deriva de `Plan de trabajo.md §3–§6` y de los requisitos en
 datos.gov.co (kgxf-xxbe)
       │  R/00_descarga_y_limpieza.R   (filtra, deriva, muestrea n∈[3000,4500], set.seed(2026))
       ▼
-data/processed/saber11_clean.rds
+data/processed/saber11_limpio.rds
       │
       ├─► R/01_analisis_descriptivo.R ─► outputs/{tablas,figuras}/cap1 + resumenes/cap1_metricas.json
       │
@@ -99,7 +99,7 @@ Regresion-Analisis/
 │   └── hooks/                    # validar_artefactos.json
 ├── data/
 │   ├── raw/saber11_raw.rds
-│   └── processed/saber11_clean.rds
+│   └── processed/saber11_limpio.rds
 ├── R/                            # UN SCRIPT POR CAPÍTULO
 │   ├── 00_descarga_y_limpieza.R
 │   ├── 01_analisis_descriptivo.R
