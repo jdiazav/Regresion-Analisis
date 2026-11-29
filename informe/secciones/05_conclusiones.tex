@@ -1,84 +1,79 @@
 \section{Conclusiones}
 \label{sec:conclusiones}
 
-Sobre una muestra estratificada reproducible de \(n = 4000\) registros Saber~11
-(periodo~20224, calendario~A; \texttt{set.seed(2026)}), este informe estimó un
-MRLM asociativo entre \texttt{punt\_global} y covariables estrictamente
-exógenas al examen. El modelo final M5\_step (\(k = 23\)), seleccionado por BIC
-en el Capítulo~2, combina naturaleza y zona del colegio, jornada, educación de
-madre y padre, género, internet, computador, y términos lineales y cuadráticos
-de edad e índice de hacinamiento.
+Estimamos un modelo de regresión lineal múltiple para el puntaje global de
+Saber~11 con una muestra aleatoria de 4000 estudiantes de calendario~A
+(periodo~20224), usando solo variables del hogar, del colegio y del
+estudiante. El modelo final, seleccionado por BIC, tiene 23 coeficientes e
+incluye naturaleza, zona y jornada del colegio, educación de la madre y del
+padre, género, internet, computador, y edad y hacinamiento con sus cuadrados.
 
-\paragraph{Hallazgos principales.}
-El ajuste explica cerca de una cuarta parte de la varianza in-sample
-(\(R^2 = 0.2594\), \(R^2_{\text{adj}} = 0.2553\)) y retiene capacidad predictiva
-en CV 10-fold (\(\text{RMSE} = 43.8174\), \(R^2_{\text{cv}} = 0.2510\)), sin
-pérdida material frente a especificaciones más densas (M1, M4). Las asociaciones
-más salientes son: jornada COMPLETA (\(+19.2007\)) frente a penalizaciones de
-NOCHE y SABATINA; zona RURAL (\(-13.0582\)); colegio NO~OFICIAL (\(+8.7515\));
-educación parental técnica o profesional (del orden de \(+12\) a \(+15\)
-puntos); internet (\(+8.9237\)) y computador (\(+7.9671\)); y un AME de edad
-negativo (\(-7.9631\)), coherente con extraedad. El hacinamiento exhibe forma
-cóncava (vértice cercano a 2.91 personas por cuarto).
+\paragraph{Qué explica el modelo}
+El modelo explica cerca de la cuarta parte de la varianza del puntaje
+(\(R^2 = 0.2594\), \(R^2_{\text{adj}} = 0.2553\)). En validación cruzada
+conserva ese nivel (RMSE de 43.8174, \(R^2_{\text{cv}} = 0.2510\)) y predice
+tan bien como M4, que tiene once coeficientes más. La jornada tiene los
+efectos más grandes: la completa suma 19.2007 puntos frente a la mañana, y la
+nocturna y la sabatina restan 27.2038 y 18.2076. Le siguen la zona rural
+(\(-13.0582\)), la educación técnica o profesional de los padres (entre 12 y
+15 puntos por cada uno), internet (8.9237), colegio no oficial (8.7515) y
+computador (7.9671). Cada año de edad adicional resta en promedio 7.9631
+puntos.
 
-\paragraph{Veredicto sobre las hipótesis H1--H8.}
-\begin{itemize}[leftmargin=*, itemsep=0.15em]
-  \item \textbf{H1 (estrato):} no se sostiene de forma condicional;
-        \texttt{fami\_estratovivienda} fue eliminada por BIC, de modo que su
-        gradiente bivariado queda absorbido por la educación parental y los
-        activos del hogar.
-  \item \textbf{H2 (no oficial):} respaldada, \(+8.7515\) puntos frente a
-        OFICIAL (\(p = 0.0001\)).
-  \item \textbf{H3 (urbano):} respaldada, RURAL \(-13.0582\) puntos
-        (\(p < 0.001\)).
-  \item \textbf{H4 (educación materna):} respaldada en los niveles técnico
-        (\(+12.7695\)) y profesional (\(+14.7190\)); los escalones intermedios
-        no son significativos.
-  \item \textbf{H5 (internet/computador):} respaldada, \(+8.9237\) y
-        \(+7.9671\) puntos.
-  \item \textbf{H6 (edad):} respaldada, AME \(= -7.9631\) puntos por año.
-  \item \textbf{H7 (hacinamiento):} respaldada solo en el tramo de
-        hacinamiento crítico (\(x_h > 2.91\)); en el tramo bajo--moderado la
-        pendiente parcial es positiva (AME \(= 3.9603\)).
-  \item \textbf{H8 (naturaleza \(\times\) zona):} evidencia débil; la
-        interacción es significativa en M4 (\(p = 0.0228\)) pero no sobrevive
-        la penalización BIC.
-\end{itemize}
+\paragraph{Resultado de cada hipótesis}
 
-\paragraph{Validez inferencial.}
-El Capítulo~3 respalda la inferencia sobre coeficientes con matices explícitos:
-media cero cumplida; heterocedasticidad detectada (Breusch-Pagan
-\(p = 5.781\times 10^{-6}\)) pero sin cambio de significancia al 5\% bajo SE
-HC3; normalidad exacta rechazada por potencia con \(n\) grande, con forma casi
-simétrica (\(\text{asimetría} = 0.1324\)) y respaldo asintótico del TCL para
-\(\hat{\boldsymbol{\beta}}\); independencia justificada por el diseño
-transversal; multicolinealidad real ausente
-(\(\max\text{GVIF}_{\text{adj}} = 1.2837\) en el modelo aditivo); influencia
-acotada (\(\max\text{Cook} = 0.0061\)).
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+& \textbf{Resultado} & \textbf{Evidencia} \\
+\midrule
+H1 & No se sostiene & El BIC eliminó el estrato: con la educación de los
+  padres y los bienes del hogar en el modelo, deja de aportar. \\
+H2 & Se confirma & Colegio no oficial: \(+8.7515\) puntos (\(p = 0.0001\)). \\
+H3 & Se confirma & Colegio rural: \(-13.0582\) puntos (\(p < 0.001\)). \\
+H4 & Se confirma en parte & Solo los niveles técnico (\(+12.7695\)) y
+  profesional (\(+14.7190\)) difieren de la base. \\
+H5 & Se confirma & Internet \(+8.9237\); computador \(+7.9671\). \\
+H6 & Se confirma & AME de la edad: \(-7.9631\) puntos por año. \\
+H7 & Solo con hacinamiento alto & La pendiente es negativa por encima de
+  2.91 personas por cuarto; en promedio es positiva (AME de 3.9603). \\
+H8 & Evidencia débil & Significativa en M4 (\(p = 0.0228\)), pero no
+  sobrevive al BIC. \\
+\bottomrule
+\end{tabularx}
+\end{center}
 
-\paragraph{Uso predictivo.}
-Los cinco perfiles del Capítulo~4 ilustran una brecha de \(103.0144\) puntos
-entre el escenario rural oficial vulnerable (P1: \(\hat{Y} = 204.2702\)) y el
-urbano privado de alto capital (P5: \(\hat{Y} = 307.2846\)). Los IC de la media
-condicional son relativamente estrechos (amplitudes \(\approx 8\)--\(14\)
-puntos); los IP individuales son anchos (\(\approx 172\) puntos) y recuerdan
-que el residual idiosincrático domina la incertidumbre de un caso puntual.
+\paragraph{Validez de la inferencia}
+La media de los errores es cero y la independencia la garantiza el muestreo
+aleatorio. La varianza no es constante (Breusch--Pagan,
+\(p = 5.781\times 10^{-6}\)), pero con errores HC3 ningún coeficiente cambia
+de decisión al 5\%. La normalidad se rechaza por el tamaño de la muestra; la
+asimetría es baja (0.1324) y el teorema central del límite respalda la
+inferencia sobre los coeficientes. No hay multicolinealidad entre variables
+distintas (GVIF ajustado máximo de 1.2837 sin cuadráticos) y ninguna
+observación tiene influencia excesiva (Cook máximo de 0.0061).
 
-\paragraph{Limitaciones.}
-(i)~El \(R^2\) moderado implica un componente no explicado amplio (habilidades,
-calidad docente, pares, motivación, etc.). (ii)~La evidencia es asociativa, no
-causal: no hay identificación experimental ni variables instrumentales.
-(iii)~Posible dependencia intra-colegio no modelada (ausencia de efectos
-aleatorios o errores cluster). (iv)~Estrato~6 tiene \(n = 29\) y fue eliminado
-por BIC; el gradiente socioeconómico se captura vía educación parental y
-activos, no vía estrato completo. (v)~RESET rechaza especificación exacta; los
-IP individuales dependen de normalidad/homocedasticidad imperfectas.
+\paragraph{Predicción}
+Entre el perfil rural oficial con menos recursos (P1, 204.2702) y el urbano
+privado con padres profesionales (P5, 307.2846) hay 103.0144 puntos de
+diferencia en el puntaje medio. Los intervalos de confianza miden entre 8 y
+14 puntos; los de predicción, cerca de 172. El modelo estima bien promedios de
+grupos, pero no anticipa con precisión el resultado de un estudiante.
 
-\paragraph{Recomendaciones.}
-Para investigación aplicada, conviene explorar modelos multinivel por
-institución, interacciones con soporte muestral reforzado y, si el objetivo es
-causal, diseños cuasi-experimentales. Para comunicación de resultados, priorizar
-IC de medias condicionales (clásicos o HC3) sobre IP individuales cuando se
-discutan brechas entre perfiles. El flujo reproducible
-(\texttt{R/01}--\texttt{R/04}, \texttt{outputs/}, informe modular) permite
-auditar cada cifra citada en el texto.
+\paragraph{Limitaciones}
+La mayor parte de la varianza queda sin explicar y depende de factores que la
+base no mide, como las habilidades del estudiante, la calidad de los docentes
+o el efecto de los compañeros. Los resultados son asociaciones y no permiten
+afirmar causalidad. No modelamos la correlación entre estudiantes de un mismo
+colegio. El Estrato~6 tiene solo 29 casos. La prueba RESET rechaza la
+especificación exacta, y los intervalos de predicción suponen una normalidad
+y una varianza constante que se cumplen solo de forma aproximada.
+
+\paragraph{Qué haríamos después}
+Un modelo multinivel con efectos aleatorios por colegio permitiría separar la
+parte del puntaje que depende del establecimiento. Con una muestra más grande
+podrían estimarse las interacciones que aquí descartamos por falta de casos.
+Si se quisiera medir efectos causales, por ejemplo el de la jornada completa,
+haría falta un diseño cuasiexperimental.
