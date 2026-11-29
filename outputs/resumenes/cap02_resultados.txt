@@ -1,0 +1,325 @@
+# Resultados del ajuste del MRLM — Capítulo 2
+Fecha de generación: 2026-11-28 22:09:28
+Script: R/02_ajuste_modelo.R
+Datos: data/processed/saber11_limpio.rds
+Periodo: 20224 | Calendario: A | Semilla: 2026
+n_final: 4000
+n_estrato6: 29
+
+## 0. Preparación de factores
+Ordinales convertidos a factor(..., ordered=FALSE) con contr.treatment.
+Referencias: Estrato 1; Ninguno o primaria incompleta (madre/padre);
+OFICIAL; URBANO; ACADÉMICO; MAÑANA; N (bilingüe); No (activos); F (género).
+Verificación indice_activos = suma binarias: TRUE (n_disc=0).
+
+## 1. Tabla comparativa M1–M6
+           modelo  k       R2 R2_ajustado      RSE       AIC       BIC
+   M1_desagregado 31 0.249886    0.244217 44.02111 41661.742 41863.152
+        M2_indice 28 0.247978    0.242866 44.06042 41665.905 41848.432
+      M3_nolineal 33 0.263131    0.257187 43.64175 41594.485 41808.483
+ M4_interacciones 34 0.264094    0.257971 43.61871 41591.253 41811.545
+          M5_step 23 0.259430    0.255333 43.69616 41594.523 41745.580
+     M6_loglineal 23 0.256576    0.252463 43.65423 -2571.982 -2420.925
+ n_coef_na
+         0
+         0
+         0
+         0
+         0
+         0
+
+## 2. Decisión M1 vs M2 (representación de activos)
+Ganador: M1_desagregado
+M1 R2_adj=0.244216509194598 AIC=41661.7419680406 BIC=41863.1515565238 RSE=44.0211106545271
+M2 R2_adj=0.242866167274697 AIC=41665.9045936991 BIC=41848.4320332621 RSE=44.0604188849056
+usa_indice: FALSE
+
+## 3. M3 — Términos no lineales
+Retiene I(edad_anios^2): TRUE (p=0.000000000000430696812397797)
+Retiene I(indice_hacinamiento^2): TRUE (p=0.0000201462126248225)
+Nota: Cuadráticos retenidos: I(edad_anios^2), I(indice_hacinamiento^2)
+
+## 4. M4 — Interacciones
+PROHIBIDAS (celdas escasas Cap.1): naturaleza×estrato; bilingue×zona; jornada×zona.
+Candidatas evaluadas: cole_naturaleza:cole_area_ubicacion; cole_naturaleza:edad_anios; cole_area_ubicacion:indice_hacinamiento; cole_area_ubicacion:edad_anios
+Retenidas: cole_naturaleza:cole_area_ubicacion
+                                         comparacion rss_reducido rss_completo
+     M4 bloque: +cole_naturaleza:cole_area_ubicacion      7555557      7545680
+              M4 bloque: +cole_naturaleza:edad_anios      7545680      7545205
+ M4 bloque: +cole_area_ubicacion:indice_hacinamiento      7545680      7544231
+          M4 bloque: +cole_area_ubicacion:edad_anios      7545680      7543975
+ df_diff         F         p
+       1 5.1909464 0.0227578
+       1 0.2499145 0.6171630
+       1 0.7615236 0.3829050
+       1 0.8961077 0.3438852
+
+## 5. M5 — Selección step()
+Criterio final: BIC (k=log(n))
+Fórmula M5: punt_global ~ cole_naturaleza + cole_area_ubicacion + cole_jornada +      fami_educacionmadre + fami_educacionpadre + estu_genero +      edad_anios + indice_hacinamiento + fami_tieneinternet + fami_tienecomputador +      I(edad_anios^2) + I(indice_hacinamiento^2)
+k=23 R2=0.25943005429767 R2_adj=0.255333363624939 AIC=41594.5231495142 BIC=41745.5803408767
+AIC-both: k=28 BIC=41766.5489593106 R2_adj=0.258207716290728
+BIC-both: k=23 BIC=41745.5803408767 R2_adj=0.255333363624939
+AIC-backward: k=28 BIC=41766.5489593106 R2_adj=0.258207716290728
+
+## 6. M6 — Log-lineal vs lineal
+Fórmula M6: log_punt_global ~ cole_naturaleza + cole_area_ubicacion + cole_jornada +      fami_educacionmadre + fami_educacionpadre + estu_genero +      edad_anios + indice_hacinamiento + fami_tieneinternet + fami_tienecomputador +      I(edad_anios^2) + I(indice_hacinamiento^2)
+R2 retransformado M6=0.256575677111372 R2_adj=0.252463196572386 RMSE_orig=43.6542352489835
+R2 M5=0.25943005429767 RMSE_M5=43.5703494482799
+Asimetría residuales M5=0.132421717337748 | M6=-0.210501195265914
+Elige log: FALSE
+
+## 7. Modelo final
+id: M5_step
+respuesta_transformacion: identidad
+formula: punt_global ~ cole_naturaleza + cole_area_ubicacion + cole_jornada +      fami_educacionmadre + fami_educacionpadre + estu_genero +      edad_anios + indice_hacinamiento + fami_tieneinternet + fami_tienecomputador +      I(edad_anios^2) + I(indice_hacinamiento^2)
+k=23 R2=0.25943005429767 R2_adj=0.255333363624939 RSE/RMSE=43.6961570087679 AIC=41594.5231495142 BIC=41745.5803408767
+any(is.na(coef(modelo_final))): FALSE
+n_coef_na: 0
+Razón: Se conserva escala lineal (M5): R2=0.2594 vs R2_retransf M6=0.2566; |asim| M5=0.132 vs M6=0.211; RMSE M5=43.57 vs M6_orig=43.65. El log no mejora de forma material el ajuste retransformado.
+
+## 8. ANOVA global
+SC_modelo=2660089.69581911 SC_res=7593501.40418089 SC_total=10253591.1
+df_modelo=22 df_res=3977
+F0=63.3267373649971 p=0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000164479103222533
+
+## 9. Summary del modelo final
+
+Call:
+lm(formula = punt_global ~ cole_naturaleza + cole_area_ubicacion + 
+    cole_jornada + fami_educacionmadre + fami_educacionpadre + 
+    estu_genero + edad_anios + indice_hacinamiento + fami_tieneinternet + 
+    fami_tienecomputador + I(edad_anios^2) + I(indice_hacinamiento^2), 
+    data = df_modelo)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-125.833  -31.368   -1.753   30.500  168.612 
+
+Coefficients:
+                                                             Estimate
+(Intercept)                                                  567.3216
+cole_naturalezaNO OFICIAL                                      8.7515
+cole_area_ubicacionRURAL                                     -13.0582
+cole_jornadaCOMPLETA                                          19.2007
+cole_jornadaTARDE                                              0.1963
+cole_jornadaNOCHE                                            -27.2038
+cole_jornadaSABATINA                                         -18.2076
+cole_jornadaUNICA                                              3.9936
+fami_educacionmadrePrimaria completa o secundaria incompleta   0.7276
+fami_educacionmadreSecundaria completa                         4.1646
+fami_educacionmadreTécnica o tecnológica                      12.7695
+fami_educacionmadreProfesional o posgrado                     14.7190
+fami_educacionpadrePrimaria completa o secundaria incompleta   0.9473
+fami_educacionpadreSecundaria completa                         0.1570
+fami_educacionpadreTécnica o tecnológica                      12.7460
+fami_educacionpadreProfesional o posgrado                     12.5933
+estu_generoM                                                   8.4769
+edad_anios                                                   -32.6433
+indice_hacinamiento                                            9.4565
+fami_tieneinternetSi                                           8.9237
+fami_tienecomputadorSi                                         7.9671
+I(edad_anios^2)                                                0.7120
+I(indice_hacinamiento^2)                                      -1.6240
+                                                             Std. Error t value
+(Intercept)                                                     39.5331  14.351
+cole_naturalezaNO OFICIAL                                        2.2247   3.934
+cole_area_ubicacionRURAL                                         2.1281  -6.136
+cole_jornadaCOMPLETA                                             2.4850   7.727
+cole_jornadaTARDE                                                2.5343   0.077
+cole_jornadaNOCHE                                                3.8359  -7.092
+cole_jornadaSABATINA                                             3.8475  -4.732
+cole_jornadaUNICA                                                1.7158   2.328
+fami_educacionmadrePrimaria completa o secundaria incompleta     2.4642   0.295
+fami_educacionmadreSecundaria completa                           2.5337   1.644
+fami_educacionmadreTécnica o tecnológica                         2.9948   4.264
+fami_educacionmadreProfesional o posgrado                        3.0937   4.758
+fami_educacionpadrePrimaria completa o secundaria incompleta     2.1898   0.433
+fami_educacionpadreSecundaria completa                           2.2964   0.068
+fami_educacionpadreTécnica o tecnológica                         3.0434   4.188
+fami_educacionpadreProfesional o posgrado                        2.8593   4.404
+estu_generoM                                                     1.4031   6.042
+edad_anios                                                       3.9225  -8.322
+indice_hacinamiento                                              2.2475   4.208
+fami_tieneinternetSi                                             1.8331   4.868
+fami_tienecomputadorSi                                           1.6678   4.777
+I(edad_anios^2)                                                  0.0974   7.310
+I(indice_hacinamiento^2)                                         0.3718  -4.368
+                                                                         Pr(>|t|)
+(Intercept)                                                  < 0.0000000000000002
+cole_naturalezaNO OFICIAL                                      0.0000850081797665
+cole_area_ubicacionRURAL                                       0.0000000009289595
+cole_jornadaCOMPLETA                                           0.0000000000000139
+cole_jornadaTARDE                                                           0.938
+cole_jornadaNOCHE                                              0.0000000000015595
+cole_jornadaSABATINA                                           0.0000022972361606
+cole_jornadaUNICA                                                           0.020
+fami_educacionmadrePrimaria completa o secundaria incompleta                0.768
+fami_educacionmadreSecundaria completa                                      0.100
+fami_educacionmadreTécnica o tecnológica                       0.0000205510350986
+fami_educacionmadreProfesional o posgrado                      0.0000020266252750
+fami_educacionpadrePrimaria completa o secundaria incompleta                0.665
+fami_educacionpadreSecundaria completa                                      0.945
+fami_educacionpadreTécnica o tecnológica                       0.0000287517221319
+fami_educacionpadreProfesional o posgrado                      0.0000108915237688
+estu_generoM                                                   0.0000000016651215
+edad_anios                                                   < 0.0000000000000002
+indice_hacinamiento                                            0.0000263849199293
+fami_tieneinternetSi                                           0.0000011698766461
+fami_tienecomputadorSi                                         0.0000018423617702
+I(edad_anios^2)                                                0.0000000000003208
+I(indice_hacinamiento^2)                                       0.0000128706499206
+                                                                
+(Intercept)                                                  ***
+cole_naturalezaNO OFICIAL                                    ***
+cole_area_ubicacionRURAL                                     ***
+cole_jornadaCOMPLETA                                         ***
+cole_jornadaTARDE                                               
+cole_jornadaNOCHE                                            ***
+cole_jornadaSABATINA                                         ***
+cole_jornadaUNICA                                            *  
+fami_educacionmadrePrimaria completa o secundaria incompleta    
+fami_educacionmadreSecundaria completa                          
+fami_educacionmadreTécnica o tecnológica                     ***
+fami_educacionmadreProfesional o posgrado                    ***
+fami_educacionpadrePrimaria completa o secundaria incompleta    
+fami_educacionpadreSecundaria completa                          
+fami_educacionpadreTécnica o tecnológica                     ***
+fami_educacionpadreProfesional o posgrado                    ***
+estu_generoM                                                 ***
+edad_anios                                                   ***
+indice_hacinamiento                                          ***
+fami_tieneinternetSi                                         ***
+fami_tienecomputadorSi                                       ***
+I(edad_anios^2)                                              ***
+I(indice_hacinamiento^2)                                     ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 43.7 on 3977 degrees of freedom
+Multiple R-squared:  0.2594,	Adjusted R-squared:  0.2553 
+F-statistic: 63.33 on 22 and 3977 DF,  p-value: < 0.00000000000000022
+
+
+## 10. ANOVA tipo II (car::Anova)
+Anova Table (Type II tests)
+
+Response: punt_global
+                          Sum Sq   Df F value                Pr(>F)    
+cole_naturaleza            29548    1  15.476    0.0000850081797665 ***
+cole_area_ubicacion        71888    1  37.650    0.0000000009289595 ***
+cole_jornada              285195    5  29.873 < 0.00000000000000022 ***
+fami_educacionmadre        79301    4  10.383    0.0000000229857949 ***
+fami_educacionpadre        80970    4  10.602    0.0000000152119325 ***
+estu_genero                69695    1  36.502    0.0000000016651215 ***
+edad_anios                132236    1  69.257 < 0.00000000000000022 ***
+indice_hacinamiento        33802    1  17.703    0.0000263849199293 ***
+fami_tieneinternet         45251    1  23.699    0.0000011698766461 ***
+fami_tienecomputador       43573    1  22.821    0.0000018423617702 ***
+I(edad_anios^2)           102034    1  53.439    0.0000000000003208 ***
+I(indice_hacinamiento^2)   36426    1  19.078    0.0000128706499206 ***
+Residuals                7593501 3977                                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+## 11. Intervalos de confianza 95%
+                                                                   2.5 %
+(Intercept)                                                  489.8145666
+cole_naturalezaNO OFICIAL                                      4.3899746
+cole_area_ubicacionRURAL                                     -17.2305769
+cole_jornadaCOMPLETA                                          14.3286683
+cole_jornadaTARDE                                             -4.7723137
+cole_jornadaNOCHE                                            -34.7243642
+cole_jornadaSABATINA                                         -25.7508766
+cole_jornadaUNICA                                              0.6297111
+fami_educacionmadrePrimaria completa o secundaria incompleta  -4.1035254
+fami_educacionmadreSecundaria completa                        -0.8028903
+fami_educacionmadreTécnica o tecnológica                       6.8980789
+fami_educacionmadreProfesional o posgrado                      8.6536949
+fami_educacionpadrePrimaria completa o secundaria incompleta  -3.3459559
+fami_educacionpadreSecundaria completa                        -4.3452129
+fami_educacionpadreTécnica o tecnológica                       6.7790962
+fami_educacionpadreProfesional o posgrado                      6.9874562
+estu_generoM                                                   5.7260884
+edad_anios                                                   -40.3335529
+indice_hacinamiento                                            5.0500987
+fami_tieneinternetSi                                           5.3298611
+fami_tienecomputadorSi                                         4.6973571
+I(edad_anios^2)                                                0.5210322
+I(indice_hacinamiento^2)                                      -2.3530074
+                                                                  97.5 %
+(Intercept)                                                  644.8286500
+cole_naturalezaNO OFICIAL                                     13.1131140
+cole_area_ubicacionRURAL                                      -8.8858938
+cole_jornadaCOMPLETA                                          24.0726471
+cole_jornadaTARDE                                              5.1648740
+cole_jornadaNOCHE                                            -19.6831703
+cole_jornadaSABATINA                                         -10.6642722
+cole_jornadaUNICA                                              7.3574545
+fami_educacionmadrePrimaria completa o secundaria incompleta   5.5587659
+fami_educacionmadreSecundaria completa                         9.1321183
+fami_educacionmadreTécnica o tecnológica                      18.6408774
+fami_educacionmadreProfesional o posgrado                     20.7842980
+fami_educacionpadrePrimaria completa o secundaria incompleta   5.2406059
+fami_educacionpadreSecundaria completa                         4.6593043
+fami_educacionpadreTécnica o tecnológica                      18.7128052
+fami_educacionpadreProfesional o posgrado                     18.1992120
+estu_generoM                                                  11.2276940
+edad_anios                                                   -24.9529963
+indice_hacinamiento                                           13.8628009
+fami_tieneinternetSi                                          12.5174723
+fami_tienecomputadorSi                                        11.2368624
+I(edad_anios^2)                                                0.9029340
+I(indice_hacinamiento^2)                                      -0.8950563
+
+## 12. Términos/factores no significativos
+Coeficientes individuales p>=0.05: cole_jornadaTARDE; fami_educacionmadrePrimaria completa o secundaria incompleta; fami_educacionmadreSecundaria completa; fami_educacionpadrePrimaria completa o secundaria incompleta; fami_educacionpadreSecundaria completa
+Factores ANOVA tipo II p>=0.05: ninguno
+
+## 13. Efectos marginales (AME)
+            variable       ame        ee                                  p
+          edad_anios -7.963093 0.7540684 0.00000000000000000000000004558194
+ indice_hacinamiento  3.960300 1.2027549 0.00099233675154027003312284804792
+    ic_inf    ic_sup
+ -9.441039 -6.485146
+  1.602943  6.317656
+
+## 14. Efectos porcentuales (solo si log)
+No aplica (escala lineal)
+
+## 15. Interpretaciones no triviales
+(i) Intercepto = 567.3216. Representa el punt_global esperado para el perfil de referencia del modelo final: mujer (F); colegio OFICIAL; URBANO; jornada MAÑANA; madre 'Ninguno o primaria incompleta'; padre 'Ninguno o primaria incompleta'; sin internet; sin computador, con edad_anios = 0 e indice_hacinamiento = 0. Como edad = 0 y hacinamiento = 0 están fuera del soporte empírico (edad observada [14, 30]; hacinamiento [0.3, 9]), el intercepto NO tiene interpretación práctica directa; sirve como ancla algebraica del modelo. Nota Cap.1: Estrato 6 tiene n = 29; fami_estratovivienda no fue retenida por la selección step (BIC).
+(ii) Cambio conjunto (perfil de referencia, edad cerca de la media 17.33): +2 años de edad (efecto local ≈ -13.0783 puntos), educación materna a nivel 'fami_educacionmadreProfesional o posgrado' (14.7190) y pasar de No a Si en computador (7.9671). Cambio esperado total ≈ 9.6079 puntos en punt_global, ceteris paribus el resto del perfil de referencia.
+(iii) En M4 se retuvieron interacciones (cole_naturaleza:cole_area_ubicacion), pero step() las eliminó del modelo final. Estrato 6 (n = 29) no aparece como término activo en el modelo final (posiblemente eliminado por step o absorbido); Cap. 1 ya advirtió su celda pequeña.
+
+## 16. Pruebas F parciales
+                                         comparacion rss_reducido rss_completo
+                                M_base vs +I(edad^2)      7691359      7590257
+                                 M_base vs +I(hac^2)      7691359      7655164
+                        M_base vs +ambos cuadráticos      7691359      7555557
+                           M_base+edad2 vs +I(hac^2)      7590257      7555557
+     M4 bloque: +cole_naturaleza:cole_area_ubicacion      7555557      7545680
+              M4 bloque: +cole_naturaleza:edad_anios      7545680      7545205
+ M4 bloque: +cole_area_ubicacion:indice_hacinamiento      7545680      7544231
+          M4 bloque: +cole_area_ubicacion:edad_anios      7545680      7543975
+                            M3 vs M4 (interacciones)      7555557      7545680
+                         M5 vs M4 (step vs completo)      7593501      7545680
+ df_diff          F                        p
+       1 52.8534695 0.0000000000004306968124
+       1 18.7613367 0.0000151802465380572357
+       2 35.6511266 0.0000000000000004512452
+       1 18.2194222 0.0000201462126248224694
+       1  5.1909464 0.0227577975614846987618
+       1  0.2499145 0.6171630123530497114004
+       1  0.7615236 0.3829049823517810535733
+       1  0.8961077 0.3438852183491852843034
+       1  5.1909464 0.0227577975614846987618
+      11  2.2849665 0.0088628265475448313876
+
+## 17. Artefactos generados
+- Modelo final: outputs/modelos/modelo_final.rds
+- Candidatos: outputs/modelos/modelos_candidatos.rds
+- Tablas: outputs/tablas/cap02/
+- Figuras: outputs/figuras/cap02/
+- Exogeneidad prohibidas_en_modelo: FALSE
+

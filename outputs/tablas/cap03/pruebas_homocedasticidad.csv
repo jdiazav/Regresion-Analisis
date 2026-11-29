@@ -1,0 +1,8 @@
+"prueba","estadistico","p"
+"Breusch-Pagan",63.915202,0.000006
+"Bartlett~naturaleza",2.952199,0.085761
+"Bartlett~zona",1.885804,0.169676
+"Bartlett~cuartiles_yhat",39.103304,0
+"Levene~naturaleza",1.3118,0.252138
+"Levene~zona",0.629371,0.427633
+"Levene~cuartiles_yhat",14.883615,0

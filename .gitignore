@@ -1,0 +1,28 @@
+# === Datos (producto de agentes, regenerables desde R/00_descarga_y_limpieza.R) ===
+# La descarga cruda es pesada (~200 MB) y la base procesada se reconstruye con set.seed(2026).
+data/raw/*.csv
+data/raw/*.rds
+data/processed/*.rds
+
+# === Modelos ajustados (regenerables desde R/02_ajuste_modelo.R) ===
+outputs/modelos/*.rds
+
+# === Artefactos de compilacion LaTeX (regenerables con latexmk) ===
+informe/*.aux
+informe/*.log
+informe/*.out
+informe/*.toc
+informe/*.fls
+informe/*.fdb_latexmk
+informe/*.synctex.gz
+informe/*.bbl
+informe/*.blg
+informe/main.pdf
+
+# === Estado local de RStudio / R ===
+.Rproj.user/
+.Rhistory
+.RData
+
+# === Sistema operativo ===
+.DS_Store

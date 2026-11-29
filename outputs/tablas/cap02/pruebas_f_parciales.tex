@@ -1,0 +1,19 @@
+% Pruebas F parciales
+
+\begin{tabular}{lrrrrr}
+\toprule
+comparacion & rss\_reducido & rss\_completo & df\_diff & F & p\\
+\midrule
+M\_base vs +I(edad\textasciicircum{}2) & 7691359 & 7590257 & 1 & 52.8535 & 0.0000\\
+M\_base vs +I(hac\textasciicircum{}2) & 7691359 & 7655164 & 1 & 18.7613 & 0.0000\\
+M\_base vs +ambos cuadráticos & 7691359 & 7555557 & 2 & 35.6511 & 0.0000\\
+M\_base+edad2 vs +I(hac\textasciicircum{}2) & 7590257 & 7555557 & 1 & 18.2194 & 0.0000\\
+M4 bloque: +cole\_naturaleza:cole\_area\_ubicacion & 7555557 & 7545680 & 1 & 5.1909 & 0.0228\\
+\addlinespace
+M4 bloque: +cole\_naturaleza:edad\_anios & 7545680 & 7545205 & 1 & 0.2499 & 0.6172\\
+M4 bloque: +cole\_area\_ubicacion:indice\_hacinamiento & 7545680 & 7544231 & 1 & 0.7615 & 0.3829\\
+M4 bloque: +cole\_area\_ubicacion:edad\_anios & 7545680 & 7543975 & 1 & 0.8961 & 0.3439\\
+M3 vs M4 (interacciones) & 7555557 & 7545680 & 1 & 5.1909 & 0.0228\\
+M5 vs M4 (step vs completo) & 7593501 & 7545680 & 11 & 2.2850 & 0.0089\\
+\bottomrule
+\end{tabular}

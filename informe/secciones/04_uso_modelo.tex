@@ -1,0 +1,146 @@
+\section{Uso del modelo: intervalos de confianza y de predicción}
+\label{sec:uso}
+
+Este capítulo emplea M5\_step para estimar \texttt{punt\_global} esperado en
+cinco perfiles contrastantes, todos dentro del soporte muestral
+(\texttt{sin\_extrapolacion = TRUE}; niveles categóricos con \(n \ge 30\)). El
+género se fija en F para aislar el contraste socioeconómico--institucional
+\emph{ceteris paribus}. La media muestral de la respuesta es \(253.385\).
+
+\subsection{Diferencia conceptual entre IC e IP}
+\label{subsec:cap04-ic-ip}
+
+Para un vector de covariables \(\mathbf{x}_0\) en el espacio de diseño del
+modelo,
+\[
+\hat{\mu}(\mathbf{x}_0)
+  = \mathbf{x}_0'\hat{\boldsymbol{\beta}}
+\]
+estima la \emph{media condicional} \(E(Y\mid\mathbf{x}_0)\). El intervalo de
+confianza (IC) al \(95\%\) cuantifica la incertidumbre de esa media:
+\[
+\text{IC}_{0.95}
+  = \hat{\mu}(\mathbf{x}_0)
+    \pm t_{n-p,\,0.975}\,
+    \widehat{\mathrm{se}}\!\bigl(\hat{\mu}(\mathbf{x}_0)\bigr).
+\]
+El intervalo de predicción (IP) al \(95\%\) cubre, en cambio, una
+\emph{observación individual nueva} \(Y_0\) con las mismas covariables; su
+varianza añade el ruido idiosincrático \(\sigma^2\):
+\[
+\text{IP}_{0.95}
+  = \hat{y}_0
+    \pm t_{n-p,\,0.975}\,
+    \sqrt{\hat{\sigma}^2
+      + \widehat{\mathrm{Var}}\!\bigl(\hat{\mu}(\mathbf{x}_0)\bigr)}.
+\]
+Por construcción, \(\text{amplitud}(\text{IP}) \ge \text{amplitud}(\text{IC})\).
+Tras el rechazo de homocedasticidad en el Capítulo~3, se reporta además un IC
+con errores estándar HC3 para la media condicional.
+
+\subsection{Perfiles contrastantes y verificación de soporte}
+\label{subsec:cap04-perfiles}
+
+Las covariables usadas son únicamente las retenidas en M5\_step:
+\begin{itemize}[leftmargin=*, nosep]
+  \item \texttt{cole\_naturaleza}, \texttt{cole\_area\_ubicacion},
+        \texttt{cole\_jornada};
+  \item \texttt{fami\_educacionmadre}, \texttt{fami\_educacionpadre},
+        \texttt{estu\_genero};
+  \item \texttt{fami\_tieneinternet}, \texttt{fami\_tienecomputador};
+  \item \texttt{edad\_anios}, \texttt{indice\_hacinamiento}.
+\end{itemize}
+Los rangos muestrales de las continuas son edad en \([14,\,30]\) (mediana~17)
+y hacinamiento en \([0.3,\,9]\) (mediana~1.75).
+La Tabla~\ref{tab:cap04-perfiles} define el gradiente P1\(\rightarrow\)P5
+(de menor a mayor \(\hat{y}\) esperado).
+
+\begin{table}[H]
+  \centering
+  \caption{Cinco perfiles contrastantes (género fijo en F).}
+  \label{tab:cap04-perfiles}
+  \scriptsize
+  \setlength{\tabcolsep}{2pt}
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap04/perfiles_estudiantes.tex}%
+  }
+\end{table}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{P1 --- Rural oficial vulnerable:} colegio OFICIAL, zona RURAL,
+        jornada MAÑANA, padres con ninguno o primaria incompleta, edad~19,
+        hacinamiento~3.50, sin internet ni computador.
+  \item \textbf{P2 --- Urbano oficial vulnerable:} OFICIAL--URBANO, jornada
+        TARDE, educación parental intermedia baja, edad~18, hacinamiento~2.50,
+        con internet y sin computador.
+  \item \textbf{P3 --- Típico muestral:} OFICIAL--URBANO, MAÑANA, secundaria
+        completa (ambos padres), edad~17, hacinamiento~1.75, con internet y
+        computador.
+  \item \textbf{P4 --- Urbano oficial alto capital:} OFICIAL--URBANO, COMPLETA,
+        técnica o tecnológica (ambos), edad~16.5, hacinamiento~1.25, con ambos
+        activos.
+  \item \textbf{P5 --- Urbano privado alto capital:} NO~OFICIAL--URBANO,
+        COMPLETA, profesional o posgrado (ambos), edad~16, hacinamiento~1.00,
+        con ambos activos.
+\end{itemize}
+
+\subsection{Predicciones, IC clásico, IC HC3 e IP}
+\label{subsec:cap04-pred}
+
+La Tabla~\ref{tab:cap04-int} y la Figura~\ref{fig:cap04-pred} resumen las
+estimaciones. El \(\hat{y}\) crece de \(204.2702\) (P1) a \(307.2846\) (P5).
+La brecha P5\(-\)P1 es \(103.0144\) puntos: el perfil urbano privado de alto
+capital educativo tiene un \texttt{punt\_global} esperado 103.01 puntos por
+encima del perfil rural oficial vulnerable, con género fijo en F.
+
+Las amplitudes del IC clásico oscilan entre \(8.1444\) (P3, perfil más
+``central'') y \(14.0774\) (P4). Los IC HC3 son cercanos: la razón
+amplitud~HC3~/~clásico está entre \(0.9507\) (P1) y \(1.0483\) (P4), de modo
+que la corrección robusta no altera el mensaje cuantitativo sobre la media
+condicional. Los IP, en cambio, tienen amplitudes del orden de
+\(171.5\)--\(171.9\) (razones IP/IC entre \(12.2122\) y \(21.0612\)): la
+incertidumbre dominante para un estudiante individual es el residual
+\(\hat{\sigma}\approx 43.7\), no la incertidumbre de \(\hat{\boldsymbol{\beta}}\).
+
+\begin{table}[H]
+  \centering
+  \caption{Predicciones con IC~95\% clásico, IC~95\% HC3 e IP~95\%.}
+  \label{tab:cap04-int}
+  \scriptsize
+  \setlength{\tabcolsep}{2pt}
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap04/intervalos_perfiles.tex}%
+  }
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.90\textwidth]{../outputs/figuras/cap04/predicciones_perfiles.pdf}
+  \caption{Estimación puntual, IC~95\% (banda estrecha) e IP~95\% (banda
+  amplia) para los cinco perfiles. La línea horizontal marca la media muestral
+  de \texttt{punt\_global} (\(253.385\)).}
+  \label{fig:cap04-pred}
+\end{figure}
+
+Todas las cotas de IC e IP caen en el rango teórico Saber~11 \([0,\,500]\)
+(\texttt{todas\_cotas\_en\_[0,500] = TRUE}); ninguna se acerca a los extremos
+(\(<20\) o \(>480\)). El IP de P1 cubre aproximadamente \([118.38,\,290.17]\) y
+el de P5 \([221.47,\,393.10]\): incluso en el perfil más favorecido, un
+estudiante individual puede ubicarse muy por debajo de la media condicional
+estimada. Esta amplitud refuerza la advertencia del Capítulo~3: los IP
+individuales son útiles como orden de magnitud, no como pronóstico preciso de
+un caso particular.
+
+\subsection{Lectura sustantiva}
+\label{subsec:cap04-lectura}
+
+El gradiente P1\(\rightarrow\)P5 combina, de forma concurrente, zona,
+naturaleza del colegio, jornada, capital educativo parental, edad,
+hacinamiento y activos digitales. No aísla un único coeficiente: ilustra el
+traslado acumulado de las asociaciones estimadas en el Capítulo~2 hacia
+escenarios realistas. P3 (\(\hat{y} = 250.9367\)) queda próximo a la media
+muestral (\(253.385\)), lo que respalda su rol de perfil ``típico''. La brecha
+de 103 puntos entre extremos es sustancial frente a un RSE de unos 44 puntos:
+equivale a más de dos errores residuales tipificados entre medias
+condicionales, aunque la superposición de los IP individuales sigue siendo
+amplia.

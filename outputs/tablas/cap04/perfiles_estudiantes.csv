@@ -1,0 +1,6 @@
+"perfil","descripcion","cole_naturaleza","cole_area_ubicacion","cole_jornada","fami_educacionmadre","fami_educacionpadre","estu_genero","edad_anios","indice_hacinamiento","fami_tieneinternet","fami_tienecomputador"
+"P1","Rural oficial vulnerable","OFICIAL","RURAL","MAÑANA","Ninguno o primaria incompleta","Ninguno o primaria incompleta","F",19,3.5,"No","No"
+"P2","Urbano oficial vulnerable","OFICIAL","URBANO","TARDE","Primaria completa o secundaria incompleta","Primaria completa o secundaria incompleta","F",18,2.5,"Si","No"
+"P3","Típico muestral","OFICIAL","URBANO","MAÑANA","Secundaria completa","Secundaria completa","F",17,1.75,"Si","Si"
+"P4","Urbano oficial alto capital","OFICIAL","URBANO","COMPLETA","Técnica o tecnológica","Técnica o tecnológica","F",16.5,1.25,"Si","Si"
+"P5","Urbano privado alto capital","NO OFICIAL","URBANO","COMPLETA","Profesional o posgrado","Profesional o posgrado","F",16,1,"Si","Si"

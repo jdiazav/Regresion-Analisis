@@ -1,0 +1,103 @@
+% !TEX program = pdflatex
+% Informe académico — MRLM Saber 11 (Colombia)
+% Cifras: únicamente outputs/resumenes/ y outputs/tablas/
+\documentclass[11pt,letterpaper]{article}
+
+% --- Márgenes y tipografía ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+% Caracteres Unicode emitidos por tablas R (p. ej. Δβ en sensibilidad Cook)
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% Rutas relativas desde informe/ hacia outputs/
+\graphicspath{{../outputs/figuras/}}
+
+% Listings (anexo de código R; literates para UTF-8 bajo pdflatex)
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=true,
+  frame=single,
+  columns=fullflexible,
+  showstringspaces=false,
+  commentstyle=\color{gray},
+  keywordstyle=\bfseries,
+  keepspaces=true,
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"{u}}}1 {Ü}{{\"{U}}}1
+    {—}{{\textemdash}}1 {–}{{\textendash}}1 {→}{{->}}1
+    {…}{{...}}1 {×}{{\(\times\)}}1 {²}{{\textsuperscript{2}}}1
+    {≥}{{\(\geq\)}}1 {≤}{{\(\leq\)}}1 {≠}{{\(\neq\)}}1
+    {−}{{\(-)}}1 {≈}{{\(\approx\)}}1
+    {Δ}{{\(\Delta\)}}1 {β}{{\(\beta\)}}1
+}
+
+\captionsetup{font=small, labelfont=bf}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.2em}
+\emergencystretch=2em
+
+\title{%
+  Factores socioeconómicos e institucionales asociados al puntaje global\\
+  en la prueba Saber~11: un modelo de regresión lineal múltiple%
+}
+\author{%
+  \textbf{[Autores]}\\[0.4em]
+  \small Curso: \textbf{[Nombre del curso]}\\
+  \small Universidad: \textbf{[Universidad]}%
+}
+\date{\textbf{[Fecha]}}
+
+\begin{document}
+
+% ===================== PORTADA =====================
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+  {\Large Universidad: \textbf{[Universidad]}\par}
+  \vspace{0.6cm}
+  {\large Curso: \textbf{[Nombre del curso]}\par}
+  \vspace{2.0cm}
+  {\LARGE\bfseries Factores socioeconómicos e institucionales\\
+  asociados al puntaje global en la prueba Saber~11\par}
+  \vspace{0.8cm}
+  {\Large Un modelo de regresión lineal múltiple\par}
+  \vspace{2.2cm}
+  {\large Autores:\par}
+  \vspace{0.3cm}
+  {\large \textbf{[Autor 1]}\\[0.2em] \textbf{[Autor 2]}\\[0.2em] \textbf{[Autor 3]}\par}
+  \vfill
+  {\large Fecha: \textbf{[Fecha]}\par}
+  \vspace{1cm}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ===================== SECCIONES =====================
+\input{secciones/00_introduccion}
+\input{secciones/01_analisis_descriptivo}
+\input{secciones/02_ajuste_modelo}
+\input{secciones/03_validacion_modelo}
+\input{secciones/04_uso_modelo}
+\input{secciones/05_conclusiones}
+\input{secciones/06_anexo_codigo}
+
+\end{document}

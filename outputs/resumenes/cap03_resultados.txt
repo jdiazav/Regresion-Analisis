@@ -1,0 +1,170 @@
+# Resultados de validación del MRLM — Capítulo 3
+Fecha de generación: 2026-11-28 22:26:16
+Script: R/03_validacion_modelo.R
+Modelo: outputs/modelos/modelo_final.rds (M5_step)
+Semilla: 2026 | n: 4000 | k_coef: 23
+
+## 0. Verificación indice_hacinamiento
+definicion: indice_hacinamiento = fami_personashogar / fami_cuartoshogar (personas por cuarto)
+min: 0.3 | mediana: 1.75 | max: 9
+nota: Valores > 1 implican más de una persona por cuarto; el término lineal positivo con cuadrático negativo describe un efecto cóncavo (no lineal) sobre punt_global.
+
+## 1. Bondad de ajuste (muestra completa)
+           modelo  k    n       R2 R2_ajustado      RSE      AIC      BIC
+          M5_step 23 4000 0.259430    0.255333 43.69616 41594.52 41745.58
+   M1_desagregado 31 4000 0.249886    0.244217 44.02111 41661.74 41863.15
+ M4_interacciones 34 4000 0.264094    0.257971 43.61871 41591.25 41811.54
+ n_coef_na
+         0
+         0
+         0
+                                                                                                                                                                                                                                                                                                                                                                                                                   formula
+                                                                                                                                                   punt_global ~ cole_naturaleza + cole_area_ubicacion + cole_jornada +      fami_educacionmadre + fami_educacionpadre + estu_genero +      edad_anios + indice_hacinamiento + fami_tieneinternet + fami_tienecomputador +      I(edad_anios^2) + I(indice_hacinamiento^2)
+                                                                                         punt_global ~ fami_estratovivienda + cole_naturaleza + cole_area_ubicacion +      cole_caracter + cole_jornada + cole_bilingue + fami_educacionmadre +      fami_educacionpadre + estu_genero + edad_anios + indice_hacinamiento +      fami_tieneinternet + fami_tienecomputador + fami_tieneautomovil +      fami_tienelavadora
+ punt_global ~ fami_estratovivienda + cole_naturaleza + cole_area_ubicacion +      cole_caracter + cole_jornada + cole_bilingue + fami_educacionmadre +      fami_educacionpadre + estu_genero + edad_anios + indice_hacinamiento +      fami_tieneinternet + fami_tienecomputador + fami_tieneautomovil +      fami_tienelavadora + I(edad_anios^2) + I(indice_hacinamiento^2) +      cole_naturaleza:cole_area_ubicacion
+         nota
+ Modelo final
+         <NA>
+         <NA>
+F_global=63.3267373649971 p=0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000164479103222533
+
+## 2. Validación cruzada 10-fold (set.seed(2026))
+           modelo     RMSE      MAE    R2_cv
+          M5_step 43.81742 35.75623 0.251007
+   M1_desagregado 44.17706 36.06914 0.238662
+ M4_interacciones 43.78934 35.67959 0.251967
+Nota CV: RMSE_CV M5=43.817 vs M1=44.177 vs M4=43.789; la parsimonia de M5 no sacrifica capacidad predictiva OOS.
+
+## 3. Omisión / linealidad (RESET)
+RESET power=2:3 type=fitted: estadístico=15.749109771982 df1=2 df2=3975 p=0.000000153888295177268
+
+## 4. Media cero
+media_res=-0.000000000000000430224866149187 | mediana_res=-1.75258718542001
+t.test: t=-0.000000000000000624424834024674 df=3999 p=1
+cumple_media_cero: TRUE
+
+## 5. Homocedasticidad
+Breusch-Pagan: BP=63.9152020497031 df=22 p=0.00000578097376894323
+                  prueba estadistico        p
+           Breusch-Pagan   63.915202 0.000006
+     Bartlett~naturaleza    2.952199 0.085761
+           Bartlett~zona    1.885804 0.169676
+ Bartlett~cuartiles_yhat   39.103304 0.000000
+       Levene~naturaleza    1.311800 0.252138
+             Levene~zona    0.629371 0.427633
+   Levene~cuartiles_yhat   14.883615 0.000000
+cumple_homocedasticidad: FALSE
+
+## 6. Normalidad
+asimetria=0.132421717337748 | curtosis=2.67024303998308
+             prueba estadistico        p
+       Shapiro-Wilk    0.996734 0.000000
+        Jarque-Bera   29.813616 0.000000
+   Anderson-Darling    3.851157 0.000000
+ Kolmogorov-Smirnov    0.026533 0.007164
+cumple_normalidad: TRUE
+
+## 7. Incorrelación (corte transversal)
+Durbin-Watson: DW=1.95654784500489 p=0.0797041806436234
+Ljung-Box lag=10: X2=10.0342488942838 df=10 p=0.437493666416425
+Nota: en datos transversales muestreados aleatoriamente la independencia proviene del diseño muestral.
+cumple_incorrelacion: TRUE
+
+## 8. Multicolinealidad (VIF M5_step)
+                  termino    GVIF Df GVIF_adj
+          cole_naturaleza  1.6495  1   1.2843
+      cole_area_ubicacion  1.1252  1   1.0608
+             cole_jornada  2.0500  5   1.0744
+      fami_educacionmadre  2.4711  4   1.1197
+      fami_educacionpadre  2.3297  4   1.1115
+              estu_genero  1.0241  1   1.0120
+               edad_anios 67.5365  1   8.2181
+      indice_hacinamiento  6.8160  1   2.6108
+       fami_tieneinternet  1.3694  1   1.1702
+     fami_tienecomputador  1.4466  1   1.2027
+          I(edad_anios^2) 66.9183  1   8.1804
+ I(indice_hacinamiento^2)  6.6037  1   2.5698
+
+## 8b. VIF modelo aditivo (sin cuadráticos) — colinealidad real
+              termino   GVIF Df GVIF_adj
+      cole_naturaleza 1.6480  1   1.2837
+  cole_area_ubicacion 1.1197  1   1.0582
+         cole_jornada 2.0427  5   1.0740
+  fami_educacionmadre 2.4497  4   1.1185
+  fami_educacionpadre 2.3284  4   1.1114
+          estu_genero 1.0178  1   1.0089
+           edad_anios 1.3702  1   1.1705
+  indice_hacinamiento 1.0791  1   1.0388
+   fami_tieneinternet 1.3659  1   1.1687
+ fami_tienecomputador 1.4407  1   1.2003
+max_GVIF_adj_aditivo=1.2837
+cumple_vif: TRUE
+mctest: paquete mctest no instalado; GVIF^(1/(2*Df)) del modelo aditivo es suficiente
+
+## 9. Influencia (leverage y Cook)
+p_params=23 | umbral_leverage=2p/n=0.0115 | n_leverage_altos=114
+umbral_cook=4/n=0.001 | n_cook_altos=153 | max_cook=0.00613888492257544
+R2_completo=0.25943005429767 | R2_sin_cook=0.311908271426495
+max_|delta_coef|=4.92352129393589
+estabilidad: Excluyendo 153 obs. con Cook>4/n: ΔR²=0.0525; max|Δβ|=4.9235. Coeficientes estables.
+
+## 10. Errores estándar robustos HC3
+Breusch-Pagan p=5.781e-06 < 0.05 → SE robustos HC3.
+Cambia significancia al 5%: FALSE
+Ningún coeficiente cambia de decisión al 5%.
+                                                      termino  estimador
+                                                  (Intercept) 567.321608
+                                    cole_naturalezaNO OFICIAL   8.751544
+                                     cole_area_ubicacionRURAL -13.058235
+                                         cole_jornadaCOMPLETA  19.200658
+                                            cole_jornadaTARDE   0.196280
+                                            cole_jornadaNOCHE -27.203767
+                                         cole_jornadaSABATINA -18.207574
+                                            cole_jornadaUNICA   3.993583
+ fami_educacionmadrePrimaria completa o secundaria incompleta   0.727620
+                       fami_educacionmadreSecundaria completa   4.164614
+                     fami_educacionmadreTécnica o tecnológica  12.769478
+                    fami_educacionmadreProfesional o posgrado  14.718996
+ fami_educacionpadrePrimaria completa o secundaria incompleta   0.947325
+                       fami_educacionpadreSecundaria completa   0.157046
+                     fami_educacionpadreTécnica o tecnológica  12.745951
+                    fami_educacionpadreProfesional o posgrado  12.593334
+                                                 estu_generoM   8.476891
+                                                   edad_anios -32.643275
+                                          indice_hacinamiento   9.456450
+                                         fami_tieneinternetSi   8.923667
+                                       fami_tienecomputadorSi   7.967110
+                                              I(edad_anios^2)   0.711983
+                                     I(indice_hacinamiento^2)  -1.624032
+ se_clasico p_clasico    se_hc3    p_hc3 sig_clasico sig_hc3 cambia_sig
+  39.533101  0.000000 34.679301 0.000000        TRUE    TRUE      FALSE
+   2.224654  0.000085  2.357267 0.000208        TRUE    TRUE      FALSE
+   2.128137  0.000000  2.082788 0.000000        TRUE    TRUE      FALSE
+   2.484998  0.000000  2.564793 0.000000        TRUE    TRUE      FALSE
+   2.534272  0.938269  2.537408 0.938345       FALSE   FALSE      FALSE
+   3.835942  0.000000  3.638255 0.000000        TRUE    TRUE      FALSE
+   3.847523  0.000002  3.679843 0.000001        TRUE    TRUE      FALSE
+   1.715770  0.019985  1.726585 0.020774        TRUE    TRUE      FALSE
+   2.464165  0.767795  2.355879 0.757450       FALSE   FALSE      FALSE
+   2.533716  0.100322  2.493315 0.094936       FALSE   FALSE      FALSE
+   2.994755  0.000021  3.029058 0.000025        TRUE    TRUE      FALSE
+   3.093657  0.000002  3.196860 0.000004        TRUE    TRUE      FALSE
+   2.189823  0.665326  2.116818 0.654522       FALSE   FALSE      FALSE
+   2.296414  0.945481  2.300044 0.945567       FALSE   FALSE      FALSE
+   3.043443  0.000029  3.087275 0.000037        TRUE    TRUE      FALSE
+   2.859324  0.000011  2.996022 0.000027        TRUE    TRUE      FALSE
+   1.403069  0.000000  1.408799 0.000000        TRUE    TRUE      FALSE
+   3.922489  0.000000  3.295121 0.000000        TRUE    TRUE      FALSE
+   2.247495  0.000026  2.104929 0.000007        TRUE    TRUE      FALSE
+   1.833050  0.000001  1.773535 0.000001        TRUE    TRUE      FALSE
+   1.667764  0.000002  1.669451 0.000002        TRUE    TRUE      FALSE
+   0.097396  0.000000  0.077032 0.000000        TRUE    TRUE      FALSE
+   0.371820  0.000013  0.333436 0.000001        TRUE    TRUE      FALSE
+
+## 11. Veredicto
+M5_step retiene poder predictivo OOS frente a M1/M4. Media cero: TRUE. Homocedasticidad (BP): FALSE (HC3 no altera decisiones al 5%). Normalidad formal rechazada/frágil con n grande; forma ≈ simétrica (asim=0.132). Incorrelación justificada por muestreo transversal. VIF real (sin cuadráticos) max_adj=1.284. Influencia: 153 Cook>4/n sin cambios materiales en β.
+
+## 12. Artefactos
+- Tablas: outputs/tablas/cap03/
+- Figuras: outputs/figuras/cap03/
+

@@ -1,0 +1,119 @@
+\appendix
+\section{Anexo: código reproducible en R}
+\label{sec:anexo}
+
+Este anexo incrusta fragmentos de los scripts ejecutados
+(\texttt{R/01}--\texttt{R/04}). El código mostrado es el archivo fuente real
+mediante \texttt{\textbackslash lstinputlisting}; no se reescribe a mano. Cada
+bloque va acompañado de una nota técnica y de su lectura estadística.
+
+\subsection{Análisis descriptivo (Capítulo~1)}
+
+\lstinputlisting[
+  language=R,
+  firstline=1,
+  lastline=40,
+  caption={Carga, semilla y preparación descriptiva (\texttt{R/01}).},
+  label={lst:cap01-inicio}
+]{../R/01_analisis_descriptivo.R}
+
+\paragraph{Nota técnica.}
+El script fija \texttt{set.seed(2026)}, carga la muestra limpia y construye
+resúmenes univariados/bivariados sin emplear subpuntajes del examen como
+predictoras.
+
+\paragraph{Interpretación.}
+Las salidas de este bloque alimentan las tablas y figuras del Capítulo~1
+(medias por grupo, \(\eta^2\), correlaciones e hipótesis empíricas) que
+orientan la especificación del MRLM.
+
+\subsection{Ajuste y selección del modelo (Capítulo~2)}
+
+\lstinputlisting[
+  language=R,
+  firstline=1,
+  lastline=45,
+  caption={Inicio del ajuste secuencial M1--M6 (\texttt{R/02}).},
+  label={lst:cap02-inicio}
+]{../R/02_ajuste_modelo.R}
+
+\paragraph{Nota técnica.}
+Se definen candidatos aditivos, no lineales e interacciones con soporte, y se
+aplica selección \texttt{step()} con penalización BIC (\(k=\log n\)).
+
+\paragraph{Interpretación.}
+El resultado operativo es M5\_step (\(k = 23\)), con \(R^2 = 0.2594\) y
+\(R^2_{\text{adj}} = 0.2553\), exportado a
+\texttt{outputs/modelos/modelo\_final.rds} para los capítulos siguientes.
+
+\subsection{Validación: CV, supuestos y HC3 (Capítulo~3)}
+
+\lstinputlisting[
+  language=R,
+  firstline=27,
+  lastline=43,
+  caption={Bondad de ajuste y CV 10-fold (\texttt{R/03}).},
+  label={lst:cap03-cv}
+]{../R/03_validacion_modelo.R}
+
+\paragraph{Nota técnica.}
+Se comparan M5, M1 y M4 in-sample y con validación cruzada 10-fold bajo la
+misma semilla~2026.
+
+\paragraph{Interpretación.}
+M5 obtiene \(\text{RMSE}_{\text{CV}} = 43.8174\) y
+\(R^2_{\text{cv}} = 0.2510\), casi idéntico a M4 y superior a M1: la parsimonia
+no implica sobreajuste detectable fuera de muestra.
+
+\lstinputlisting[
+  language=R,
+  firstline=64,
+  lastline=79,
+  caption={RESET, media cero e inicio de homocedasticidad (\texttt{R/03}).},
+  label={lst:cap03-supuestos}
+]{../R/03_validacion_modelo.R}
+
+\paragraph{Nota técnica.}
+\texttt{resettest} evalúa omisión/linealidad; \texttt{t.test} verifica media
+cero; \texttt{bptest}, Bartlett y Levene contrastan varianza constante.
+
+\paragraph{Interpretación.}
+Media cero se cumple (\(p = 1\)); Breusch-Pagan rechaza homocedasticidad
+(\(p = 5.781\times 10^{-6}\)), concentrada en cuartiles de \(\hat{Y}\).
+
+\lstinputlisting[
+  language=R,
+  firstline=145,
+  lastline=159,
+  caption={Errores estándar robustos HC3 ante heterocedasticidad (\texttt{R/03}).},
+  label={lst:cap03-hc3}
+]{../R/03_validacion_modelo.R}
+
+\paragraph{Nota técnica.}
+Si \(p_{\text{BP}} < 0.05\), se contrastan \texttt{coeftest} clásico y con
+\texttt{vcovHC(..., type = "HC3")}, marcando cambios de significancia al 5\%.
+
+\paragraph{Interpretación.}
+Ningún coeficiente cambia de decisión al 5\%: la inferencia sobre
+\(\hat{\boldsymbol{\beta}}\) es estable bajo heterocedasticidad de White.
+
+\subsection{Uso del modelo: perfiles e intervalos (Capítulo~4)}
+
+\lstinputlisting[
+  language=R,
+  firstline=28,
+  lastline=74,
+  caption={Definición de perfiles y predicción IC/IP/HC3 (\texttt{R/04}).},
+  label={lst:cap04-pred}
+]{../R/04_uso_modelo.R}
+
+\paragraph{Nota técnica.}
+Se construyen cinco perfiles dentro de \texttt{xlevels} y rangos muestrales;
+\texttt{predict(..., interval = "confidence"/"prediction")} y un IC HC3
+auxiliar estiman medias e individuos nuevos.
+
+\paragraph{Interpretación.}
+La brecha P5\(-\)P1 es \(103.0144\) puntos en media condicional, con IC
+relativamente estrechos e IP amplios (\(\approx 172\) puntos), coherente con un
+RSE cercano a 44 puntos y con la cautela sobre normalidad residual del
+Capítulo~3.

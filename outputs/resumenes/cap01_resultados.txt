@@ -1,0 +1,153 @@
+# Resultados del análisis descriptivo — Capítulo 1
+Fecha de generación: 2026-11-28 22:09:23
+Script: R/01_analisis_descriptivo.R
+Datos: data/processed/saber11_limpio.rds
+Periodo: 20224 | Calendario: A | Semilla: 2026
+n_final: 4000
+
+## 1. Verificación de indice_activos (combinación lineal)
+es_suma_exacta: TRUE
+n_discrepancias: 0
+correlacion_con_suma: 1
+formula: indice_activos = I(fami_tieneinternet=='Si') + I(fami_tienecomputador=='Si') + I(fami_tieneautomovil=='Si') + I(fami_tienelavadora=='Si')
+recomendacion: indice_activos es combinación lineal exacta de las cuatro binarias. En el MRLM usar el índice O las dummies, nunca ambos a la vez (singularidad de X'X / VIF infinito).
+
+## 2. Hipótesis de investigación
+H1 [+]: A mayor estrato socioeconómico del hogar (fami_estratovivienda), mayor punt_global esperado.
+H2 [+]: Los colegios NO OFICIALES presentan, en promedio, mayor punt_global que los OFICIALES (brecha por naturaleza del establecimiento).
+H3 [+]: Los estudiantes de zona URBANA obtienen, en promedio, mayor punt_global que los de zona RURAL (brecha urbano-rural).
+H4 [+]: A mayor nivel educativo de la madre (fami_educacionmadre), mayor punt_global esperado (capital cultural del hogar).
+H5 [+]: La posesión de internet y/o computador en el hogar se asocia con mayor punt_global (acceso a recursos educativos).
+H6 [-]: A mayor edad_anios (extraedad relativa al ciclo típico), menor punt_global esperado (relación negativa o no lineal).
+H7 [-]: A mayor indice_hacinamiento del hogar, menor punt_global esperado (condiciones materiales adversas al estudio).
+H8 [interaccion]: La ventaja de los colegios NO OFICIALES sobre los OFICIALES es mayor en zona urbana que en zona rural (interacción naturaleza × zona).
+
+## 3. Descriptivos de la respuesta (punt_global)
+media: 253.38
+de: 50.64
+mediana: 250.00
+iqr: 75.00
+min: 143.00
+max: 433.00
+
+## 4. Descriptivos numéricos (edad, hacinamiento, activos)
+            variable      media         de mediana        iqr   min max
+         punt_global 253.385000 50.6363386  250.00 75.0000000 143.0 433
+          edad_anios  17.332000  1.4476878   17.00  1.0000000  14.0  30
+ indice_hacinamiento   1.692131  0.8026659    1.75  0.6666667   0.3   9
+      indice_activos   2.329250  1.2540884    2.50  2.0000000   0.0   4
+
+## 5. Celdas escasas en cruces candidatos a interacción (n < 15)
+                                  cruce n_celdas_escasas
+  cole_naturaleza × cole_area_ubicacion                0
+ cole_naturaleza × fami_estratovivienda                1
+    cole_bilingue × cole_area_ubicacion                1
+     cole_jornada × cole_area_ubicacion                1
+                       detalle
+         Sin celdas con n < 15
+ NO OFICIAL × Estrato 6 (n=13)
+              S × RURAL (n=12)
+           NOCHE × RURAL (n=8)
+
+## 6. Correlaciones con punt_global
+                             par   metodo       r
+          punt_global~edad_anios  Pearson -0.2632
+ punt_global~indice_hacinamiento  Pearson -0.0923
+      punt_global~indice_activos  Pearson  0.3338
+          punt_global~edad_anios Spearman -0.2805
+ punt_global~indice_hacinamiento Spearman -0.0747
+      punt_global~indice_activos Spearman  0.3351
+                                                                                                              p
+ 0.000000000000000000000000000000000000000000000000000000000000000217799999999999978241140848826360185827869343
+ 0.000000004909999999999999795018585806204505783689739928377093747258186340332031250000000000000000000000000000
+ 0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010900
+ 0.000000000000000000000000000000000000000000000000000000000000000000000000306899999999999958824592714016830244
+ 0.000002267000000000000063644185407940589982445089844986796379089355468750000000000000000000000000000000000000
+ 0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001369
+
+## 7. Pruebas de comparación de grupos (punt_global)
+               factor      tipo_prueba estadistico_t
+ fami_estratovivienda    anova+kruskal            NA
+      cole_naturaleza t_welch+wilcoxon       -15.590
+  cole_area_ubicacion t_welch+wilcoxon        10.260
+  fami_educacionmadre    anova+kruskal            NA
+  fami_educacionpadre    anova+kruskal            NA
+         cole_jornada    anova+kruskal            NA
+        cole_bilingue t_welch+wilcoxon         1.552
+   fami_tieneinternet t_welch+wilcoxon       -17.760
+ fami_tienecomputador t_welch+wilcoxon       -18.820
+                                                                               p_t
+                                                                                NA
+ 0.0000000000000000000000000000000000000000000000000936599999999999989922638583646
+ 0.0000000000000000000000294800000000000002853504207447567091883139831526991750140
+                                                                                NA
+                                                                                NA
+                                                                                NA
+ 0.1272999999999999964916952421845053322613239288330078125000000000000000000000000
+ 0.0000000000000000000000000000000000000000000000000000000000000000049260000000000
+ 0.0000000000000000000000000000000000000000000000000000000000000000000000000009395
+ estadistico_w
+            NA
+        821800
+       1182000
+            NA
+            NA
+            NA
+        104400
+       1041000
+       1345000
+                                                                       p_w
+                                                                        NA
+ 0.00000000000000000000000000000000000000000000000000000459899999999999901
+ 0.00000000000000000001705000000000000027609265738155824487297416608632699
+                                                                        NA
+                                                                        NA
+                                                                        NA
+ 0.14299999999999998823163593897334067150950431823730468750000000000000000
+ 0.00000000000000000000000000000000000000000000000000000000161000000000000
+ 0.00000000000000000000000000000000000000000000000000000000000000000000191
+     eta2 f_anova
+ 0.032800  27.090
+ 0.065740 281.300
+ 0.022210  90.790
+ 0.115800 130.900
+ 0.102800 114.500
+ 0.116600 105.500
+ 0.000523   2.092
+ 0.063470 271.000
+ 0.079390 344.800
+                                                                                                        p_anova
+ 0.000000000000000000000000004858999999999999558547395280070791982242693447445448933710940144848396821108948984
+ 0.000000000000000000000000000000000000000000000000000000000000448499999999999916682809246114578660203829866043
+ 0.000000000000000000002678999999999999907081930634813198021162721778204057752924890228873877617843390908092260
+ 0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003640
+ 0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000015559999999999998
+ 0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007521
+ 0.148100000000000009414691248821327462792396545410156250000000000000000000000000000000000000000000000000000000
+ 0.000000000000000000000000000000000000000000000000000000000058529999999999996216135207176492803264145961801735
+ 0.000000000000000000000000000000000000000000000000000000000000000000000000068659999999999988864609292869182666
+                                                                                            p_kruskal
+ 0.00000000000000000000002933999999999999847768952687929232485079264347125049490249613882639212469883
+                                                                                                   NA
+                                                                                                   NA
+ 0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011350
+ 0.00000000000000000000000000000000000000000000000000000000000000000000000000000000886399999999999674
+ 0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002755
+                                                                                                   NA
+                                                                                                   NA
+                                                                                                   NA
+
+## 8. Principales patrones observados
+- Gradiente socioeconómico: media Estrato 1=242.08 (n=1273) hasta un máximo en Estrato 4=270.83 (n=251); Estrato 6=253.83 (n=29, celda pequeña). eta2=0.0328 (p=4.859e-27).
+- Naturaleza: media OFICIAL=246.92 vs NO OFICIAL=279.47 (diferencia=32.55).
+- Zona: media URBANO=256.40 vs RURAL=234.49.
+- Educación materna: media de 230.09 (Ninguno o primaria incompleta) a 281.15 (Profesional o posgrado).
+- Activos: internet Si=261.03 vs No=232.11; computador Si=266.51 vs No=237.87.
+- Pearson con punt_global: edad_anios r=-0.263 (p=2.18e-64); hacinamiento r=-0.092 (p=4.91e-09); activos r=0.334 (p=1.09e-104).
+
+## 9. Artefactos generados
+- Tablas: outputs/tablas/cap01/
+- Figuras: outputs/figuras/cap01/ (PDF + PNG)
+
+## 10. Nota de multicolinealidad (indice_activos)
+indice_activos es combinación lineal exacta de las cuatro binarias. En el MRLM usar el índice O las dummies, nunca ambos a la vez (singularidad de X'X / VIF infinito).

@@ -1,0 +1,15 @@
+% Comparación M1–M6
+
+\begin{tabular}{lrrrrrrrr}
+\toprule
+modelo & k & R2 & R2\_ajustado & RSE & AIC & BIC & n\_coef\_na & nota\\
+\midrule
+M1\_desagregado & 31 & 0.2499 & 0.2442 & 44.0211 & 41661.742 & 41863.152 & 0 & Aditivo con 4 binarias de activos\\
+M2\_indice & 28 & 0.2480 & 0.2429 & 44.0604 & 41665.905 & 41848.432 & 0 & Aditivo con indice\_activos (sin binarias)\\
+M3\_nolineal & 33 & 0.2631 & 0.2572 & 43.6417 & 41594.485 & 41808.483 & 0 & Cuadráticos retenidos: I(edad\_anios\textasciicircum{}2), I(indice\_hacinamiento\textasciicircum{}2)\\
+M4\_interacciones & 34 & 0.2641 & 0.2580 & 43.6187 & 41591.253 & 41811.545 & 0 & Interacciones retenidas: cole\_naturaleza:cole\_area\_ubicacion\\
+M5\_step & 23 & 0.2594 & 0.2553 & 43.6962 & 41594.523 & 41745.580 & 0 & Selección step; criterio final: BIC (k=log(n))\\
+\addlinespace
+M6\_loglineal & 23 & 0.2566 & 0.2525 & 43.6542 & -2571.982 & -2420.925 & 0 & Misma estructura que M5; métricas R2/RSE en escala original (exp)\\
+\bottomrule
+\end{tabular}

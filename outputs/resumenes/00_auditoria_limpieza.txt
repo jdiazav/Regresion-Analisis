@@ -1,0 +1,51 @@
+# Auditoría de descarga y limpieza — Saber 11 (kgxf-xxbe)
+Fecha: 2026-11-28 20:58:15
+Periodo: 20224 | Calendario: A | Estado: PUBLICAR
+Semilla: 2026
+Fecha de referencia para edad_anios: 2022-12-31
+
+## Tamaños de muestra
+n_inicial_periodo_publicar	1,065,436
+n_calendario_A	1,060,982
+n_limpio_casos_completos	676,210
+n_muestra_final	4,000
+
+## Descartados por regla (flujo secuencial)
+n_descartados_punt_na	0
+n_descartados_punt_fuera_rango	0
+n_descartados_fecha_na	162
+n_descartados_fecha_invalida	0
+n_descartados_edad_fuera_rango	10,226
+n_descartados_estrato	108,120
+n_descartados_educacion	93,852
+n_descartados_categoricas	150,650
+n_descartados_activos	17,928
+n_descartados_hacinamiento	3,834
+n_validos	676,210
+
+## Distribución de la muestra por estrato
+URBANO | OFICIAL	N=454,408	n=2,688
+RURAL | OFICIAL	N=87,630	n=518
+URBANO | NO OFICIAL	N=128,740	n=762
+RURAL | NO OFICIAL	N=5,432	n=32
+
+## Reglas de limpieza aplicadas
+- punt_global: numérico y en [0, 500].
+- estu_fechanacimiento: fecha dd/mm/aaaa válida; edad_anios en [14, 30].
+- fami_estratovivienda: solo Estrato 1 a 6; 'Sin Estrato' y categorías rurales atípicas -> NA.
+- fami_educacionmadre/padre: 5 niveles ordenados; 'No sabe' y 'No Aplica' -> NA.
+- cole_caracter: ACADÉMICO, TÉCNICO/ACADÉMICO, TÉCNICO; 'NO APLICA' -> NA.
+- cole_naturaleza, cole_area_ubicacion, cole_jornada, cole_bilingue, estu_genero: categorías válidas.
+- fami_tieneinternet/computador/automovil/lavadora: Si/No; sin NA para entrar al índice de activos.
+- fami_personashogar y fami_cuartoshogar: conversión a número (punto medio en rangos).
+- indice_hacinamiento = personas / cuartos, finito y en (0, 20].
+- Se conservan casos completos en todas las variables del modelo.
+
+## Notas
+- No se descargaron ni se usaron los seis sub-puntajes/desempeños prohibidos.
+- La muestra es aleatoria estratificada por cole_area_ubicacion x cole_naturaleza.
+- El periodo 20224 es el más reciente disponible en el dataset kgxf-xxbe.
+- La base data/processed/saber11_limpio.rds contiene la muestra final de 4,000 casos.
+- El universo limpio antes del muestreo fue de 676,210 casos.
+- El archivo data/processed/saber11_clean.rds es un alias de compatibilidad.
+

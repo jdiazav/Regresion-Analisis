@@ -1,0 +1,33 @@
+"factor","nivel","n","media","de","mediana","iqr"
+"fami_estratovivienda","Estrato 1",1273,242.08,45.48,238,66
+"fami_estratovivienda","Estrato 2",1492,253.68,48.41,252,74
+"fami_estratovivienda","Estrato 3",872,263.01,52.32,262,79
+"fami_estratovivienda","Estrato 4",251,270.83,60.57,271,95.5
+"fami_estratovivienda","Estrato 5",83,267.4,63.66,273,105
+"fami_estratovivienda","Estrato 6",29,253.83,74.89,255,144
+"cole_naturaleza","OFICIAL",3206,246.92,47.67,243,70
+"cole_naturaleza","NO OFICIAL",794,279.47,53.82,283.5,77
+"cole_area_ubicacion","URBANO",3450,256.4,50.73,254,76
+"cole_area_ubicacion","RURAL",550,234.49,45.8,229,69
+"fami_educacionmadre","Ninguno o primaria incompleta",602,230.09,43.14,224,63
+"fami_educacionmadre","Primaria completa o secundaria incompleta",897,238.76,43.87,234,65
+"fami_educacionmadre","Secundaria completa",1216,252.65,47.98,250,71
+"fami_educacionmadre","Técnica o tecnológica",570,267.74,50.95,265.5,73
+"fami_educacionmadre","Profesional o posgrado",715,281.15,52.24,284,78.5
+"fami_educacionpadre","Ninguno o primaria incompleta",885,234.87,44.37,230,64
+"fami_educacionpadre","Primaria completa o secundaria incompleta",988,244.6,45.65,241,68
+"fami_educacionpadre","Secundaria completa",1084,252.54,48.22,249,72
+"fami_educacionpadre","Técnica o tecnológica",386,271.67,49.64,271.5,69.75
+"fami_educacionpadre","Profesional o posgrado",657,282.18,54.31,287,81
+"cole_jornada","COMPLETA",565,286.8,51.15,290,68
+"cole_jornada","MAÑANA",1557,250.75,48.3,248,70
+"cole_jornada","TARDE",376,249.73,47.03,244,69.25
+"cole_jornada","NOCHE",170,209.98,37.91,205.5,57
+"cole_jornada","SABATINA",164,216.01,38.51,209,50.5
+"cole_jornada","UNICA",1168,253.48,47.54,251,71
+"cole_bilingue","N",3953,253.51,50.67,251,75
+"cole_bilingue","S",47,242.77,47.14,235,81
+"fami_tieneinternet","No",1058,232.11,43.27,227,64
+"fami_tieneinternet","Si",2942,261.03,50.91,259,77
+"fami_tienecomputador","No",1833,237.87,44.25,233,66
+"fami_tienecomputador","Si",2167,266.51,51.98,266,78

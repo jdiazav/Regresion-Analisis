@@ -1,0 +1,288 @@
+\section{Ajuste del modelo de regresión lineal múltiple}
+\label{sec:cap02}
+
+Este capítulo especifica y compara candidatos M1--M6 sobre la misma muestra
+(\(n = 4000\); Estrato~6 con \(n = 29\)). Todas las predictoras son exógenas al
+examen. Los factores ordinales se tratan como
+\texttt{factor(..., ordered = FALSE)} con contrastes \texttt{contr.treatment}.
+Las categorías base de referencia son: Estrato~1; Ninguno o primaria incompleta
+(madre y padre); OFICIAL; URBANO; ACADÉMICO; MAÑANA; N~(bilingüe); No~(activos);
+F~(género).
+
+\subsection{Estrategia secuencial de modelado}
+\label{subsec:cap02-estrategia}
+
+La secuencia es aditiva \(\rightarrow\) no lineal \(\rightarrow\) interacciones
+con soporte \(\rightarrow\) selección \(\rightarrow\) alternativa log-lineal:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{M1\_desagregado} (\(k = 31\)): aditivo con las cuatro binarias de
+        activos (sin \texttt{indice\_activos}).
+  \item \textbf{M2\_indice} (\(k = 28\)): aditivo con \texttt{indice\_activos}
+        (sin las cuatro binarias).
+  \item \textbf{M3\_nolineal} (\(k = 33\)): sobre el ganador M1/M2 se evalúan
+        los cuadráticos de edad e índice de hacinamiento.
+  \item \textbf{M4\_interacciones} (\(k = 34\)): se prohíben, por celdas escasas
+        del Capítulo~1, las interacciones sin soporte (naturaleza--estrato,
+        bilingüe--zona, jornada--zona); se evalúan candidatos con soporte.
+  \item \textbf{M5\_step} (\(k = 23\)): selección \texttt{step()} con criterio
+        BIC (\(k = \log n\)).
+  \item \textbf{M6\_loglineal} (\(k = 23\)): misma estructura que M5 sobre
+        \(\log(\texttt{punt\_global})\).
+\end{enumerate}
+
+La Tabla~\ref{tab:cap02-modelos} resume la comparación completa. En M1 vs.\ M2
+gana M1\_desagregado (\(R^2_{\text{adj}} = 0.2442\) frente a 0.2429;
+\(\text{AIC} = 41661.7\) frente a 41665.9), de modo que se conservan las
+binarias de activos y no el índice. En M3 se retienen ambos cuadráticos
+(\(p < 0.001\) en edad al cuadrado; \(p < 0.001\) en hacinamiento al
+cuadrado). En M4 solo se retiene la interacción
+naturaleza \(\times\) zona
+(\(F = 5.191\), \(p = 0.0228\)); las demás candidatas no son significativas
+(Tabla~\ref{tab:cap02-fparcial}).
+
+\begin{table}[H]
+  \centering
+  \caption{Comparación de candidatos M1--M6.}
+  \label{tab:cap02-modelos}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap02/tabla_modelos.tex}%
+  }
+\end{table}
+
+\paragraph{Comparabilidad de M6.}
+Los valores \(\text{AIC} = -2571.982\) y \(\text{BIC} = -2420.925\) de M6
+corresponden a la verosimilitud del modelo en escala logarítmica y \emph{no}
+son comparables con los AIC/BIC de M1--M5 (escala lineal de
+\texttt{punt\_global}). La comparación M5 vs.\ M6 se hace en escala original
+retransformada: para M6 se reportan \(R^2 = 0.2566\),
+\(R^2_{\text{adj}} = 0.2525\) y \(\text{RSE} = 43.6542\) tras
+exponenciar predicciones; para M5, \(R^2 = 0.2594\) y
+\(\text{RMSE} = 43.5703\). La asimetría residual es 0.1324 en M5 frente a
+\(-0.2105\) en M6. En consecuencia, se elige la escala lineal
+(\texttt{Elige log: FALSE}).
+
+\subsection{Selección del modelo final: M5\_step}
+\label{subsec:cap02-seleccion}
+
+El modelo seleccionado es M5\_step, con
+{\small
+\[
+\begin{aligned}
+\texttt{punt\_global}
+  &\sim \texttt{cole\_naturaleza}
+   + \texttt{cole\_area\_ubicacion}\\
+  &\quad + \texttt{cole\_jornada}
+   + \texttt{fami\_educacionmadre}\\
+  &\quad + \texttt{fami\_educacionpadre}
+   + \texttt{estu\_genero}\\
+  &\quad + \texttt{edad\_anios}
+   + \texttt{indice\_hacinamiento}\\
+  &\quad + \texttt{fami\_tieneinternet}
+   + \texttt{fami\_tienecomputador}\\
+  &\quad + I(\texttt{edad\_anios}^2)
+   + I(\texttt{indice\_hacinamiento}^2).
+\end{aligned}
+\]
+}
+Sus métricas (Tabla~\ref{tab:cap02-modelos}) son
+\(k = 23\), \(R^2 = 0.2594\), \(R^2_{\text{adj}} = 0.2553\),
+\(\text{RSE} = 43.6962\), \(\text{AIC} = 41594.5\),
+\(\text{BIC} = 41745.6\). El ANOVA global rechaza la nula conjunta
+(\(F_0 = 63.327\), \(\text{gl} = (22,\,3977)\), \(p < 0.001\);
+Tabla~\ref{tab:cap02-anova}).
+
+La selección BIC eliminó, respecto del conjunto de candidatos previos:
+\texttt{fami\_estratovivienda}, \texttt{cole\_caracter},
+\texttt{cole\_bilingue}, \texttt{fami\_tieneautomovil},
+\texttt{fami\_tienelavadora} y la interacción naturaleza \(\times\) zona.
+Esta poda tiene sentido sustantivo: (i)~Estrato~6 tiene \(n = 29\) y el
+gradiente bivariado no es monótono en el extremo alto, de modo que el estrato
+queda parcialmente absorbido por educación parental y activos retenidos;
+(ii)~\texttt{cole\_bilingue} ya era no significativo en el Capítulo~1
+(\(\eta^2 = 0.0005\)); (iii)~automóvil y lavadora aportan menos señal educativa
+directa que internet y computador; (iv)~la interacción naturaleza \(\times\)
+zona, aunque significativa en M4 (\(p = 0.0228\)), no sobrevive al
+penalizador BIC en \texttt{step()}.
+
+\begin{table}[H]
+  \centering
+  \caption{ANOVA secuencial del modelo final M5\_step.}
+  \label{tab:cap02-anova}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap02/anova_modelo_final.tex}%
+  }
+\end{table}
+
+\subsection{Ecuación formal y coeficientes estimados}
+\label{subsec:cap02-ecuacion}
+
+Denotando por \(\hat{Y}\) el valor ajustado de \texttt{punt\_global} y
+tomando como referencia el perfil base descrito arriba, el modelo final es
+\begin{equation}
+\label{eq:modelo-final}
+\begin{aligned}
+\hat{Y}
+  &= \hat\beta_0
+   + \hat\beta_{\text{NO OFICIAL}}\,D_{\text{NO OFICIAL}}
+   + \hat\beta_{\text{RURAL}}\,D_{\text{RURAL}}
+   + \sum_{j}\hat\beta_{J_j}\,D_{J_j}\\
+  &\quad
+   + \sum_{m}\hat\beta_{M_m}\,D_{M_m}
+   + \sum_{p}\hat\beta_{P_p}\,D_{P_p}
+   + \hat\beta_{\text{M}}\,D_{\text{M}}\\
+  &\quad
+   + \hat\beta_{e}\,x_{e}
+   + \hat\beta_{e2}\,x_{e}^{2}
+   + \hat\beta_{h}\,x_{h}
+   + \hat\beta_{h2}\,x_{h}^{2}\\
+  &\quad
+   + \hat\beta_{\text{int}}\,D_{\text{internet}}
+   + \hat\beta_{\text{pc}}\,D_{\text{computador}},
+\end{aligned}
+\end{equation}
+donde \(x_e = \texttt{edad\_anios}\),
+\(x_h = \texttt{indice\_hacinamiento}\) y las \(D\) son dummies de tratamiento.
+Los estimadores, errores estándar, estadísticos \(t\), valores-\(p\) e
+intervalos de confianza al 95\% aparecen en la Tabla~\ref{tab:cap02-coef}.
+La Figura~\ref{fig:cap02-coef} visualiza los IC al 95\%.
+
+\begin{table}[H]
+  \centering
+  \caption{Coeficientes estimados del modelo final M5\_step (IC~95\%).}
+  \label{tab:cap02-coef}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap02/coeficientes_modelo_final.tex}%
+  }
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{../outputs/figuras/cap02/coeficientes_ic95.pdf}
+  \caption{Estimadores puntuales e intervalos de confianza al 95\% del modelo
+  final.}
+  \label{fig:cap02-coef}
+\end{figure}
+
+Las pruebas \(F\) parciales tipo~II (Tabla~\ref{tab:cap02-anova2}) rechazan la
+nula para \emph{todos} los bloques retenidos (\(p < 0.001\) en cada término).
+En particular, el cuadrático de edad aporta \(F = 53.439\) y el de
+hacinamiento aporta \(F = 19.078\). La Tabla~\ref{tab:cap02-fparcial}
+documenta, además, las \(F\) parciales de la ruta de especificación
+(cuadráticos e interacciones).
+
+\begin{table}[H]
+  \centering
+  \caption{ANOVA tipo~II (pruebas \(F\) parciales) del modelo final.}
+  \label{tab:cap02-anova2}
+  \small
+  \input{../outputs/tablas/cap02/anova_tipo2_modelo_final.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Pruebas \(F\) parciales en la ruta de especificación M3--M5.}
+  \label{tab:cap02-fparcial}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap02/pruebas_f_parciales.tex}%
+  }
+\end{table}
+
+El intercepto \(\hat\beta_0 = 567.3216\) ancla el perfil de referencia con
+\(x_e = 0\) y \(x_h = 0\), valores fuera del soporte empírico (edad en
+\([14,\,30]\); hacinamiento en \([0.3,\,9]\)); por tanto, no admite
+interpretación práctica directa.
+
+\subsection{Interpretación de coeficientes clave}
+\label{subsec:cap02-interpretacion}
+
+\paragraph{Capital educativo parental.}
+Respecto de ``Ninguno o primaria incompleta'', los niveles técnicos o
+profesionales son significativos y de magnitud sustancial: educación materna
+Técnica o tecnológica \(\hat\beta = 12.7695\) y Profesional o posgrado
+\(\hat\beta = 14.7190\); educación paterna Técnica o tecnológica
+\(\hat\beta = 12.7460\) y Profesional o posgrado \(\hat\beta = 12.5933\)
+(todos con \(p < 0.001\)). Los escalones intermedios (primaria completa /
+secundaria) no alcanzan significancia individual al 5\%, coherente con un
+efecto concentrado en la transición hacia formación terciaria.
+
+\paragraph{Naturaleza, zona, jornada, género y tecnología.}
+Ceteris paribus, un colegio NO~OFICIAL se asocia con \(+8.7515\) puntos
+respecto de OFICIAL (IC~95\%: \([4.3900,\,13.1131]\)). La zona RURAL implica
+\(-13.0582\) puntos respecto de URBANO. En jornada (base MAÑANA), COMPLETA
+suma \(+19.2007\), mientras NOCHE (\(-27.2038\)) y SABATINA (\(-18.2076\))
+penalizan de forma marcada; UNICA aporta \(+3.9936\) y TARDE no es
+significativa (\(p = 0.9383\)). El género masculino se asocia con
+\(+8.4769\) puntos respecto de F. Tener internet (\(+8.9237\)) y computador
+(\(+7.9671\)) eleva el puntaje esperado, en línea con H5 del Capítulo~1.
+
+\paragraph{Términos cuadráticos y efectos marginales promedio.}
+Para una covariable continua \(x\) con términos lineal y cuadrático,
+\[
+\frac{\partial\,\hat{Y}}{\partial x}
+  = \hat\beta_x + 2\,\hat\beta_{x^{2}}\,x.
+\]
+Los AME promedian esta derivada sobre la muestra
+(Tabla~\ref{tab:cap02-ame}):
+\(\text{AME}(\texttt{edad\_anios}) = -7.9631\)
+(IC~95\%: \([-9.4410,\,-6.4851]\)) y
+\(\text{AME}(\texttt{indice\_hacinamiento}) = 3.9603\)
+(IC~95\%: \([1.6029,\,6.3177]\)).
+
+\begin{table}[H]
+  \centering
+  \caption{Efectos marginales promedio (AME) de edad y hacinamiento.}
+  \label{tab:cap02-ame}
+  \small
+  \input{../outputs/tablas/cap02/efectos_marginales.tex}
+\end{table}
+
+Para la edad, \(\hat\beta_e = -32.6433\) y \(\hat\beta_{e2} = 0.7120\)
+implican una parábola convexa (apertura hacia arriba). El AME negativo
+(\(-7.9631\)) confirma que, en el soporte observado, un año adicional de edad
+se asocia, en promedio, con una caída cercana a 8 puntos de
+\texttt{punt\_global}, coherente con H6 (extraedad). La
+Figura~\ref{fig:cap02-edad} muestra la curva predicha.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{../outputs/figuras/cap02/curva_edad_predicha.pdf}
+  \caption{Curva predicha de \texttt{punt\_global} en función de
+  \texttt{edad\_anios} (demás covariables en valores de referencia / medias).}
+  \label{fig:cap02-edad}
+\end{figure}
+
+Para el hacinamiento, \(\hat\beta_h = 9.4564\) y
+\(\hat\beta_{h2} = -1.6240\) definen una parábola \emph{invertida}
+(apertura hacia abajo). El vértice ocurre en
+\[
+x^{\star}
+  = -\frac{\hat\beta_h}{2\,\hat\beta_{h2}}
+  = -\frac{9.4564}{2(-1.6240)}
+  \approx 2.91
+\]
+personas por cuarto. Así:
+\begin{itemize}[leftmargin=*]
+  \item si \(x_h < 2.91\), la pendiente parcial
+        \(\hat\beta_h + 2\hat\beta_{h2}\,x_h\) es positiva;
+  \item si \(x_h > 2.91\), la pendiente se vuelve negativa (hacinamiento
+        crítico).
+\end{itemize}
+La media muestral de \texttt{indice\_hacinamiento} es 1.69, inferior al
+vértice; por ello el AME parcial es positivo (\(+3.9603\)) pese a la
+correlación \emph{bivariada} negativa del Capítulo~1
+(Pearson \(r = -0.0923\)). La reconciliación es doble: (i)~la correlación
+marginal mezcla el tramo bajo--moderado con la cola de hacinamiento extremo y
+confunde con otras covariables (activos, zona, educación); (ii)~condicionado
+al resto del modelo, en la zona de hacinamiento bajo--moderado ---donde se
+concentra la masa muestral--- el efecto parcial promedio es positivo, mientras
+que en \(x_h > 2.91\) la curva predicha declina, recuperando la intuición de
+H7 para el régimen de hacinamiento crítico.

@@ -1,0 +1,7 @@
+periodo=20224
+calendario=A
+n_periodo_publicar=1065436
+n_calendario_a=1060982
+fecha_descarga=2026-11-28T20:54:25-0500
+fuente=Datos Abiertos Colombia - kgxf-xxbe
+columnas=periodo,estu_estadoinvestigacion,cole_calendario,estu_genero,estu_fechanacimiento,fami_estratovivienda,fami_educacionmadre,fami_educacionpadre,fami_tieneinternet,fami_tienecomputador,fami_tieneautomovil,fami_tienelavadora,fami_personashogar,fami_cuartoshogar,cole_naturaleza,cole_area_ubicacion,cole_caracter,cole_jornada,cole_bilingue,punt_global

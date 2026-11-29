@@ -1,0 +1,18 @@
+% Pruebas entre grupos
+
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+factor & tipo\_prueba & estadistico\_t & p\_t & estadistico\_w & p\_w & eta2 & f\_anova & p\_anova & p\_kruskal\\
+\midrule
+fami\_estratovivienda & anova+kruskal & NA & NA & NA & NA & 0.0328 & 27.090 & 0.0000 & 0\\
+cole\_naturaleza & t\_welch+wilcoxon & -15.590 & 0.0000 & 821800 & 0.000 & 0.0657 & 281.300 & 0.0000 & NA\\
+cole\_area\_ubicacion & t\_welch+wilcoxon & 10.260 & 0.0000 & 1182000 & 0.000 & 0.0222 & 90.790 & 0.0000 & NA\\
+fami\_educacionmadre & anova+kruskal & NA & NA & NA & NA & 0.1158 & 130.900 & 0.0000 & 0\\
+fami\_educacionpadre & anova+kruskal & NA & NA & NA & NA & 0.1028 & 114.500 & 0.0000 & 0\\
+\addlinespace
+cole\_jornada & anova+kruskal & NA & NA & NA & NA & 0.1166 & 105.500 & 0.0000 & 0\\
+cole\_bilingue & t\_welch+wilcoxon & 1.552 & 0.1273 & 104400 & 0.143 & 0.0005 & 2.092 & 0.1481 & NA\\
+fami\_tieneinternet & t\_welch+wilcoxon & -17.760 & 0.0000 & 1041000 & 0.000 & 0.0635 & 271.000 & 0.0000 & NA\\
+fami\_tienecomputador & t\_welch+wilcoxon & -18.820 & 0.0000 & 1345000 & 0.000 & 0.0794 & 344.800 & 0.0000 & NA\\
+\bottomrule
+\end{tabular}

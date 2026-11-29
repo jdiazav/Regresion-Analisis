@@ -1,0 +1,37 @@
+\section{Resumen e introducción}
+\label{sec:introduccion}
+
+El desempeño académico en la prueba Saber~11 concentra, en un único indicador
+(\texttt{punt\_global}), diferencias asociadas a condiciones del hogar, del
+establecimiento educativo y demográficas del estudiante. El problema que motiva
+este informe es estimar, con un modelo de regresión lineal múltiple (MRLM), la
+relación entre dicho puntaje y un conjunto de covariables \emph{exógenas} al
+examen ---estrato, naturaleza y jornada del colegio, zona urbano-rural,
+educación parental, activos del hogar, edad e índice de hacinamiento--- sin
+emplear como predictoras los subpuntajes ni los niveles de desempeño de la
+propia prueba.
+
+Los datos provienen del conjunto abierto de resultados Saber~11
+(Datos Abiertos Colombia, identificador \texttt{kgxf-xxbe}). Tras limpieza y
+muestreo estratificado reproducible (\texttt{set.seed(2026)}), el análisis se
+desarrolla sobre una muestra de \(n = 4000\) registros del periodo~20224
+(calendario~A), almacenada en \texttt{data/processed/saber11\_limpio.rds}.
+
+La hoja de ruta del informe es la siguiente:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Capítulo~1.} Análisis descriptivo univariado y bivariado:
+        distribución de \texttt{punt\_global}, cruces de contingencia con
+        soporte muestral, correlaciones e hipótesis empíricas preliminares.
+  \item \textbf{Capítulo~2.} Ajuste secuencial del MRLM (candidatos M1--M6),
+        selección por BIC del modelo final y interpretación de coeficientes,
+        incluyendo términos cuadráticos y efectos marginales promedio (AME).
+  \item \textbf{Capítulo~3.} Validación del modelo (diagnósticos de residuos,
+        multicolinealidad, influencia y bondad de ajuste).
+  \item \textbf{Capítulo~4.} Uso del modelo: intervalos de confianza y de
+        predicción, y escenarios ilustrativos de estimación.
+\end{enumerate}
+
+Las conclusiones sintetizan hallazgos, limitaciones y recomendaciones; el anexo
+recoge el código R reproducible. Toda cifra citada en el texto proviene de
+\texttt{outputs/resumenes/} o de las tablas en \texttt{outputs/tablas/}.

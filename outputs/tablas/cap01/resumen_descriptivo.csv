@@ -1,0 +1,46 @@
+"Variable","Tipo","Niveles_o_unidad","n","pct","media","DE","mediana","IQR","min","max"
+"punt_global","Numérica","punt_global",4000,100,253.38,50.64,250,75,143,433
+"edad_anios","Numérica","edad_anios",4000,100,17.33,1.45,17,1,14,30
+"indice_hacinamiento","Numérica","indice_hacinamiento",4000,100,1.69,0.8,1.75,0.67,0.3,9
+"indice_activos","Numérica","indice_activos",4000,100,2.33,1.25,2.5,2,0,4
+"fami_estratovivienda","Categórica","Estrato 1",1273,31.82,NA,NA,NA,NA,NA,NA
+"fami_estratovivienda","Categórica","Estrato 2",1492,37.3,NA,NA,NA,NA,NA,NA
+"fami_estratovivienda","Categórica","Estrato 3",872,21.8,NA,NA,NA,NA,NA,NA
+"fami_estratovivienda","Categórica","Estrato 4",251,6.28,NA,NA,NA,NA,NA,NA
+"fami_estratovivienda","Categórica","Estrato 5",83,2.08,NA,NA,NA,NA,NA,NA
+"fami_estratovivienda","Categórica","Estrato 6",29,0.72,NA,NA,NA,NA,NA,NA
+"cole_naturaleza","Categórica","OFICIAL",3206,80.15,NA,NA,NA,NA,NA,NA
+"cole_naturaleza","Categórica","NO OFICIAL",794,19.85,NA,NA,NA,NA,NA,NA
+"cole_area_ubicacion","Categórica","URBANO",3450,86.25,NA,NA,NA,NA,NA,NA
+"cole_area_ubicacion","Categórica","RURAL",550,13.75,NA,NA,NA,NA,NA,NA
+"cole_caracter","Categórica","ACADÉMICO",2050,51.25,NA,NA,NA,NA,NA,NA
+"cole_caracter","Categórica","TÉCNICO/ACADÉMICO",1474,36.85,NA,NA,NA,NA,NA,NA
+"cole_caracter","Categórica","TÉCNICO",476,11.9,NA,NA,NA,NA,NA,NA
+"cole_jornada","Categórica","COMPLETA",565,14.12,NA,NA,NA,NA,NA,NA
+"cole_jornada","Categórica","MAÑANA",1557,38.92,NA,NA,NA,NA,NA,NA
+"cole_jornada","Categórica","TARDE",376,9.4,NA,NA,NA,NA,NA,NA
+"cole_jornada","Categórica","NOCHE",170,4.25,NA,NA,NA,NA,NA,NA
+"cole_jornada","Categórica","SABATINA",164,4.1,NA,NA,NA,NA,NA,NA
+"cole_jornada","Categórica","UNICA",1168,29.2,NA,NA,NA,NA,NA,NA
+"cole_bilingue","Categórica","N",3953,98.83,NA,NA,NA,NA,NA,NA
+"cole_bilingue","Categórica","S",47,1.18,NA,NA,NA,NA,NA,NA
+"fami_educacionmadre","Categórica","Ninguno o primaria incompleta",602,15.05,NA,NA,NA,NA,NA,NA
+"fami_educacionmadre","Categórica","Primaria completa o secundaria incompleta",897,22.42,NA,NA,NA,NA,NA,NA
+"fami_educacionmadre","Categórica","Secundaria completa",1216,30.4,NA,NA,NA,NA,NA,NA
+"fami_educacionmadre","Categórica","Técnica o tecnológica",570,14.25,NA,NA,NA,NA,NA,NA
+"fami_educacionmadre","Categórica","Profesional o posgrado",715,17.88,NA,NA,NA,NA,NA,NA
+"fami_educacionpadre","Categórica","Ninguno o primaria incompleta",885,22.12,NA,NA,NA,NA,NA,NA
+"fami_educacionpadre","Categórica","Primaria completa o secundaria incompleta",988,24.7,NA,NA,NA,NA,NA,NA
+"fami_educacionpadre","Categórica","Secundaria completa",1084,27.1,NA,NA,NA,NA,NA,NA
+"fami_educacionpadre","Categórica","Técnica o tecnológica",386,9.65,NA,NA,NA,NA,NA,NA
+"fami_educacionpadre","Categórica","Profesional o posgrado",657,16.42,NA,NA,NA,NA,NA,NA
+"fami_tieneinternet","Categórica","No",1058,26.45,NA,NA,NA,NA,NA,NA
+"fami_tieneinternet","Categórica","Si",2942,73.55,NA,NA,NA,NA,NA,NA
+"fami_tienecomputador","Categórica","No",1833,45.83,NA,NA,NA,NA,NA,NA
+"fami_tienecomputador","Categórica","Si",2167,54.17,NA,NA,NA,NA,NA,NA
+"fami_tieneautomovil","Categórica","No",2920,73,NA,NA,NA,NA,NA,NA
+"fami_tieneautomovil","Categórica","Si",1080,27,NA,NA,NA,NA,NA,NA
+"fami_tienelavadora","Categórica","No",872,21.8,NA,NA,NA,NA,NA,NA
+"fami_tienelavadora","Categórica","Si",3128,78.2,NA,NA,NA,NA,NA,NA
+"estu_genero","Categórica","F",2164,54.1,NA,NA,NA,NA,NA,NA
+"estu_genero","Categórica","M",1836,45.9,NA,NA,NA,NA,NA,NA

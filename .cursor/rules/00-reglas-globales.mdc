@@ -1,0 +1,35 @@
+---
+description: Reglas globales inquebrantables del proyecto MRLM Saber 11 (Kiro/Cursor/OpenCode)
+alwaysApply: true
+---
+
+# Reglas globales — MRLM Saber 11
+
+Fuente única: `AGENTS.MD` y `.kiro/specs/saber11-regresion/`. Ver también
+`.kiro/steering/00_reglas_globales.md`.
+
+## Dos reglas duras
+
+1. **Exogeneidad estricta.** NINGUNA variable explicativa puede provenir de los
+   puntajes o desempeño de la prueba Saber 11. Prohibidas como predictoras y como
+   insumo de derivadas: `punt_matematicas`, `punt_lectura_critica`,
+   `punt_c_naturales`, `punt_sociales_ciudadanas`, `punt_ingles`, `desemp_ingles`.
+   `punt_global` es únicamente la variable respuesta `Y`.
+
+2. **Cero alucinaciones en LaTeX.** El documento `.tex` solo puede citar cifras
+   guardadas en `outputs/resumenes/*.{txt,json}` o `outputs/tablas/**/*.{tex,csv}`.
+   Ninguna cifra se escribe a mano ni se calcula en el `.tex`.
+
+## Separación análisis / exportación
+- `R/01`–`R/04`: solo análisis (100–220 líneas) + `source("R/utils_exportacion.R")`.
+- Auxiliares en `R/utils_exportacion.R`. Salidas solo en `cap01`…`cap04` (sin espejos).
+
+## Apoyo
+- `set.seed(2026)`, rutas relativas (`here::here()`), sin `setwd()` absoluto.
+- Muestra `n ∈ [3000, 4500]`, estratificada y reproducible.
+- Código R en LaTeX siempre con explicación técnica + interpretación estadística.
+- Español académico formal.
+- Concurrencia: no editar la misma carpeta que otro agente; LaTeX de un capítulo solo
+  tras verificar los `outputs/` del R correspondiente.
+
+@AGENTS.MD

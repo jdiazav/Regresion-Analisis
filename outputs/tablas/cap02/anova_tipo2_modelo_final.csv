@@ -1,0 +1,14 @@
+"termino","Sum.Sq","Df","F.value","Pr..F."
+"cole_naturaleza",29548.184575,1,15.475487,0.000085
+"cole_area_ubicacion",71887.989024,1,37.650422,0
+"cole_jornada",285194.705556,5,29.873422,0
+"fami_educacionmadre",79301.360456,4,10.38327,0
+"fami_educacionpadre",80970.219382,4,10.601781,0
+"estu_genero",69694.959042,1,36.50185,0
+"edad_anios",132236.204736,1,69.257034,0
+"indice_hacinamiento",33802.210543,1,17.703479,0.000026
+"fami_tieneinternet",45250.625172,1,23.699441,0.000001
+"fami_tienecomputador",43573.138797,1,22.820879,0.000002
+"I(edad_anios^2)",102033.598839,1,53.438803,0
+"I(indice_hacinamiento^2)",36425.896768,1,19.077601,0.000013
+"Residuals",7593501.404181,3977,NA,NA

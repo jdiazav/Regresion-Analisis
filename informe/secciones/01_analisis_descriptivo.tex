@@ -1,0 +1,307 @@
+\section{Análisis descriptivo}
+\label{sec:cap01}
+
+Este capítulo caracteriza la muestra analítica (\(n = 4000\); periodo~20224,
+calendario~A; semilla~2026) y documenta patrones univariados y bivariados que
+fundamentan las hipótesis del MRLM. Las covariables son estrictamente exógenas
+al examen: no se emplean subpuntajes ni niveles de desempeño de Saber~11 como
+predictoras.
+
+\subsection{Variable respuesta y covariables candidatas}
+\label{subsec:cap01-variables}
+
+La variable respuesta es \texttt{punt\_global}. En la muestra, su media es
+253.38 puntos (DE~=~50.64; mediana~=~250.00; IQR~=~75.00; rango 143.00--433.00).
+La Figura~\ref{fig:cap01-hist} muestra su distribución empírica.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{../outputs/figuras/cap01/hist_punt_global.pdf}
+  \caption{Histograma de \texttt{punt\_global} en la muestra analítica
+  (\(n = 4000\)).}
+  \label{fig:cap01-hist}
+\end{figure}
+
+Las covariables candidatas se agrupan en cuatro bloques:
+
+\begin{itemize}[leftmargin=*, itemsep=0.35em]
+  \item \textbf{Hogar / socioeconómicas:}\\
+        \texttt{fami\_estratovivienda},
+        \texttt{fami\_educacionmadre},\\
+        \texttt{fami\_educacionpadre};
+        binarias
+        \texttt{fami\_tieneinternet},\\
+        \texttt{fami\_tienecomputador},
+        \texttt{fami\_tieneautomovil},\\
+        \texttt{fami\_tienelavadora};
+        e índice \texttt{indice\_activos}.
+  \item \textbf{Establecimiento:}
+        \texttt{cole\_naturaleza},
+        \texttt{cole\_area\_ubicacion},
+        \texttt{cole\_caracter},\\
+        \texttt{cole\_jornada},
+        \texttt{cole\_bilingue}.
+  \item \textbf{Demográficas:} \texttt{estu\_genero}, \texttt{edad\_anios}.
+  \item \textbf{Condiciones materiales del hogar:}
+        \texttt{indice\_hacinamiento}.
+\end{itemize}
+
+Se define
+\[
+\texttt{indice\_hacinamiento}
+  = \frac{\text{personas en el hogar}}{\text{cuartos del hogar}}.
+\]
+En la muestra, su media es 1.69 (DE~=~0.80; mediana~=~1.75; rango 0.3--9).
+La edad promedio es 17.33 años (DE~=~1.45; rango 14--30). El índice de activos
+tiene media 2.33 (DE~=~1.25; rango 0--4) y es combinación lineal exacta de las
+cuatro binarias de tenencia
+(\texttt{es\_suma\_exacta = TRUE}, \(n\) de discrepancias~=~0); por tanto, en el
+MRLM debe usarse el índice \emph{o} las dummies, nunca ambos a la vez
+(singularidad de \(X'X\)).
+
+La Tabla~\ref{tab:cap01-descriptivo} resume descriptivos univariados de la
+respuesta, de las numéricas y de las frecuencias de cada nivel categórico.
+Destaca el desbalance de estratos altos: Estrato~6 aporta solo \(n = 29\)
+observaciones (0.72\%).
+
+\begin{table}[H]
+  \centering
+  \caption{Resumen descriptivo univariado de la muestra analítica.}
+  \label{tab:cap01-descriptivo}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap01/resumen_descriptivo.tex}%
+  }
+\end{table}
+
+\subsection{Análisis univariado y bivariado por grupos}
+\label{subsec:cap01-bivariado}
+
+La Tabla~\ref{tab:cap01-grupos} reporta medias de \texttt{punt\_global} por
+nivel de cada factor. Se observa un gradiente socioeconómico desde Estrato~1
+(media~=~242.08, \(n = 1273\)) hasta un máximo en Estrato~4
+(media~=~270.83, \(n = 251\)); Estrato~6 (media~=~253.83, \(n = 29\)) no
+continúa el gradiente y su celda es pequeña. Por naturaleza del colegio, la
+media de establecimientos NO~OFICIALES (279.47) supera a la de OFICIALES
+(246.92); diferencia bruta de 32.55 puntos. Por zona, URBANO (256.40) supera a
+RURAL (234.49). En educación materna, la media pasa de 230.09 (Ninguno o
+primaria incompleta) a 281.15 (Profesional o posgrado). En activos:
+internet Sí~=~261.03 vs.\ No~=~232.11; computador Sí~=~266.51 vs.\ No~=~237.87.
+
+\begin{table}[H]
+  \centering
+  \caption{Media, desviación y mediana de \texttt{punt\_global} por nivel de
+  cada factor.}
+  \label{tab:cap01-grupos}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap01/punt_global_por_grupos.tex}%
+  }
+\end{table}
+
+Las Figuras~\ref{fig:cap01-estrato}--\ref{fig:cap01-jornada} confirman, en
+escala visual, los mismos contrastes: desplazamiento de la distribución hacia
+puntajes mayores en estratos intermedios-altos, en colegios no oficiales, en
+hogares con mayor educación materna y en jornada completa frente a noche o
+sabatina.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap01/box_violin_estrato.pdf}
+    \caption{Por estrato socioeconómico.}
+    \label{fig:cap01-estrato}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap01/box_violin_educacion_madre.pdf}
+    \caption{Por educación de la madre.}
+    \label{fig:cap01-edu-madre}
+  \end{subfigure}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap01/box_violin_naturaleza_x_zona.pdf}
+    \caption{Por naturaleza del colegio y zona.}
+    \label{fig:cap01-nat-zona}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap01/box_violin_jornada.pdf}
+    \caption{Por jornada escolar.}
+    \label{fig:cap01-jornada}
+  \end{subfigure}
+\end{figure}
+
+La Tabla~\ref{tab:cap01-pruebas} resume las pruebas de comparación. Entre
+factores con mayor \(\eta^2\) destacan
+\texttt{cole\_jornada} (\(\eta^2 = 0.1166\), \(F = 105.500\));
+\texttt{fami\_educacionmadre} (\(\eta^2 = 0.1158\), \(F = 130.900\));
+y \texttt{fami\_educacionpadre} (\(\eta^2 = 0.1028\), \(F = 114.500\)).
+Las brechas binarias de naturaleza (\(t = -15.590\)), zona (\(t = 10.260\)),
+internet (\(t = -17.760\)) y computador (\(t = -18.820\)) son significativas
+(\(p < 0.001\)). En contraste, \texttt{cole\_bilingue} no discrimina
+(\(t = 1.552\), \(p_t = 0.1273\); \(\eta^2 = 0.0005\)).
+
+\begin{table}[H]
+  \centering
+  \caption{Pruebas de comparación de grupos sobre \texttt{punt\_global}.}
+  \label{tab:cap01-pruebas}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap01/pruebas_comparacion_grupos.tex}%
+  }
+\end{table}
+
+\subsection{Cruces de contingencia y soporte muestral}
+\label{subsec:cap01-contingencia}
+
+Antes de especificar interacciones, se evalúa el soporte muestral de cruces
+candidatos. El cruce naturaleza \(\times\) zona (Tabla~\ref{tab:cap01-cont-nz})
+no presenta celdas con \(n < 15\). En cambio, naturaleza \(\times\) estrato
+(Tabla~\ref{tab:cap01-cont-ne}) registra NO~OFICIAL \(\times\) Estrato~6 con
+\(n = 13\); bilingüe \(\times\) zona (Tabla~\ref{tab:cap01-cont-bz}) registra
+S \(\times\) RURAL con \(n = 12\); y jornada \(\times\) zona
+(Tabla~\ref{tab:cap01-cont-jz}) registra NOCHE \(\times\) RURAL con \(n = 8\).
+Estas tres celdas escasas anticipan la prohibición, en el Capítulo~2, de las
+interacciones naturaleza\(\times\)estrato, bilingüe\(\times\)zona y
+jornada\(\times\)zona.
+
+\begin{table}[H]
+  \centering
+  \caption{Contingencia \texttt{cole\_naturaleza} \(\times\)
+  \texttt{cole\_area\_ubicacion}.}
+  \label{tab:cap01-cont-nz}
+  \small
+  \input{../outputs/tablas/cap01/contingencia_naturaleza_x_zona.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Contingencia \texttt{cole\_naturaleza} \(\times\)
+  \texttt{fami\_estratovivienda}.}
+  \label{tab:cap01-cont-ne}
+  \small
+  \input{../outputs/tablas/cap01/contingencia_naturaleza_x_estrato.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Contingencia \texttt{cole\_bilingue} \(\times\)
+  \texttt{cole\_area\_ubicacion}.}
+  \label{tab:cap01-cont-bz}
+  \small
+  \input{../outputs/tablas/cap01/contingencia_bilingue_x_zona.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Contingencia \texttt{cole\_jornada} \(\times\)
+  \texttt{cole\_area\_ubicacion}.}
+  \label{tab:cap01-cont-jz}
+  \small
+  \input{../outputs/tablas/cap01/contingencia_jornada_x_zona.tex}
+\end{table}
+
+Adicionalmente, Estrato~6 con \(n = 29\) (y su cruce con NO~OFICIAL,
+\(n = 13\)) advierte inestabilidad potencial si se fuerza un gradiente de
+estrato completo en el MRLM; el Capítulo~2 evalúa si
+\texttt{fami\_estratovivienda} sobrevive a la selección por BIC.
+
+La asociación entre categóricas se resume con la \(V\) de Cramér
+(Tabla~\ref{tab:cap01-cramer}). La mayor asociación observada vincula
+estrato y naturaleza del colegio (\(V = 0.3477\)), seguida de internet y
+estrato (\(V = 0.3113\)); véanse los pares
+\texttt{fami\_estratovivienda}--\texttt{cole\_naturaleza} e
+\texttt{fami\_tieneinternet}--\texttt{fami\_estratovivienda} en la tabla.
+La Figura~\ref{fig:cap01-interaccion} ilustra la interacción visual
+estrato \(\times\) naturaleza.
+
+\begin{table}[H]
+  \centering
+  \caption{\(V\) de Cramér entre pares de factores categóricos.}
+  \label{tab:cap01-cramer}
+  \small
+  \input{../outputs/tablas/cap01/cramer_v_categoricas.tex}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{../outputs/figuras/cap01/interaccion_estrato_x_naturaleza.pdf}
+  \caption{Medias de \texttt{punt\_global} por estrato y naturaleza del
+  colegio.}
+  \label{fig:cap01-interaccion}
+\end{figure}
+
+\subsection{Correlaciones e hipótesis empíricas preliminares}
+\label{subsec:cap01-correlaciones}
+
+La Tabla~\ref{tab:cap01-corr} reporta correlaciones de Pearson y Spearman. Con
+\texttt{punt\_global}: \texttt{edad\_anios} muestra asociación negativa
+(Pearson \(r = -0.2632\); Spearman \(r = -0.2805\));
+\texttt{indice\_hacinamiento} también es negativa pero más débil
+(Pearson \(r = -0.0923\); Spearman \(r = -0.0747\));
+\texttt{indice\_activos} es positiva y de mayor magnitud
+(Pearson \(r = 0.3338\); Spearman \(r = 0.3351\)). Las Figuras~\ref{fig:cap01-loess-edad}
+y~\ref{fig:cap01-loess-hac} sugieren, además, posibles no linealidades
+(suavizados LOESS) que el Capítulo~2 evaluará con términos cuadráticos.
+
+\begin{table}[H]
+  \centering
+  \caption{Correlaciones Pearson y Spearman entre variables numéricas.}
+  \label{tab:cap01-corr}
+  \small
+  \input{../outputs/tablas/cap01/correlaciones_numericas.tex}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap01/scatter_loess_edad.pdf}
+    \caption{LOESS: edad vs.\ \texttt{punt\_global}.}
+    \label{fig:cap01-loess-edad}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap01/scatter_loess_hacinamiento.pdf}
+    \caption{LOESS: hacinamiento vs.\ \texttt{punt\_global}.}
+    \label{fig:cap01-loess-hac}
+  \end{subfigure}
+\end{figure}
+
+A partir de estos patrones se formulan las hipótesis empíricas preliminares:
+
+\begin{enumerate}[leftmargin=*]
+  \item[\textbf{H1}[+]] A mayor estrato socioeconómico
+        (\texttt{fami\_estratovivienda}), mayor \(\mathbb{E}[\texttt{punt\_global}]\).
+  \item[\textbf{H2}[+]] Colegios NO~OFICIALES presentan, en promedio, mayor
+        \texttt{punt\_global} que OFICIALES.
+  \item[\textbf{H3}[+]] Zona URBANA se asocia con mayor
+        \texttt{punt\_global} que RURAL.
+  \item[\textbf{H4}[+]] A mayor educación de la madre, mayor
+        \texttt{punt\_global} esperado.
+  \item[\textbf{H5}[+]] Posesión de internet y/o computador se asocia con mayor
+        \texttt{punt\_global}.
+  \item[\textbf{H6}[--]] A mayor \texttt{edad\_anios} (extraedad relativa), menor
+        \texttt{punt\_global} esperado (posible no linealidad).
+  \item[\textbf{H7}[--]] A mayor \texttt{indice\_hacinamiento}, menor
+        \texttt{punt\_global} esperado (condiciones materiales adversas).
+  \item[\textbf{H8}[int.]] La ventaja de colegios NO~OFICIALES es mayor en zona
+        urbana que en rural (interacción naturaleza \(\times\) zona).
+\end{enumerate}
+
+La correlación bivariada negativa de \texttt{indice\_hacinamiento}
+(\(r = -0.0923\)) respalda de forma preliminar H7; el Capítulo~2 contrastará
+este signo con el efecto \emph{parcial} (AME) una vez se controlen las demás
+covariables y se admita un término cuadrático.

@@ -1,0 +1,41 @@
+# Diccionario real de columnas, tipos y porcentajes de NA
+# Proyecto: MRLM Saber 11 (Colombia)
+# Archivo de datos: data/processed/saber11_limpio.rds
+# Fuente: Datos Abiertos Colombia, dataset kgxf-xxbe
+# Periodo: 20224 | Calendario: A | estu_estadoinvestigacion='PUBLICAR'
+# Fecha de generación: 2026-11-28 20:58:15
+# Semilla: 2026
+# n_inicial (periodo PUBLICAR): 1,065,436
+# n_calendario_A: 1,060,982
+# n_limpio (casos completos): 676,210
+# n_final (muestra estratificada): 4,000
+#
+# pct_na_bruto: porcentaje de NA o categorías no válidas en la base del
+#   periodo antes de depurar (incluye 'Sin Estrato', 'No sabe', 'No Aplica', etc.).
+#   Los valores numéricos fuera de rango se documentan en la auditoría.
+# pct_na_limpio: porcentaje de NA en la base final; 0 por construcción de
+#   casos completos.
+#
+# La base guardada contiene la muestra final de 4,000 casos; el universo
+# limpio antes del muestreo fue de 676,210 casos.
+#
+# Variables: punt_global, fami_estratovivienda, cole_naturaleza, cole_area_ubicacion, cole_caracter, cole_jornada, cole_bilingue, fami_educacionmadre, fami_educacionpadre, fami_tieneinternet, fami_tienecomputador, fami_tieneautomovil, fami_tienelavadora, estu_genero, edad_anios, indice_hacinamiento, indice_activos
+#
+variable	tipo_r	clase	n_na_bruto	pct_na_bruto	n_na_limpio	pct_na_limpio	n_unicos	niveles_o_rango
+punt_global	numeric	numeric	0	0	0	0	248	numérica; rango observado [143, 433]
+fami_estratovivienda	ordered	ordered/factor	110872	10.45	0	0	6	factor ordinal (6 niveles): Estrato 1; Estrato 2; Estrato 3; Estrato 4; Estrato 5; Estrato 6
+cole_naturaleza	factor	factor	0	0	0	0	2	factor nominal (2 niveles): OFICIAL; NO OFICIAL
+cole_area_ubicacion	factor	factor	0	0	0	0	2	factor nominal (2 niveles): URBANO; RURAL
+cole_caracter	factor	factor	57610	5.43	0	0	3	factor nominal (3 niveles): ACADÉMICO; TÉCNICO/ACADÉMICO; TÉCNICO
+cole_jornada	factor	factor	0	0	0	0	6	factor nominal (6 niveles): COMPLETA; MAÑANA; TARDE; NOCHE; SABATINA; UNICA
+cole_bilingue	factor	factor	190634	17.97	0	0	2	factor nominal (2 niveles): N; S
+fami_educacionmadre	ordered	ordered/factor	89018	8.39	0	0	5	factor ordinal (5 niveles): Ninguno o primaria incompleta; Primaria completa o secundaria incompleta; Secundaria completa; Técnica o tecnológica; Profesional o posgrado
+fami_educacionpadre	ordered	ordered/factor	146940	13.85	0	0	5	factor ordinal (5 niveles): Ninguno o primaria incompleta; Primaria completa o secundaria incompleta; Secundaria completa; Técnica o tecnológica; Profesional o posgrado
+fami_tieneinternet	factor	factor	62934	5.93	0	0	2	factor nominal (2 niveles): No; Si
+fami_tienecomputador	factor	factor	46830	4.41	0	0	2	factor nominal (2 niveles): No; Si
+fami_tieneautomovil	factor	factor	48840	4.6	0	0	2	factor nominal (2 niveles): No; Si
+fami_tienelavadora	factor	factor	46978	4.43	0	0	2	factor nominal (2 niveles): No; Si
+estu_genero	factor	factor	10	0	0	0	2	factor nominal (2 niveles): F; M
+edad_anios	numeric	numeric	162	0.02	0	0	17	numérica; rango observado [14, 30]
+indice_hacinamiento	numeric	numeric	49718	4.69	0	0	27	numérica; rango observado [0.3, 9]
+indice_activos	integer	integer	87618	8.26	0	0	5	numérica; rango observado [0, 4]

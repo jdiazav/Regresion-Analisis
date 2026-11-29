@@ -1,0 +1,24 @@
+"termino","coef_completo","coef_sin_cook","delta"
+"(Intercept)",567.321608,572.24513,4.923521
+"cole_naturalezaNO OFICIAL",8.751544,9.844109,1.092565
+"cole_area_ubicacionRURAL",-13.058235,-13.185339,-0.127104
+"cole_jornadaCOMPLETA",19.200658,20.708041,1.507383
+"cole_jornadaTARDE",0.19628,-0.433969,-0.630249
+"cole_jornadaNOCHE",-27.203767,-29.614191,-2.410424
+"cole_jornadaSABATINA",-18.207574,-20.151614,-1.944039
+"cole_jornadaUNICA",3.993583,3.971201,-0.022382
+"fami_educacionmadrePrimaria completa o secundaria incompleta",0.72762,2.317784,1.590163
+"fami_educacionmadreSecundaria completa",4.164614,3.581237,-0.583377
+"fami_educacionmadreTécnica o tecnológica",12.769478,12.622849,-0.14663
+"fami_educacionmadreProfesional o posgrado",14.718996,16.677045,1.958049
+"fami_educacionpadrePrimaria completa o secundaria incompleta",0.947325,0.942729,-0.004596
+"fami_educacionpadreSecundaria completa",0.157046,1.068195,0.911149
+"fami_educacionpadreTécnica o tecnológica",12.745951,14.794886,2.048936
+"fami_educacionpadreProfesional o posgrado",12.593334,12.21142,-0.381914
+"estu_generoM",8.476891,9.229567,0.752676
+"edad_anios",-32.643275,-33.339837,-0.696562
+"indice_hacinamiento",9.45645,10.271194,0.814744
+"fami_tieneinternetSi",8.923667,9.346096,0.422429
+"fami_tienecomputadorSi",7.96711,8.426976,0.459867
+"I(edad_anios^2)",0.711983,0.725721,0.013738
+"I(indice_hacinamiento^2)",-1.624032,-1.805334,-0.181302

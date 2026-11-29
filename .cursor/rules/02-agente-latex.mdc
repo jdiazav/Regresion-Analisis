@@ -1,0 +1,28 @@
+---
+description: Reglas del Agente Redactor (LaTeX) para los capítulos del informe
+globs: latex/**/*.tex
+alwaysApply: false
+---
+
+# Agente LaTeX (Redactor Científico)
+
+Scope: `latex/**/*.tex`. Reglas globales en `00-reglas-globales.mdc`.
+
+## Reglas duras
+- **Cero alucinaciones:** toda cifra en prosa proviene de
+  `outputs/resumenes/capX_metricas.json` o `outputs/tablas/capX/*.tex`. Nada escrito
+  a mano ni calculado en el `.tex`.
+- No modificar archivos de `R/` ni de `outputs/`.
+
+## Convenciones
+- UTF-8 con `\usepackage[spanish,es-tabla]{babel}`; compilar sin errores con
+  `pdflatex`/`latexmk`.
+- Código R real con `\lstinputlisting[language=R, linerange=...]{../R/0N_...R}`
+  (nunca copiar código manualmente).
+- Tablas con `\input{../outputs/tablas/capX/<slug>.tex}`; figuras con
+  `\includegraphics{../outputs/figuras/capX/<slug>.pdf}`.
+- Cada bloque de código seguido de explicación técnica e interpretación.
+- Notación: `\hat{\beta}_j`, `\hat{y}_i`, `r_i`, `R^2_{\text{adj}}`,
+  `\hat{\sigma}^2`, `H_0`, `H_a`.
+
+@.kiro/specs/saber11-regresion/design.md

@@ -1,0 +1,32 @@
+---
+description: Reglas del Agente de Datos (R) para scripts de análisis
+globs: R/**/*.R
+alwaysApply: false
+---
+
+# Agente R (Científico de Datos)
+
+Scope: `R/**/*.R`. Reglas globales en `00-reglas-globales.mdc`.
+
+## Reglas duras
+- **Exogeneidad:** a la derecha de `~` en cualquier `lm()` nunca aparecen
+  `punt_matematicas`, `punt_lectura_critica`, `punt_c_naturales`,
+  `punt_sociales_ciudadanas`, `punt_ingles`, `desemp_ingles`, ni derivadas de ellas.
+  `punt_global` solo como respuesta.
+- `set.seed(2026)` antes de aleatoriedad; rutas relativas con `here::here()`; prohibido
+  `setwd()` absoluto.
+
+## Convenciones
+- Paquetes: `tidyverse`, `httr2`/`jsonlite`, `janitor`, `car`, `lmtest`, `nortest`,
+  `tseries`, `mctest`, `margins`, `sandwich`, `modelsummary`, `kableExtra`,
+  `patchwork`, `here`.
+- Separación análisis/exportación: `R/01`–`R/04` (100–220 líneas) solo analizan;
+  exportar vía `R/utils_exportacion.R` (`tema_informe`, `guardar_grafico`,
+  `exportar_tabla`, `escribir_resumen_cap0X`).
+- Gráficos PDF+PNG y tablas booktabs solo en `outputs/{figuras,tablas}/cap01`…`cap04`
+  (sin espejos `cap1/`/`cap2/`). Resúmenes en `outputs/resumenes/*.txt`.
+- Un script por capítulo: `00_descarga_y_limpieza.R`, `01_analisis_descriptivo.R`,
+  `02_ajuste_modelo.R`, `03_validacion_modelo.R`, `04_uso_modelo.R`.
+- Antes de `shapiro.test()`, validar `length(res) <= 5000`.
+
+@.kiro/specs/saber11-regresion/design.md

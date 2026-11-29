@@ -1,0 +1,5 @@
+"prueba","estadistico","p"
+"Shapiro-Wilk",0.996734,0
+"Jarque-Bera",29.813616,0
+"Anderson-Darling",3.851157,0
+"Kolmogorov-Smirnov",0.026533,0.007164

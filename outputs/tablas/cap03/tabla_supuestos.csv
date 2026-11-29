@@ -1,0 +1,7 @@
+"supuesto","cumple","evidencia"
+"media_cero",TRUE,"t=-0.000 p=1"
+"homocedasticidad",FALSE,"BP=63.915 p=5.781e-06"
+"normalidad",TRUE,"asim=0.132 kurt=2.670; JB p=3.358e-07"
+"incorrelacion",TRUE,"DW=1.957 p=0.0797 (diseño transversal)"
+"multicolinealidad_aditiva",TRUE,"max GVIF_adj aditivo=1.284"
+"estabilidad_cook",TRUE,"n_cook=153 max_cook=0.0061 max|Δβ|=4.9235"

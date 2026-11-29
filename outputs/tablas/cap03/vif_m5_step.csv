@@ -1,0 +1,13 @@
+"termino","GVIF","Df","GVIF_adj"
+"cole_naturaleza",1.6495,1,1.2843
+"cole_area_ubicacion",1.1252,1,1.0608
+"cole_jornada",2.05,5,1.0744
+"fami_educacionmadre",2.4711,4,1.1197
+"fami_educacionpadre",2.3297,4,1.1115
+"estu_genero",1.0241,1,1.012
+"edad_anios",67.5365,1,8.2181
+"indice_hacinamiento",6.816,1,2.6108
+"fami_tieneinternet",1.3694,1,1.1702
+"fami_tienecomputador",1.4466,1,1.2027
+"I(edad_anios^2)",66.9183,1,8.1804
+"I(indice_hacinamiento^2)",6.6037,1,2.5698

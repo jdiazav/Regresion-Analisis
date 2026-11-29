@@ -1,0 +1,11 @@
+"comparacion","rss_reducido","rss_completo","df_diff","F","p"
+"M_base vs +I(edad^2)",7691359.129351,7590257.455649,1,52.85347,0
+"M_base vs +I(hac^2)",7691359.129351,7655164.291951,1,18.761337,0.000015
+"M_base vs +ambos cuadráticos",7691359.129351,7555556.705008,2,35.651127,0
+"M_base+edad2 vs +I(hac^2)",7590257.455649,7555556.705008,1,18.219422,0.00002
+"M4 bloque: +cole_naturaleza:cole_area_ubicacion",7555556.705008,7545680.451156,1,5.190946,0.022758
+"M4 bloque: +cole_naturaleza:edad_anios",7545680.451156,7545204.875803,1,0.249915,0.617163
+"M4 bloque: +cole_area_ubicacion:indice_hacinamiento",7545680.451156,7544231.495235,1,0.761524,0.382905
+"M4 bloque: +cole_area_ubicacion:edad_anios",7545680.451156,7543975.479054,1,0.896108,0.343885
+"M3 vs M4 (interacciones)",7555556.705008,7545680.451156,1,5.190946,0.022758
+"M5 vs M4 (step vs completo)",7593501.404181,7545680.451156,11,2.284967,0.008863

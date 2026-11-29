@@ -1,0 +1,60 @@
+\section{Conclusiones}
+\label{sec:conclusiones}
+
+Sobre una muestra estratificada reproducible de \(n = 4000\) registros Saber~11
+(periodo~20224, calendario~A; \texttt{set.seed(2026)}), este informe estimó un
+MRLM asociativo entre \texttt{punt\_global} y covariables estrictamente
+exógenas al examen. El modelo final M5\_step (\(k = 23\)), seleccionado por BIC
+en el Capítulo~2, combina naturaleza y zona del colegio, jornada, educación de
+madre y padre, género, internet, computador, y términos lineales y cuadráticos
+de edad e índice de hacinamiento.
+
+\paragraph{Hallazgos principales.}
+El ajuste explica cerca de una cuarta parte de la varianza in-sample
+(\(R^2 = 0.2594\), \(R^2_{\text{adj}} = 0.2553\)) y retiene capacidad predictiva
+en CV 10-fold (\(\text{RMSE} = 43.8174\), \(R^2_{\text{cv}} = 0.2510\)), sin
+pérdida material frente a especificaciones más densas (M1, M4). Las asociaciones
+más salientes son: jornada COMPLETA (\(+19.2007\)) frente a penalizaciones de
+NOCHE y SABATINA; zona RURAL (\(-13.0582\)); colegio NO~OFICIAL (\(+8.7515\));
+educación parental técnica o profesional (del orden de \(+12\) a \(+15\)
+puntos); internet (\(+8.9237\)) y computador (\(+7.9671\)); y un AME de edad
+negativo (\(-7.9631\)), coherente con extraedad. El hacinamiento exhibe forma
+cóncava (vértice cercano a 2.91 personas por cuarto).
+
+\paragraph{Validez inferencial.}
+El Capítulo~3 respalda la inferencia sobre coeficientes con matices explícitos:
+media cero cumplida; heterocedasticidad detectada (Breusch-Pagan
+\(p = 5.781\times 10^{-6}\)) pero sin cambio de significancia al 5\% bajo SE
+HC3; normalidad exacta rechazada por potencia con \(n\) grande, con forma casi
+simétrica (\(\text{asimetría} = 0.1324\)) y respaldo asintótico del TCL para
+\(\hat{\boldsymbol{\beta}}\); independencia justificada por el diseño
+transversal; multicolinealidad real ausente
+(\(\max\text{GVIF}_{\text{adj}} = 1.2837\) en el modelo aditivo); influencia
+acotada (\(\max\text{Cook} = 0.0061\)).
+
+\paragraph{Uso predictivo.}
+Los cinco perfiles del Capítulo~4 ilustran una brecha de \(103.0144\) puntos
+entre el escenario rural oficial vulnerable (P1: \(\hat{y} = 204.2702\)) y el
+urbano privado de alto capital (P5: \(\hat{y} = 307.2846\)). Los IC de la media
+condicional son relativamente estrechos (amplitudes \(\approx 8\)--\(14\)
+puntos); los IP individuales son anchos (\(\approx 172\) puntos) y recuerdan
+que el residual idiosincrático domina la incertidumbre de un caso puntual.
+
+\paragraph{Limitaciones.}
+(i)~El \(R^2\) moderado implica un componente no explicado amplio (habilidades,
+calidad docente, pares, motivación, etc.). (ii)~La evidencia es asociativa, no
+causal: no hay identificación experimental ni variables instrumentales.
+(iii)~Posible dependencia intra-colegio no modelada (ausencia de efectos
+aleatorios o errores cluster). (iv)~Estrato~6 tiene \(n = 29\) y fue eliminado
+por BIC; el gradiente socioeconómico se captura vía educación parental y
+activos, no vía estrato completo. (v)~RESET rechaza especificación exacta; los
+IP individuales dependen de normalidad/homocedasticidad imperfectas.
+
+\paragraph{Recomendaciones.}
+Para investigación aplicada, conviene explorar modelos multinivel por
+institución, interacciones con soporte muestral reforzado y, si el objetivo es
+causal, diseños cuasi-experimentales. Para comunicación de resultados, priorizar
+IC de medias condicionales (clásicos o HC3) sobre IP individuales cuando se
+discutan brechas entre perfiles. El flujo reproducible
+(\texttt{R/01}--\texttt{R/04}, \texttt{outputs/}, informe modular) permite
+auditar cada cifra citada en el texto.

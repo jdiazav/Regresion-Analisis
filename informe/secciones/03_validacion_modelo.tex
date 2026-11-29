@@ -1,0 +1,352 @@
+\section{Validación y diagnóstico del modelo}
+\label{sec:validacion}
+
+Este capítulo diagnostica el modelo final M5\_step (\(n = 4000\), \(k = 23\)
+coeficientes; semilla~2026) cargado desde
+\texttt{outputs/modelos/modelo\_final.rds}. Se contrastan bondad de ajuste y
+capacidad predictiva fuera de muestra frente a M1\_desagregado y
+M4\_interacciones; se evalúan linealidad/omisión, los supuestos clásicos del
+error, multicolinealidad e influencia; y se documenta la corrección por errores
+estándar robustos HC3 ante heterocedasticidad. La Tabla~\ref{tab:cap03-supuestos}
+anticipa el veredicto por supuesto.
+
+\begin{table}[H]
+  \centering
+  \caption{Resumen de supuestos e influencia para M5\_step.}
+  \label{tab:cap03-supuestos}
+  \small
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap03/tabla_supuestos.tex}%
+  }
+\end{table}
+
+\subsection{Bondad de ajuste y validación cruzada 10-fold}
+\label{subsec:cap03-bondad}
+
+En la muestra completa (Tabla~\ref{tab:cap03-bondad}), M5\_step alcanza
+\(R^2 = 0.2594\) y \(R^2_{\text{adj}} = 0.2553\) con
+\(\text{RSE} = 43.6962\), \(\text{AIC} = 41594.52\) y
+\(\text{BIC} = 41745.58\). M1\_desagregado (\(k = 31\)) queda por debajo
+(\(R^2_{\text{adj}} = 0.2442\); \(\text{AIC} = 41661.74\)).
+M4\_interacciones (\(k = 34\)) mejora levemente el ajuste in-sample
+(\(R^2 = 0.2641\), \(R^2_{\text{adj}} = 0.2580\), \(\text{AIC} = 41591.25\)),
+pero con once coeficientes adicionales y un BIC peor
+(\(41811.54 > 41745.58\)).
+
+\begin{table}[H]
+  \centering
+  \caption{Bondad de ajuste in-sample: M5\_step frente a M1 y M4.}
+  \label{tab:cap03-bondad}
+  \scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap03/bondad_ajuste.tex}%
+  }
+\end{table}
+
+La validación cruzada 10-fold con \texttt{set.seed(2026)}
+(Tabla~\ref{tab:cap03-cv}) confirma que la parsimonia de M5 no sacrifica
+predicción fuera de muestra: \(\text{RMSE} = 43.8174\),
+\(\text{MAE} = 35.7562\) y \(R^2_{\text{cv}} = 0.2510\). M1 empeora
+(\(\text{RMSE} = 44.1771\), \(R^2_{\text{cv}} = 0.2387\)). M4 es casi
+indistinguible de M5 en CV (\(\text{RMSE} = 43.7893\),
+\(R^2_{\text{cv}} = 0.2520\)), de modo que el ligero margen de M4 no justifica
+su complejidad adicional. En conjunto, no hay evidencia de sobreajuste material
+en M5\_step.
+
+\begin{table}[H]
+  \centering
+  \caption{Validación cruzada 10-fold (\texttt{set.seed(2026)}).}
+  \label{tab:cap03-cv}
+  \small
+  \input{../outputs/tablas/cap03/cv_10fold.tex}
+\end{table}
+
+\subsection{Linealidad y omisión de variables}
+\label{subsec:cap03-linealidad}
+
+La Figura~\ref{fig:cap03-res-yhat} muestra residuales frente a \(\hat{Y}\). La
+nube se concentra en torno a cero sin curvatura dominante; la suavización local
+oscila de forma acotada. Los residuales frente a edad y hacinamiento
+(Figura~\ref{fig:cap03-res-num}) tampoco revelan tendencias sistemáticas no
+capturadas por los términos cuadráticos retenidos. Frente a variables excluidas
+por \texttt{step()} ---en particular \texttt{fami\_estratovivienda} y
+\texttt{cole\_naturaleza} como contraste de agrupación
+(Figura~\ref{fig:cap03-res-cat})--- no se observa un patrón residual que
+sugiera reintroducir el estrato: las cajas se centran cerca de cero.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{../outputs/figuras/cap03/res_vs_yhat.pdf}
+  \caption{Residuales ordinarios frente a valores ajustados \(\hat{Y}\)
+  (M5\_step).}
+  \label{fig:cap03-res-yhat}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap03/res_vs_edad.pdf}
+    \caption{Residuales vs.\ edad.}
+    \label{fig:cap03-res-edad}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap03/res_vs_hacinamiento.pdf}
+    \caption{Residuales vs.\ hacinamiento.}
+    \label{fig:cap03-res-hac}
+  \end{subfigure}
+  \caption{Residuales frente a predictores numéricos retenidos.}
+  \label{fig:cap03-res-num}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap03/res_vs_estrato.pdf}
+    \caption{Residuales vs.\ estrato (excluido).}
+    \label{fig:cap03-res-estrato}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap03/res_vs_naturaleza.pdf}
+    \caption{Residuales vs.\ naturaleza.}
+    \label{fig:cap03-res-nat}
+  \end{subfigure}
+  \caption{Diagnóstico residual por factor (incluido uno descartado por BIC).}
+  \label{fig:cap03-res-cat}
+\end{figure}
+
+Formalmente, la prueba RESET de Ramsey (\texttt{lmtest::resettest}, potencias
+2--3 sobre valores ajustados) rechaza la nula de correcta especificación
+(\(\text{estadístico} = 15.7491\), \(\text{gl} = (2,\,3975)\),
+\(p = 1.54\times 10^{-7}\)). Este rechazo es frecuente en muestras grandes ante
+no linealidades residuales menores; los gráficos no muestran una forma omitida
+obvia, y el Capítulo~2 ya incorporó los cuadráticos de edad y hacinamiento. Se
+interpreta, por tanto, como una advertencia de aproximación local más que como
+evidencia de un predictor exógeno omitido evidente.
+
+\subsection{Supuesto de media cero}
+\label{subsec:cap03-media}
+
+La media muestral de los residuales es numéricamente nula
+(\(-4.30\times 10^{-16}\)). La prueba \(t\) de una muestra
+(\texttt{t.test(res)}) no rechaza \(H_0\!:\,E(e_i)=0\)
+(\(t \approx 0\), \(\text{gl} = 3999\), \(p = 1\)). La mediana residual es
+\(-1.7526\), ligeramente negativa, coherente con una distribución residual casi
+simétrica pero no exactamente gaussiana (véase la subsección de normalidad). El
+supuesto de media cero se considera cumplido.
+
+\subsection{Homocedasticidad y errores estándar robustos HC3}
+\label{subsec:cap03-homo}
+
+Las Figuras~\ref{fig:cap03-homo-graf} muestran \(r_i^2\) y
+\(\sqrt{|r_i|}\) frente a \(\hat{Y}\). Se aprecia una dispersión algo mayor en
+tramos intermedios--altos de \(\hat{Y}\), compatible con heterocedasticidad
+moderada.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap03/res2_vs_yhat.pdf}
+    \caption{\(r_i^2\) vs.\ \(\hat{Y}\).}
+    \label{fig:cap03-res2}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap03/scale_location.pdf}
+    \caption{Scale-location \(\sqrt{|r_i|}\) vs.\ \(\hat{Y}\).}
+    \label{fig:cap03-scale}
+  \end{subfigure}
+  \caption{Diagnósticos gráficos de homocedasticidad.}
+  \label{fig:cap03-homo-graf}
+\end{figure}
+
+La prueba de Breusch-Pagan rechaza homocedasticidad
+(\(\text{BP} = 63.9152\), \(\text{gl} = 22\), \(p = 5.781\times 10^{-6}\);
+Tabla~\ref{tab:cap03-homo}). Bartlett y Levene \emph{no} rechazan al agrupar por
+naturaleza del colegio ni por zona (\(p > 0.08\) en los cuatro casos), pero sí
+al agrupar por cuartiles de \(\hat{Y}\)
+(Bartlett \(= 39.1033\), \(p < 0.001\); Levene \(= 14.8836\), \(p < 0.001\)).
+La heterocedasticidad se asocia, pues, al nivel predicho más que a la naturaleza
+o la zona.
+
+\begin{table}[H]
+  \centering
+  \caption{Pruebas formales de homocedasticidad.}
+  \label{tab:cap03-homo}
+  \small
+  \input{../outputs/tablas/cap03/pruebas_homocedasticidad.tex}
+\end{table}
+
+Ante el rechazo, se recalcularon errores estándar HC3
+(\texttt{sandwich::vcovHC(..., type = "HC3")} con
+\texttt{lmtest::coeftest}). La Tabla~\ref{tab:cap03-hc3} compara estimadores,
+SE clásicos y SE HC3. \emph{Ninguna} de las 23 decisiones de significancia al
+5\% cambia (\texttt{cambia\_sig = FALSE} en todos los términos). La inferencia
+sobre \(\hat{\boldsymbol{\beta}}\) es, por tanto, robusta a esta forma de
+heterocedasticidad; el Capítulo~4 reporta además IC de la media condicional con
+SE HC3 como sensibilidad.
+
+\begin{table}[H]
+  \centering
+  \caption{Errores estándar clásicos vs.\ HC3 (M5\_step).}
+  \label{tab:cap03-hc3}
+  \scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap03/se_clasico_vs_hc3.tex}%
+  }
+\end{table}
+
+\subsection{Normalidad de residuales}
+\label{subsec:cap03-norm}
+
+La asimetría residual es \(0.1324\) y la curtosis \(2.6702\) (ligeramente
+platicúrtica respecto de 3). El histograma con densidad normal teórica
+(Figura~\ref{fig:cap03-hist}) y el gráfico Q--Q (Figura~\ref{fig:cap03-qq})
+muestran una forma aproximadamente simétrica, con desviaciones menores en las
+colas.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap03/hist_residuales.pdf}
+    \caption{Histograma de residuales.}
+    \label{fig:cap03-hist}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../outputs/figuras/cap03/qq_residuales.pdf}
+    \caption{Gráfico Q--Q normal.}
+    \label{fig:cap03-qq}
+  \end{subfigure}
+  \caption{Diagnósticos gráficos de normalidad residual.}
+  \label{fig:cap03-norm-graf}
+\end{figure}
+
+Las cuatro pruebas formales rechazan normalidad exacta
+(Tabla~\ref{tab:cap03-norm}): Shapiro-Wilk \(W = 0.9967\) (\(p < 0.001\));
+Jarque-Bera \(= 29.8136\) (\(p < 0.001\)); Anderson-Darling \(= 3.8512\)
+(\(p < 0.001\)); Kolmogorov-Smirnov \(D = 0.0265\) (\(p = 0.0072\)). Con
+\(n = 4000\), estas pruebas tienen potencia muy alta ante desviaciones menores:
+un \(W\) tan cercano a 1 ilustra que el rechazo estadístico no equivale a una
+distorsión grave de la forma. Por el Teorema Central del Límite, los
+estimadores \(\hat{\boldsymbol{\beta}}\) son asintóticamente normales bajo
+condiciones regulares aunque \(e_i\) no sea exactamente gaussiano; la
+inferencia sobre coeficientes (y los IC de la media condicional) permanece
+respaldada. En cambio, los intervalos de predicción individuales del Capítulo~4
+sí dependen más críticamente de la normalidad del error y deben interpretarse
+con cautela.
+
+\begin{table}[H]
+  \centering
+  \caption{Pruebas formales de normalidad de residuales.}
+  \label{tab:cap03-norm}
+  \small
+  \input{../outputs/tablas/cap03/pruebas_normalidad.tex}
+\end{table}
+
+\subsection{Incorrelación}
+\label{subsec:cap03-incorr}
+
+Durbin-Watson arroja \(\text{DW} = 1.9565\) (\(p = 0.0797\)), sin rechazo al
+5\%. Ljung-Box (rezago~10) da \(\chi^2 = 10.0342\) (\(p = 0.4375\)). En un
+diseño transversal con muestreo estratificado aleatorio, la independencia de
+errores se sustenta principalmente en el diseño muestral, no en una estructura
+temporal. Queda como limitación cualitativa un posible agrupamiento por
+institución educativa (efectos de colegio) no modelado aquí; DW/Ljung-Box no
+sustituyen un modelo multinivel.
+
+\subsection{Multicolinealidad}
+\label{subsec:cap03-vif}
+
+En M5\_step completo (Tabla~\ref{tab:cap03-vif-m5}),
+\(\texttt{edad\_anios}\) y \(I(\texttt{edad\_anios}^2)\) exhiben
+\(\text{GVIF}_{\text{adj}}\) elevados (\(8.2181\) y \(8.1804\)), y los
+términos de hacinamiento alcanzan \(2.6108\) y \(2.5698\). Esa inflación es
+\emph{estructural}: \(X\) y \(X^2\) están intrínsecamente correlacionadas y no
+indican redundancia entre predictores distintos.
+
+\begin{table}[H]
+  \centering
+  \caption{GVIF del modelo M5\_step (incluye cuadráticos).}
+  \label{tab:cap03-vif-m5}
+  \small
+  \input{../outputs/tablas/cap03/vif_m5_step.tex}
+\end{table}
+
+La multicolinealidad \emph{real} se evalúa en la versión aditiva sin
+cuadráticos (Tabla~\ref{tab:cap03-vif-adit}): el máximo
+\(\text{GVIF}_{\text{adj}}\) es \(1.2837\) (naturaleza del colegio), muy por
+debajo del umbral 2.2. No hay colinealidad problemática entre predictores
+exógenos distintos.
+
+\begin{table}[H]
+  \centering
+  \caption{GVIF del modelo aditivo (sin términos cuadráticos).}
+  \label{tab:cap03-vif-adit}
+  \small
+  \input{../outputs/tablas/cap03/vif_aditivo.tex}
+\end{table}
+
+\subsection{Influencia: leverage y distancia de Cook}
+\label{subsec:cap03-cook}
+
+Con \(p = 23\) parámetros, el umbral de leverage \(2p/n = 0.0115\) identifica
+114 observaciones de alto apalancamiento. El umbral de Cook \(4/n = 0.001\)
+señala 153 observaciones; el máximo de Cook es \(0.0061\), órdenes de magnitud
+por debajo de 0.5 (Tabla~\ref{tab:cap03-cook}).
+
+\begin{table}[H]
+  \centering
+  \caption{Resumen de leverage y distancia de Cook.}
+  \label{tab:cap03-cook}
+  \small
+  \input{../outputs/tablas/cap03/influencia_cook.tex}
+\end{table}
+
+Al reajustar excluyendo las 153 observaciones con Cook \(> 4/n\),
+\(R^2\) pasa de \(0.2594\) a \(0.3119\) (\(\Delta R^2 = 0.0525\)). El mayor
+cambio absoluto en un coeficiente es \(4.9235\) (intercepto; fuera del soporte
+empírico de edad y hacinamiento). Los coeficientes de interés sustantivo
+conservan signo y orden de magnitud (Tabla~\ref{tab:cap03-sens}): por ejemplo,
+NO~OFICIAL pasa de \(8.7515\) a \(9.8441\); RURAL de \(-13.0582\) a
+\(-13.1853\); internet de \(8.9237\) a \(9.3461\). Se concluye estabilidad
+práctica de \(\hat{\boldsymbol{\beta}}\).
+
+\begin{table}[H]
+  \centering
+  \caption{Sensibilidad de coeficientes al excluir Cook \(> 4/n\).}
+  \label{tab:cap03-sens}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+    \input{../outputs/tablas/cap03/sensibilidad_cook.tex}%
+  }
+\end{table}
+
+\subsection{Veredicto del Capítulo~3}
+\label{subsec:cap03-veredicto}
+
+M5\_step retiene poder predictivo fuera de muestra frente a M1 y M4, con menor
+complejidad. Media cero: cumplida. Homocedasticidad: rechazada por Breusch-Pagan
+y por cuartiles de \(\hat{Y}\), pero HC3 no altera ninguna decisión al 5\%.
+Normalidad exacta: rechazada por potencia con \(n\) grande; la forma es
+aproximadamente simétrica (\(\text{asimetría} = 0.1324\)) y la inferencia sobre
+coeficientes se apoya asintóticamente en el TCL. Incorrelación: compatible con
+DW/Ljung-Box y, sobre todo, con el diseño transversal. Multicolinealidad real
+(sin cuadráticos): \(\max\text{GVIF}_{\text{adj}} = 1.2837\). Influencia: 153
+observaciones sobre el umbral \(4/n\) sin cambios materiales en la
+interpretación de \(\hat{\boldsymbol{\beta}}\). El modelo se considera válido
+para inferencia asociativa y para predicción de medias condicionales; los IP
+individuales del capítulo siguiente se interpretan con la cautela que impone la
+normalidad imperfecta y la heterocedasticidad residual.
