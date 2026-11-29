@@ -10,7 +10,6 @@ suppressPackageStartupMessages({
   library(car); library(margins); library(broom)
 })
 source("R/utils_exportacion.R")
-stopifnot(file.exists("AGENTS.MD"))
 theme_set(tema_informe())
 asegurar_dirs_cap(2L)
 

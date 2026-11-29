@@ -34,8 +34,8 @@ options(timeout = 600, scipen = 999, stringsAsFactors = FALSE)
 set.seed(2026)
 
 raiz <- normalizePath(".", mustWork = TRUE)
-if (!file.exists(file.path(raiz, "AGENTS.MD"))) {
-  stop("Ejecute este script desde la raíz del repositorio (donde está AGENTS.MD).")
+if (!file.exists(file.path(raiz, "R", "00_descarga_y_limpieza.R"))) {
+  stop("Ejecute este script desde la raíz del repositorio (la carpeta que contiene R/).")
 }
 
 dir.create("data/raw", recursive = TRUE, showWarnings = FALSE)

@@ -1,5 +1,5 @@
 # Resultados del ajuste del MRLM — Capítulo 2
-Fecha de generación: 2026-11-28 22:09:28
+Fecha de generación: 2026-11-29 10:54:49
 Script: R/02_ajuste_modelo.R
 Datos: data/processed/saber11_limpio.rds
 Periodo: 20224 | Calendario: A | Semilla: 2026
@@ -194,7 +194,7 @@ fami_tienecomputadorSi                                       ***
 I(edad_anios^2)                                              ***
 I(indice_hacinamiento^2)                                     ***
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Residual standard error: 43.7 on 3977 degrees of freedom
 Multiple R-squared:  0.2594,	Adjusted R-squared:  0.2553 
@@ -220,7 +220,7 @@ I(edad_anios^2)           102034    1  53.439    0.0000000000003208 ***
 I(indice_hacinamiento^2)   36426    1  19.078    0.0000128706499206 ***
 Residuals                7593501 3977                                  
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 ## 11. Intervalos de confianza 95%
                                                                    2.5 %
@@ -291,6 +291,7 @@ No aplica (escala lineal)
 (i) Intercepto = 567.3216. Representa el punt_global esperado para el perfil de referencia del modelo final: mujer (F); colegio OFICIAL; URBANO; jornada MAÑANA; madre 'Ninguno o primaria incompleta'; padre 'Ninguno o primaria incompleta'; sin internet; sin computador, con edad_anios = 0 e indice_hacinamiento = 0. Como edad = 0 y hacinamiento = 0 están fuera del soporte empírico (edad observada [14, 30]; hacinamiento [0.3, 9]), el intercepto NO tiene interpretación práctica directa; sirve como ancla algebraica del modelo. Nota Cap.1: Estrato 6 tiene n = 29; fami_estratovivienda no fue retenida por la selección step (BIC).
 (ii) Cambio conjunto (perfil de referencia, edad cerca de la media 17.33): +2 años de edad (efecto local ≈ -13.0783 puntos), educación materna a nivel 'fami_educacionmadreProfesional o posgrado' (14.7190) y pasar de No a Si en computador (7.9671). Cambio esperado total ≈ 9.6079 puntos en punt_global, ceteris paribus el resto del perfil de referencia.
 (iii) En M4 se retuvieron interacciones (cole_naturaleza:cole_area_ubicacion), pero step() las eliminó del modelo final. Estrato 6 (n = 29) no aparece como término activo en el modelo final (posiblemente eliminado por step o absorbido); Cap. 1 ya advirtió su celda pequeña.
+(iv) Vértices de los términos cuadráticos x* = -b1/(2*b2): edad_anios x* = 22.92 años (mínimo; parábola convexa); indice_hacinamiento x* = 2.91 personas/cuarto (máximo; parábola cóncava).
 
 ## 16. Pruebas F parciales
                                          comparacion rss_reducido rss_completo

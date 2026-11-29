@@ -1,94 +1,210 @@
 % !TEX program = pdflatex
-% Informe académico — MRLM Saber 11 (Colombia)
-% Cifras: únicamente outputs/resumenes/ y outputs/tablas/
+% Informe — MRLM Saber 11 (Colombia)
+% Toda cifra del texto proviene de outputs/resumenes/ y outputs/tablas/.
 \documentclass[11pt,letterpaper]{article}
 
-% --- Márgenes y tipografía ---
-\usepackage[margin=2.5cm]{geometry}
+% ---------------------------------------------------------------------------
+% Página y tipografía
+% ---------------------------------------------------------------------------
+\usepackage[letterpaper, top=2.6cm, bottom=2.6cm, inner=2.6cm, outer=2.6cm,
+            headheight=14pt, headsep=18pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[spanish,es-tabla]{babel}
-% Caracteres Unicode emitidos por tablas R (p. ej. Δβ en sensibilidad Cook)
+% es-noshorthands: " no activa atajos de babel; es-nodecimaldot: punto decimal
+% en texto y ecuaciones, igual que en las tablas exportadas desde R.
+\usepackage[spanish,es-tabla,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage[sb]{libertine}                 % texto: Libertine / títulos: Biolinum
+\usepackage[libertine]{newtxmath}
+\usepackage[scaled=0.9,varqu]{zi4}         % código: Inconsolata
+\usepackage{microtype}
 \DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
 \DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
 \DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
+
+% ---------------------------------------------------------------------------
+% Paquetes
+% ---------------------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx,array}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{caption}
-\usepackage{subcaption}
-\usepackage{listings}
-\usepackage{xcolor}
-\usepackage{microtype}
+\usepackage{caption,subcaption}
+\usepackage[dvipsnames,table]{xcolor}
 \usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{eso-pic}
 \usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
 
-% Rutas relativas desde informe/ hacia outputs/
 \graphicspath{{../outputs/figuras/}}
 
-% Listings (anexo de código R; literates para UTF-8 bajo pdflatex)
-\lstset{
+% ---------------------------------------------------------------------------
+% Paleta
+% ---------------------------------------------------------------------------
+\definecolor{tinta}{HTML}{1E2A38}      % texto de títulos
+\definecolor{acento}{HTML}{1F5F8B}     % azul principal
+\definecolor{acentosuave}{HTML}{E8F0F7}
+\definecolor{ocre}{HTML}{B5762A}       % segundo acento
+\definecolor{ocresuave}{HTML}{FAF3EA}
+\definecolor{gris}{HTML}{6B7580}
+\definecolor{fondocodigo}{HTML}{F6F7F9}
+
+\hypersetup{colorlinks=true, linkcolor=acento, urlcolor=acento,
+            citecolor=acento, pdftitle={Puntaje global Saber 11: un modelo de
+            regresión lineal múltiple}}
+
+% ---------------------------------------------------------------------------
+% Títulos de sección
+% ---------------------------------------------------------------------------
+\titleformat{\section}[block]
+  {\sffamily\bfseries\LARGE\color{tinta}}
+  {\color{acento}\thesection}{0.7em}{}
+  [\vspace{2pt}{\color{acento}\titlerule[0.8pt]}]
+\titleformat{name=\section,numberless}[block]
+  {\sffamily\bfseries\LARGE\color{tinta}}{}{0pt}{}
+  [\vspace{2pt}{\color{acento}\titlerule[0.8pt]}]
+\titleformat{\subsection}
+  {\sffamily\bfseries\Large\color{tinta}}
+  {\color{acento}\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\large\color{tinta}}{\thesubsubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]
+  {\sffamily\bfseries\color{acento}}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{3.2ex plus 1ex}{2.2ex}
+\titlespacing*{\subsection}{0pt}{2.8ex plus 1ex}{1.2ex}
+\titlespacing*{\paragraph}{0pt}{1.6ex plus .5ex}{0.6em}
+
+% ---------------------------------------------------------------------------
+% Encabezado y pie
+% ---------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+% \rightmark devuelve la primera sección que empieza en la página.
+\renewcommand{\sectionmark}[1]{\markboth{#1}{#1}}
+\fancyhead[L]{\sffamily\small\color{gris}Puntaje global Saber~11 · MRLM}
+\fancyhead[R]{\sffamily\small\color{gris}\nouppercase{\rightmark}}
+\fancyfoot[C]{\sffamily\small\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{gris!40}\hrule width\headwidth height\headrulewidth}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\sffamily\small\color{gris}\thepage}}
+
+% ---------------------------------------------------------------------------
+% Pies de figura y tabla
+% ---------------------------------------------------------------------------
+\captionsetup{font={small,sf}, labelfont={bf,color=acento}, labelsep=period,
+              justification=raggedright, singlelinecheck=true}
+\captionsetup[sub]{font={footnotesize,sf}, labelfont={bf}}
+
+% Tablas: un poco más de aire entre filas
+\renewcommand{\arraystretch}{1.12}
+
+% ---------------------------------------------------------------------------
+% Cajas: notas del anexo y resultados destacados
+% ---------------------------------------------------------------------------
+\tcbset{nota/.style={enhanced, breakable, boxrule=0pt, arc=1.5pt,
+        left=8pt, right=8pt, top=5pt, bottom=5pt, fontupper=\small}}
+\newtcolorbox{notatecnica}{nota, colback=acentosuave,
+  borderline west={2.2pt}{0pt}{acento},
+  title={Qué hace el código}, attach title to upper={\quad},
+  coltitle=acento, fonttitle=\sffamily\bfseries\small}
+\newtcolorbox{interpretacion}{nota, colback=ocresuave,
+  borderline west={2.2pt}{0pt}{ocre},
+  title={Qué dice la salida}, attach title to upper={\quad},
+  coltitle=ocre, fonttitle=\sffamily\bfseries\small}
+\newtcolorbox{destacado}[1]{enhanced, breakable, colback=white,
+  colframe=acento, boxrule=0.6pt, arc=2pt, left=10pt, right=10pt,
+  top=6pt, bottom=6pt, title={#1}, fonttitle=\sffamily\bfseries,
+  colbacktitle=acento, coltitle=white}
+
+% ---------------------------------------------------------------------------
+% Listados de código R
+% ---------------------------------------------------------------------------
+\lstdefinestyle{codigoR}{
+  language=R,
+  inputencoding=utf8, extendedchars=true,
   basicstyle=\ttfamily\footnotesize,
-  breaklines=true,
-  breakatwhitespace=true,
-  frame=single,
-  columns=fullflexible,
-  showstringspaces=false,
-  commentstyle=\color{gray},
-  keywordstyle=\bfseries,
-  keepspaces=true,
+  backgroundcolor=\color{fondocodigo},
+  frame=l, framerule=2pt, rulecolor=\color{acento!70},
+  framesep=8pt, xleftmargin=2.4em,
+  breaklines=true, breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{gris}{\(\hookrightarrow\)}\space},
+  columns=flexible, basewidth={0.5em,0.42em},
+  keepspaces=true, showstringspaces=false, upquote=true,
+  numbers=left, numberstyle=\tiny\sffamily\color{gris}, numbersep=12pt,
+  commentstyle=\color{gris},
+  keywordstyle=\bfseries\color{acento},
+  stringstyle=\color{ocre!85!black},
+  aboveskip=1em, belowskip=0.8em,
   literate=
     {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
     {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
-    {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"{u}}}1 {Ü}{{\"{U}}}1
-    {—}{{\textemdash}}1 {–}{{\textendash}}1 {→}{{->}}1
-    {…}{{...}}1 {×}{{\(\times\)}}1 {²}{{\textsuperscript{2}}}1
-    {≥}{{\(\geq\)}}1 {≤}{{\(\leq\)}}1 {≠}{{\(\neq\)}}1
-    {−}{{\(-)}}1 {≈}{{\(\approx\)}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+    {—}{{--}}2 {–}{{-}}1 {→}{{->}}2 {…}{{...}}3
+    {×}{{\(\times\)}}1 {²}{{\textasciicircum{}2}}2
+    {≥}{{>=}}2 {≤}{{<=}}2 {≠}{{!=}}2 {−}{{-}}1 {≈}{{\(\approx\)}}1
     {Δ}{{\(\Delta\)}}1 {β}{{\(\beta\)}}1
 }
+\lstset{style=codigoR}
+\captionsetup[lstlisting]{font={small,sf}, labelfont={bf,color=acento}}
+\renewcommand{\lstlistingname}{Código}
 
-\captionsetup{font=small, labelfont=bf}
-\setlength{\parskip}{0.35em}
+% ---------------------------------------------------------------------------
+% Listas y párrafos
+% ---------------------------------------------------------------------------
+\setlist{itemsep=0.25em, topsep=0.4em}
+\setlist[itemize]{label={\color{acento}\small\(\blacktriangleright\)}}
+\setlength{\parskip}{0.3em}
 \setlength{\parindent}{1.2em}
 \emergencystretch=2em
-
-\title{%
-  Factores socioeconómicos e institucionales asociados al puntaje global\\
-  en la prueba Saber~11: un modelo de regresión lineal múltiple%
-}
-\author{%
-  \textbf{[Autores]}\\[0.4em]
-  \small Curso: \textbf{[Nombre del curso]}\\
-  \small Universidad: \textbf{[Universidad]}%
-}
-\date{\textbf{Fecha}}
 
 \begin{document}
 
 % ===================== PORTADA =====================
 \begin{titlepage}
-  \centering
-  \vspace*{1.5cm}
-  {\Large Universidad: \textbf{[Universidad Nacional de Colombia]}\par}
-  \vspace{0.6cm}
-  {\large Curso: \textbf{[Analisis de Regresion]}\par}
-  \vspace{2.0cm}
-  {\LARGE\bfseries Factores socioeconómicos e institucionales\\
-  asociados al puntaje global en la prueba Saber~11\par}
-  \vspace{0.8cm}
-  {\Large Un modelo de regresión lineal múltiple\par}
-  \vspace{2.2cm}
-  {\large Autores:\par}
-  \vspace{0.3cm}
-  {\large \textbf{[Juan Diego Diaz Avila]}\\[0.2em] \textbf{[Inti Abraham Olaya Quinchia]}\\[0.2em] \textbf{[Francisco Molina Guarnizo]}\par}
+  \setlength{\parindent}{0pt}
+  \AddToShipoutPictureBG*{%
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[acento] (current page.north west) rectangle
+        ([yshift=-8.4cm]current page.north east);
+      \fill[ocre] ([yshift=-8.4cm]current page.north west) rectangle
+        ([yshift=-8.65cm]current page.north east);
+    \end{tikzpicture}}
+  \thispagestyle{empty}
+  \vspace*{-0.6cm}
+  {\color{white}\sffamily
+    {\large Universidad Nacional de Colombia\par}
+    \vspace{0.15cm}
+    {\normalsize Análisis de Regresión\par}
+    \vspace{1.3cm}
+    {\fontsize{26}{31}\selectfont\bfseries Puntaje global en Saber~11\par}
+    \vspace{0.25cm}
+    {\Large Contexto del hogar, del colegio y del estudiante\par}}
+  \vspace{3.4cm}
+
+  {\large Un modelo de regresión lineal múltiple sobre una muestra de
+  4000~estudiantes de calendario~A (periodo~20224).\par}
+
+  \vspace{1.4cm}
+  {\sffamily\small\color{gris} AUTORES\par}
+  \vspace{0.2cm}
+  {\large Juan Diego Diaz Avila\\[0.15em]
+   Inti Abraham Olaya Quinchia\\[0.15em]
+   Francisco Molina Guarnizo\par}
+
   \vfill
-  {\large Fecha: \textbf{[Diciembre 2026]}\par}
-  \vspace{1cm}
+  {\color{acento}\rule{\linewidth}{0.6pt}}\par
+  \vspace{0.2cm}
+  \noindent{\sffamily\small\color{gris}
+    Datos: ICFES, Saber~11, Datos Abiertos Colombia
+    (\texttt{kgxf-xxbe})\hfill Diciembre 2026\par}
 \end{titlepage}
 
-\tableofcontents
+{\hypersetup{linkcolor=tinta}\small\setlength{\parskip}{0pt}\tableofcontents}
 \newpage
 
 % ===================== SECCIONES =====================

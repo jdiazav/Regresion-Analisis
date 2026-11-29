@@ -1,37 +1,40 @@
-\section{Resumen e introducción}
+\section*{Introducción}
+\addcontentsline{toc}{section}{Introducción}
+\markboth{Introducción}{Introducción}
 \label{sec:introduccion}
 
-El desempeño académico en la prueba Saber~11 concentra, en un único indicador
-(\texttt{punt\_global}), diferencias asociadas a condiciones del hogar, del
-establecimiento educativo y demográficas del estudiante. El problema que motiva
-este informe es estimar, con un modelo de regresión lineal múltiple (MRLM), la
-relación entre dicho puntaje y un conjunto de covariables \emph{exógenas} al
-examen ---estrato, naturaleza y jornada del colegio, zona urbano-rural,
-educación parental, activos del hogar, edad e índice de hacinamiento--- sin
-emplear como predictoras los subpuntajes ni los niveles de desempeño de la
-propia prueba.
+El examen Saber~11 resume en un solo número, el puntaje global
+(\texttt{punt\_global}), el desempeño de cada estudiante que termina la
+educación media en Colombia. Ese número varía mucho entre estudiantes, y una
+parte de esa variación se explica por condiciones que el estudiante no elige:
+el nivel educativo de sus padres, los bienes de su hogar, el tipo de colegio al
+que asiste o la jornada en la que estudia. En este trabajo estimamos un modelo
+de regresión lineal múltiple (MRLM) que relaciona el puntaje global con esas
+condiciones.
 
-Los datos provienen del conjunto abierto de resultados Saber~11
-(Datos Abiertos Colombia, identificador \texttt{kgxf-xxbe}). Tras limpieza y
-muestreo estratificado reproducible (\texttt{set.seed(2026)}), el análisis se
-desarrolla sobre una muestra de \(n = 4000\) registros del periodo~20224
-(calendario~A), almacenada en \texttt{data/processed/saber11\_limpio.rds}.
+Elegimos el puntaje global en lugar de un subpuntaje, como el de matemáticas,
+porque nos interesa el desempeño académico en conjunto. Por la misma razón
+excluimos como predictores los subpuntajes y los niveles de desempeño del
+propio examen. Predecir el puntaje de matemáticas con el de lectura crítica
+daría un ajuste alto, pero diría poco: ambos miden habilidades parecidas en la
+misma sesión. Un modelo con variables del contexto permite, en cambio, estimar
+el puntaje esperado de un estudiante antes de que presente la prueba.
 
-La hoja de ruta del informe es la siguiente:
+Cada fila de la base es un estudiante. Usamos los resultados abiertos del
+ICFES (Datos Abiertos Colombia, conjunto \texttt{kgxf-xxbe}) para el
+periodo~20224, calendario~A. Después de depurar la base tomamos una muestra
+estratificada de \(n = 4000\) estudiantes con \texttt{set.seed(2026)}, guardada
+en \texttt{data/processed/saber11\_limpio.rds}.
 
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Capítulo~1.} Análisis descriptivo univariado y bivariado:
-        distribución de \texttt{punt\_global}, cruces de contingencia con
-        soporte muestral, correlaciones e hipótesis empíricas preliminares.
-  \item \textbf{Capítulo~2.} Ajuste secuencial del MRLM (candidatos M1--M6),
-        selección por BIC del modelo final y interpretación de coeficientes,
-        incluyendo términos cuadráticos y efectos marginales promedio (AME).
-  \item \textbf{Capítulo~3.} Validación del modelo (diagnósticos de residuos,
-        multicolinealidad, influencia y bondad de ajuste).
-  \item \textbf{Capítulo~4.} Uso del modelo: intervalos de confianza y de
-        predicción, y escenarios ilustrativos de estimación.
-\end{enumerate}
+El informe sigue los cuatro puntos de la guía del curso.
+La Sección~\ref{sec:cap01} describe los datos, formula las hipótesis y mide
+asociaciones entre variables. La Sección~\ref{sec:cap02} explica cómo llegamos
+al modelo final, incluidas las interacciones que probamos, e interpreta sus
+coeficientes. La Sección~\ref{sec:validacion} evalúa la bondad de ajuste y los
+supuestos con el análisis de residuales. La Sección~\ref{sec:uso} calcula
+intervalos de confianza y de predicción para cinco perfiles de estudiante. El
+Anexo~\ref{sec:anexo} contiene el código R completo, con una explicación de cada
+bloque.
 
-Las conclusiones sintetizan hallazgos, limitaciones y recomendaciones; el anexo
-recoge el código R reproducible. Toda cifra citada en el texto proviene de
-\texttt{outputs/resumenes/} o de las tablas en \texttt{outputs/tablas/}.
+Todas las cifras del texto salen de los archivos que generan los scripts en
+\texttt{outputs/resumenes/} y \texttt{outputs/tablas/}.

@@ -71,6 +71,33 @@ exportar_tabla <- function(df, cap, nombre, caption = NULL, label = NULL, digits
   invisible(list(nombre = nombre, csv = csv_path, tex = tex_path, caption = caption))
 }
 
+# Columnas tabularx de texto alineado a la izquierda: "X" o "p{..}" reciben
+# \raggedright; las demás ("l", "r", "c") quedan igual.
+col_texto <- function(cols) {
+  rr <- ">{\\raggedright\\arraybackslash}"
+  paste0(ifelse(cols == "X" | startsWith(cols, "p{"), paste0(rr, cols), cols), collapse = "")
+}
+
+# --- Exportar tabla en tabularx ajustada a \linewidth (.tex + .csv) ----------
+# colspec: especificación de columnas tabularx (p. ej. "lX>{\\raggedright\\arraybackslash}X").
+exportar_tabla_tabularx <- function(df, cap, nombre, colspec, caption = NULL, digits = 4,
+                                    escape = TRUE) {
+  asegurar_dirs_cap(cap)
+  csv_path <- file.path(ruta_tablas(cap), paste0(nombre, ".csv"))
+  tex_path <- file.path(ruta_tablas(cap), paste0(nombre, ".tex"))
+  utils::write.csv(df, csv_path, row.names = FALSE, fileEncoding = "UTF-8")
+  lineas <- as.character(knitr::kable(df, format = "latex", booktabs = TRUE, digits = digits,
+                                      row.names = FALSE, escape = escape, linesep = ""))
+  lineas <- unlist(strsplit(lineas, "\n", fixed = TRUE))
+  lineas <- sub("^\\\\begin\\{tabular\\}.*$",
+                paste0("\\\\begin{tabularx}{\\\\linewidth}{", gsub("\\\\", "\\\\\\\\", colspec), "}"),
+                lineas)
+  lineas <- sub("^\\\\end\\{tabular\\}$", "\\\\end{tabularx}", lineas)
+  writeLines(c(sprintf("%% %s (requiere \\usepackage{tabularx})", caption %||% nombre), lineas),
+             tex_path, useBytes = FALSE)
+  invisible(list(nombre = nombre, csv = csv_path, tex = tex_path))
+}
+
 `%||%` <- function(a, b) if (is.null(a) || (is.character(a) && !nzchar(a))) b else a
 
 fmt_num <- function(x, digits = 2) {
@@ -227,13 +254,47 @@ interpretaciones_m5 <- function(modelo_final, df_modelo, n_estrato6, interaccion
       "(iii) En M4 se retuvieron interacciones (%s), pero step() las eliminó del modelo final. ",
       "Estrato 6 (n = %d) no aparece como término activo en el modelo final ",
       "(posiblemente eliminado por step o absorbido); Cap. 1 ya advirtió su celda pequeña."
-    ), paste(interacciones_retenidas, collapse = ", "), n_estrato6)
+    ), paste(interacciones_retenidas, collapse = ", "), n_estrato6),
+    sprintf(paste0(
+      "(iv) Vértices de los términos cuadráticos x* = -b1/(2*b2): ",
+      "edad_anios x* = %.2f años (mínimo; parábola convexa); ",
+      "indice_hacinamiento x* = %.2f personas/cuarto (máximo; parábola cóncava)."
+    ),
+    -cf[["edad_anios"]] / (2 * cf[["I(edad_anios^2)"]]),
+    -cf[["indice_hacinamiento"]] / (2 * cf[["I(indice_hacinamiento^2)"]]))
   )
 }
 
 # =============================================================================
 # Resúmenes planos Cap. 1 y Cap. 2
 # =============================================================================
+
+# Diccionario de variables: definición, tipo/unidad y fuente (columna ICFES).
+# La unidad de observación es el estudiante (una fila = un evaluado).
+diccionario_variables <- function(dat) {
+  d <- tibble::tribble(
+    ~variable, ~definicion, ~tipo_unidad, ~columna_origen,
+    "punt_global", "Puntaje global del examen Saber 11 (variable respuesta)", "Numérica; puntos (escala 0-500)", "punt_global",
+    "fami_estratovivienda", "Estrato socioeconómico de la vivienda del estudiante", "Ordinal; Estrato 1 a 6", "fami_estratovivienda",
+    "fami_educacionmadre", "Máximo nivel educativo de la madre (agrupado)", "Ordinal; 5 niveles", "fami_educacionmadre",
+    "fami_educacionpadre", "Máximo nivel educativo del padre (agrupado)", "Ordinal; 5 niveles", "fami_educacionpadre",
+    "fami_tieneinternet", "El hogar tiene servicio de internet", "Binaria; Si/No", "fami_tieneinternet",
+    "fami_tienecomputador", "El hogar tiene computador", "Binaria; Si/No", "fami_tienecomputador",
+    "fami_tieneautomovil", "El hogar tiene automóvil", "Binaria; Si/No", "fami_tieneautomovil",
+    "fami_tienelavadora", "El hogar tiene lavadora", "Binaria; Si/No", "fami_tienelavadora",
+    "indice_activos", "Número de activos del hogar (internet, computador, automóvil, lavadora)", "Conteo; 0-4 activos", "Derivada de fami_tiene*",
+    "indice_hacinamiento", "Personas en el hogar por cuarto (categorías por intervalo en su punto medio)", "Razón; personas/cuarto", "fami_personashogar / fami_cuartoshogar",
+    "cole_naturaleza", "Naturaleza jurídica del colegio", "Nominal; OFICIAL/NO OFICIAL", "cole_naturaleza",
+    "cole_area_ubicacion", "Zona donde se ubica el colegio", "Nominal; URBANO/RURAL", "cole_area_ubicacion",
+    "cole_caracter", "Carácter académico del colegio", "Nominal; 3 niveles", "cole_caracter",
+    "cole_jornada", "Jornada escolar del estudiante", "Nominal; 6 niveles", "cole_jornada",
+    "cole_bilingue", "El colegio es bilingüe", "Binaria; S/N", "cole_bilingue",
+    "estu_genero", "Género reportado del estudiante", "Binaria; F/M", "estu_genero",
+    "edad_anios", "Edad cumplida al 31-dic del año del examen", "Numérica; años", "Derivada de estu_fechanacimiento"
+  )
+  stopifnot(setequal(d$variable, names(dat)))
+  d
+}
 
 hipotesis_cap01 <- function() {
   c(
@@ -736,6 +797,9 @@ exportar_salidas_cap03 <- function(obj) {
     guardar_grafico(figs[[nm]], 3L, nm, ancho = ancho, alto = alto)
   }
   exportar_tabla(obj$tabla_bondad, 3, "bondad_ajuste", "Bondad de ajuste M5 vs candidatos", 4)
+  # Versión compacta para el informe: sin las columnas largas formula/nota.
+  exportar_tabla(dplyr::select(obj$tabla_bondad, -dplyr::any_of(c("formula", "nota"))),
+                 3, "bondad_ajuste_compacta", "Bondad de ajuste (compacta)", 4)
   exportar_tabla(obj$tabla_cv, 3, "cv_10fold", "Validación cruzada 10-fold", 4)
   exportar_tabla(obj$tabla_supuestos, 3, "tabla_supuestos", "Resumen de supuestos", 4)
   exportar_tabla(obj$vif_m5, 3, "vif_m5_step", "VIF/GVIF modelo M5_step", 4)
@@ -899,6 +963,45 @@ exportar_salidas_cap04 <- function(obj) {
     dplyr::mutate(obj$pred_tbl, dplyr::across(dplyr::where(is.numeric), ~ round(.x, 4))),
     4, "intervalos_perfiles",
     "Predicciones con IC 95% clásico, IC HC3 e IP 95%", digits = 4
+  )
+  # Versiones compactas para el informe (tabularx ajustada al ancho de texto).
+  p <- obj$perfiles
+  fmt_cat <- function(x) as.character(x)
+  perfiles_t <- tibble::tibble(
+    variable = c("Descripción", "cole\\_naturaleza", "cole\\_area\\_ubicacion", "cole\\_jornada",
+                 "fami\\_educacionmadre", "fami\\_educacionpadre", "estu\\_genero",
+                 "edad\\_anios", "indice\\_hacinamiento", "fami\\_tieneinternet",
+                 "fami\\_tienecomputador")
+  )
+  for (i in seq_len(nrow(p))) {
+    perfiles_t[[p$perfil[i]]] <- c(
+      p$descripcion[i], fmt_cat(p$cole_naturaleza[i]), fmt_cat(p$cole_area_ubicacion[i]),
+      fmt_cat(p$cole_jornada[i]), fmt_cat(p$fami_educacionmadre[i]),
+      fmt_cat(p$fami_educacionpadre[i]), fmt_cat(p$estu_genero[i]),
+      formatC(p$edad_anios[i], format = "f", digits = 1),
+      formatC(p$indice_hacinamiento[i], format = "f", digits = 2),
+      fmt_cat(p$fami_tieneinternet[i]), fmt_cat(p$fami_tienecomputador[i])
+    )
+  }
+  exportar_tabla_tabularx(
+    perfiles_t, 4, "perfiles_estudiantes_compacta",
+    col_texto(c("l", rep("X", nrow(p)))),
+    caption = "Cinco perfiles contrastantes (variables en filas)", escape = FALSE
+  )
+  d <- obj$pred_tbl
+  intervalo <- function(l, u) sprintf("[%.2f, %.2f]", l, u)
+  exportar_tabla_tabularx(
+    tibble::tibble(
+      perfil = d$perfil, descripcion = d$descripcion,
+      y_hat = sprintf("%.2f", d$y_hat),
+      `IC 95% clásico` = intervalo(d$ic_lwr, d$ic_upr),
+      `IC 95% HC3` = intervalo(d$ic_hc3_lwr, d$ic_hc3_upr),
+      `IP 95%` = intervalo(d$ip_lwr, d$ip_upr),
+      `IP/IC` = sprintf("%.2f", d$razon_ip_ic)
+    ),
+    4, "intervalos_perfiles_compacta",
+    col_texto(c("l", "X", "r", "r", "r", "r", "r")),
+    caption = "Predicciones e intervalos agrupados [lwr, upr]"
   )
   guardar_grafico(obj$p_perfiles, 4, "predicciones_perfiles", ancho = 8, alto = 5)
   escribir_resumen_cap04(obj$resumen)

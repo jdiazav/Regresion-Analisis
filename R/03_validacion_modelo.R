@@ -10,7 +10,6 @@ suppressPackageStartupMessages({
 })
 source("R/utils_exportacion.R")
 asegurar_pkgs_cap03()
-stopifnot(file.exists("AGENTS.MD"))
 theme_set(tema_informe())
 asegurar_dirs_cap(3L)
 

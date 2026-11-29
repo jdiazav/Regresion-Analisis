@@ -1,5 +1,5 @@
 # Resultados del uso del modelo — Capítulo 4
-Fecha de generación: 2026-11-28 22:40:03
+Fecha de generación: 2026-11-29 10:55:52
 Script: R/04_uso_modelo.R
 Modelo: outputs/modelos/modelo_final.rds (M5_step)
 Datos: data/processed/saber11_limpio.rds

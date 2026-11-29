@@ -1,0 +1,25 @@
+% Diccionario de variables (requiere \usepackage{tabularx})
+
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.4cm}}
+\toprule
+variable & definicion & tipo\_unidad & columna\_origen\\
+\midrule
+punt\_global & Puntaje global del examen Saber 11 (variable respuesta) & Numérica; puntos (escala 0-500) & punt\_global\\
+fami\_estratovivienda & Estrato socioeconómico de la vivienda del estudiante & Ordinal; Estrato 1 a 6 & fami\_estratovivienda\\
+fami\_educacionmadre & Máximo nivel educativo de la madre (agrupado) & Ordinal; 5 niveles & fami\_educacionmadre\\
+fami\_educacionpadre & Máximo nivel educativo del padre (agrupado) & Ordinal; 5 niveles & fami\_educacionpadre\\
+fami\_tieneinternet & El hogar tiene servicio de internet & Binaria; Si/No & fami\_tieneinternet\\
+fami\_tienecomputador & El hogar tiene computador & Binaria; Si/No & fami\_tienecomputador\\
+fami\_tieneautomovil & El hogar tiene automóvil & Binaria; Si/No & fami\_tieneautomovil\\
+fami\_tienelavadora & El hogar tiene lavadora & Binaria; Si/No & fami\_tienelavadora\\
+indice\_activos & Número de activos del hogar (internet, computador, automóvil, lavadora) & Conteo; 0-4 activos & Derivada de fami\_tiene*\\
+indice\_hacinamiento & Personas en el hogar por cuarto (categorías por intervalo en su punto medio) & Razón; personas/cuarto & fami\_personashogar / fami\_cuartoshogar\\
+cole\_naturaleza & Naturaleza jurídica del colegio & Nominal; OFICIAL/NO OFICIAL & cole\_naturaleza\\
+cole\_area\_ubicacion & Zona donde se ubica el colegio & Nominal; URBANO/RURAL & cole\_area\_ubicacion\\
+cole\_caracter & Carácter académico del colegio & Nominal; 3 niveles & cole\_caracter\\
+cole\_jornada & Jornada escolar del estudiante & Nominal; 6 niveles & cole\_jornada\\
+cole\_bilingue & El colegio es bilingüe & Binaria; S/N & cole\_bilingue\\
+estu\_genero & Género reportado del estudiante & Binaria; F/M & estu\_genero\\
+edad\_anios & Edad cumplida al 31-dic del año del examen & Numérica; años & Derivada de estu\_fechanacimiento\\
+\bottomrule
+\end{tabularx}

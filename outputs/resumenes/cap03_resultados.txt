@@ -1,5 +1,5 @@
 # Resultados de validación del MRLM — Capítulo 3
-Fecha de generación: 2026-11-28 22:26:16
+Fecha de generación: 2026-11-29 10:55:05
 Script: R/03_validacion_modelo.R
 Modelo: outputs/modelos/modelo_final.rds (M5_step)
 Semilla: 2026 | n: 4000 | k_coef: 23
@@ -7,7 +7,7 @@ Semilla: 2026 | n: 4000 | k_coef: 23
 ## 0. Verificación indice_hacinamiento
 definicion: indice_hacinamiento = fami_personashogar / fami_cuartoshogar (personas por cuarto)
 min: 0.3 | mediana: 1.75 | max: 9
-nota: Valores > 1 implican más de una persona por cuarto; el término lineal positivo con cuadrático negativo describe un efecto cóncavo (no lineal) sobre punt_global.
+nota: Valores >1: más de una persona por cuarto; lineal (+) y cuadrático (−) → efecto cóncavo.
 
 ## 1. Bondad de ajuste (muestra completa)
            modelo  k    n       R2 R2_ajustado      RSE      AIC      BIC
@@ -99,7 +99,128 @@ cumple_incorrelacion: TRUE
  fami_tienecomputador 1.4407  1   1.2003
 max_GVIF_adj_aditivo=1.2837
 cumple_vif: TRUE
-mctest: paquete mctest no instalado; GVIF^(1/(2*Df)) del modelo aditivo es suficiente
+mctest: 
+mctest: Call:
+mctest: mctest::imcdiag(mod = m_aditivo)
+mctest: 
+mctest: 
+mctest: All Individual Multicollinearity Diagnostics Result
+mctest: 
+mctest:                                                                 VIF    TOL
+mctest: cole_naturalezaNO OFICIAL                                    1.6480 0.6068
+mctest: cole_area_ubicacionRURAL                                     1.1197 0.8931
+mctest: cole_jornadaCOMPLETA                                         1.5691 0.6373
+mctest: cole_jornadaTARDE                                            1.1456 0.8729
+mctest: cole_jornadaNOCHE                                            1.2511 0.7993
+mctest: cole_jornadaSABATINA                                         1.2192 0.8202
+mctest: cole_jornadaUNICA                                            1.2749 0.7844
+mctest: fami_educacionmadrePrimaria completa o secundaria incompleta 2.2111 0.4523
+mctest: fami_educacionmadreSecundaria completa                       2.8432 0.3517
+mctest: fami_educacionmadreTécnica o tecnológica                     2.2912 0.4364
+mctest: fami_educacionmadreProfesional o posgrado                    2.9388 0.3403
+mctest: fami_educacionpadrePrimaria completa o secundaria incompleta 1.8684 0.5352
+mctest: fami_educacionpadreSecundaria completa                       2.1824 0.4582
+mctest: fami_educacionpadreTécnica o tecnológica                     1.6916 0.5912
+mctest: fami_educacionpadreProfesional o posgrado                    2.3511 0.4253
+mctest: estu_generoM                                                 1.0178 0.9825
+mctest: edad_anios                                                   1.3702 0.7298
+mctest: indice_hacinamiento                                          1.0791 0.9267
+mctest: fami_tieneinternetSi                                         1.3659 0.7321
+mctest: fami_tienecomputadorSi                                       1.4407 0.6941
+mctest:                                                                    Wi       Fi
+mctest: cole_naturalezaNO OFICIAL                                    135.7319 143.3086
+mctest: cole_area_ubicacionRURAL                                      25.0823  26.4824
+mctest: cole_jornadaCOMPLETA                                         119.2215 125.8765
+mctest: cole_jornadaTARDE                                             30.5039  32.2067
+mctest: cole_jornadaNOCHE                                             52.5935  55.5293
+mctest: cole_jornadaSABATINA                                          45.9106  48.4734
+mctest: cole_jornadaUNICA                                             57.5789  60.7930
+mctest: fami_educacionmadrePrimaria completa o secundaria incompleta 253.6833 267.8441
+mctest: fami_educacionmadreSecundaria completa                       386.0966 407.6488
+mctest: fami_educacionmadreTécnica o tecnológica                     270.4810 285.5795
+mctest: fami_educacionmadreProfesional o posgrado                    406.1241 428.7943
+mctest: fami_educacionpadrePrimaria completa o secundaria incompleta 181.9071 192.0613
+mctest: fami_educacionpadreSecundaria completa                       247.6911 261.5174
+mctest: fami_educacionpadreTécnica o tecnológica                     144.8712 152.9580
+mctest: fami_educacionpadreProfesional o posgrado                    283.0121 298.8100
+mctest: estu_generoM                                                   3.7375   3.9462
+mctest: edad_anios                                                    77.5401  81.8684
+mctest: indice_hacinamiento                                           16.5750  17.5002
+mctest: fami_tieneinternetSi                                          76.6365  80.9144
+mctest: fami_tienecomputadorSi                                        92.3232  97.4767
+mctest:                                                              Leamer   CVIF
+mctest: cole_naturalezaNO OFICIAL                                    0.7790 3.4092
+mctest: cole_area_ubicacionRURAL                                     0.9450 2.3164
+mctest: cole_jornadaCOMPLETA                                         0.7983 3.2461
+mctest: cole_jornadaTARDE                                            0.9343 2.3700
+mctest: cole_jornadaNOCHE                                            0.8940 2.5881
+mctest: cole_jornadaSABATINA                                         0.9057 2.5221
+mctest: cole_jornadaUNICA                                            0.8857 2.6373
+mctest: fami_educacionmadrePrimaria completa o secundaria incompleta 0.6725 4.5740
+mctest: fami_educacionmadreSecundaria completa                       0.5931 5.8817
+mctest: fami_educacionmadreTécnica o tecnológica                     0.6606 4.7399
+mctest: fami_educacionmadreProfesional o posgrado                    0.5833 6.0795
+mctest: fami_educacionpadrePrimaria completa o secundaria incompleta 0.7316 3.8652
+mctest: fami_educacionpadreSecundaria completa                       0.6769 4.5148
+mctest: fami_educacionpadreTécnica o tecnológica                     0.7689 3.4994
+mctest: fami_educacionpadreProfesional o posgrado                    0.6522 4.8637
+mctest: estu_generoM                                                 0.9912 2.1056
+mctest: edad_anios                                                   0.8543 2.8345
+mctest: indice_hacinamiento                                          0.9626 2.2324
+mctest: fami_tieneinternetSi                                         0.8557 2.8256
+mctest: fami_tienecomputadorSi                                       0.8331 2.9805
+mctest:                                                              Klein   IND1
+mctest: cole_naturalezaNO OFICIAL                                        1 0.0029
+mctest: cole_area_ubicacionRURAL                                         0 0.0043
+mctest: cole_jornadaCOMPLETA                                             1 0.0030
+mctest: cole_jornadaTARDE                                                0 0.0042
+mctest: cole_jornadaNOCHE                                                0 0.0038
+mctest: cole_jornadaSABATINA                                             0 0.0039
+mctest: cole_jornadaUNICA                                                0 0.0037
+mctest: fami_educacionmadrePrimaria completa o secundaria incompleta     1 0.0022
+mctest: fami_educacionmadreSecundaria completa                           1 0.0017
+mctest: fami_educacionmadreTécnica o tecnológica                         1 0.0021
+mctest: fami_educacionmadreProfesional o posgrado                        1 0.0016
+mctest: fami_educacionpadrePrimaria completa o secundaria incompleta     1 0.0026
+mctest: fami_educacionpadreSecundaria completa                           1 0.0022
+mctest: fami_educacionpadreTécnica o tecnológica                         1 0.0028
+mctest: fami_educacionpadreProfesional o posgrado                        1 0.0020
+mctest: estu_generoM                                                     0 0.0047
+mctest: edad_anios                                                       1 0.0035
+mctest: indice_hacinamiento                                              0 0.0044
+mctest: fami_tieneinternetSi                                             1 0.0035
+mctest: fami_tienecomputadorSi                                           1 0.0033
+mctest:                                                                IND2
+mctest: cole_naturalezaNO OFICIAL                                    1.1347
+mctest: cole_area_ubicacionRURAL                                     0.3086
+mctest: cole_jornadaCOMPLETA                                         1.0468
+mctest: cole_jornadaTARDE                                            0.3668
+mctest: cole_jornadaNOCHE                                            0.5792
+mctest: cole_jornadaSABATINA                                         0.5188
+mctest: cole_jornadaUNICA                                            0.6222
+mctest: fami_educacionmadrePrimaria completa o secundaria incompleta 1.5807
+mctest: fami_educacionmadreSecundaria completa                       1.8709
+mctest: fami_educacionmadreTécnica o tecnológica                     1.6264
+mctest: fami_educacionmadreProfesional o posgrado                    1.9039
+mctest: fami_educacionpadrePrimaria completa o secundaria incompleta 1.3413
+mctest: fami_educacionpadreSecundaria completa                       1.5636
+mctest: fami_educacionpadreTécnica o tecnológica                     1.1799
+mctest: fami_educacionpadreProfesional o posgrado                    1.6584
+mctest: estu_generoM                                                 0.0506
+mctest: edad_anios                                                   0.7797
+mctest: indice_hacinamiento                                          0.2116
+mctest: fami_tieneinternetSi                                         0.7730
+mctest: fami_tienecomputadorSi                                       0.8828
+mctest: 
+mctest: 1 --> COLLINEARITY is detected by the test 
+mctest: 0 --> COLLINEARITY is not detected by the test
+mctest: 
+mctest: cole_jornadaTARDE , fami_educacionmadrePrimaria completa o secundaria incompleta , fami_educacionmadreSecundaria completa , fami_educacionpadrePrimaria completa o secundaria incompleta , fami_educacionpadreSecundaria completa , indice_hacinamiento , coefficient(s) are non-significant may be due to multicollinearity
+mctest: 
+mctest: R-square of y on all x: 0.2457 
+mctest: 
+mctest: * use method argument to check which regressors may be the reason of collinearity
+mctest: ===================================
 
 ## 9. Influencia (leverage y Cook)
 p_params=23 | umbral_leverage=2p/n=0.0115 | n_leverage_altos=114

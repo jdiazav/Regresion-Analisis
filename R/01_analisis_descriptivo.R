@@ -9,7 +9,6 @@ suppressPackageStartupMessages({
   library(purrr); library(ggplot2); library(knitr)
 })
 source("R/utils_exportacion.R")
-stopifnot(file.exists("AGENTS.MD"))
 theme_set(tema_informe())
 asegurar_dirs_cap(1L)
 
@@ -189,6 +188,8 @@ p_int <- ggplot(medias_int, aes(fami_estratovivienda, media, colour = cole_natur
   theme(axis.text.x = element_text(angle = 20, hjust = 1))
 
 # ---- Exportación de salidas -------------------------------------------------
+exportar_tabla_tabularx(diccionario_variables(dat), 1, "diccionario_variables",
+                        col_texto(c("l", "X", "p{3.3cm}", "p{3.4cm}")), "Diccionario de variables")
 exportar_tabla(tabla_descriptiva, 1, "resumen_descriptivo", "Descriptivos univariados", digits = 2)
 for (rc in resultados_cruces) exportar_tabla(rc$tabla, 1, rc$slug, paste("Contingencia", rc$etiqueta), digits = 2)
 exportar_tabla(tabla_correlaciones, 1, "correlaciones_numericas", "Correlaciones Pearson/Spearman", digits = 4)
