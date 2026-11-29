@@ -18,6 +18,7 @@ informe/*.synctex.gz
 informe/*.bbl
 informe/*.blg
 informe/main.pdf
+informe/informe_corto.pdf
 
 # === Estado local de RStudio / R ===
 .Rproj.user/
